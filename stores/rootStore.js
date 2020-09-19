@@ -1,9 +1,9 @@
 import UserStore from './userStore'
-import TodoStore from './todoStore'
+import CragStore from './cragStore'
 
 export default class RootStore {
   constructor() {
       this.userStore = new UserStore(this)
-      this.todoStore = new TodoStore(this)
+      this.cragStore = new CragStore(this)
   }
 }

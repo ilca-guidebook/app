@@ -3,8 +3,8 @@ export default class UserStore {
       this.rootStore = rootStore
   }
 
-  getTodos(user) {
-      // access todoStore through the root store
-      return this.rootStore.todoStore.todos.filter((todo) => todo.author === user)
+  getCrags(user) {
+      // access cragstore through the root store
+      return this.rootStore.cragtore.crags.filter((crag) => crag)
   }
 }
