@@ -3,7 +3,7 @@ import CragStore from './cragStore'
 
 export default class RootStore {
   constructor() {
-      this.userStore = new UserStore(this)
-      this.cragStore = new CragStore(this)
+      this.userStore = new UserStore(this);
+      this.cragStore = new CragStore(this);
   }
 }
