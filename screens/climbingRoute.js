@@ -1,9 +1,6 @@
 import React from "react";
-import { Button, Text} from "react-native";
+import { Button, Text } from "react-native";
 import Container from './styles';
-
-import { useStore } from '../context';
-
 
 export default function climbingRoute({ navigation }) {
   return (
@@ -11,7 +8,7 @@ export default function climbingRoute({ navigation }) {
       <Text>Welcome the a single route</Text>
       <Button
         title="take me home"
-        onPress={() => navigation.push('Home')}
+        onPress={() => navigation.nativate('Home')}
       />
     </Container>
   )
