@@ -1,4 +1,5 @@
 import React from "react";
+import * as mobx from "mobx";
 import { FlatList, Text, TouchableHighlight } from "react-native";
 import Container from './styles';
 
@@ -18,24 +19,19 @@ const CragTitle = styled.Text`
     font-weight:bold;
 `
 
-const CragItem = ({ name, description, navigation }) => (
-  <TouchableHighlight onPress={() => navigation.navigate('Crag', { name, description })}>
-    <CragItemView >
-      <CragTitle>{name}</CragTitle>
-      {/* <Text>{description}</Text> */}
-    </CragItemView>
-  </TouchableHighlight>
-);
-
 const LocationItem = ({ location, crags, navigation }) => (
   <>
     <Text>{location}</Text>
     <FlatList
       data={crags}
       renderItem={({ item }) => (
-        <CragItem navigation={navigation} {...item} />
+        <TouchableHighlight onPress={() => navigation.navigate('Crag', { crag: item })}>
+          <CragItemView >
+            <CragTitle>{item.name}</CragTitle>
+          </CragItemView>
+        </TouchableHighlight>
       )}
-      keyExtractor={item => item.location}
+      keyExtractor={item => item.name}
     />
   </>
 );
@@ -43,6 +39,7 @@ const LocationItem = ({ location, crags, navigation }) => (
 export default function crags({ navigation }) {
   const store = useStore();
   const { crags } = store.cragStore;
+  // console.log(mobx.toJS(crags))
   return (
     <Container>
       <Text>Choose your Crag</Text>

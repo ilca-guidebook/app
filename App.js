@@ -11,6 +11,7 @@ import Home from './screens/home';
 import Crags from './screens/crags';
 import Crag from './screens/crag';
 import ClimbingRoute from './screens/climbingRoute';
+import Sector from './screens/sector';
 
 import navigatorOptions from './navigatorConfig';
 
@@ -27,6 +28,7 @@ export default function App() {
           <Stack.Screen name="Home" component={Home} options={navigatorOptions} />
           <Stack.Screen name="Crags" component={Crags} options={navigatorOptions} />
           <Stack.Screen name="Crag" component={Crag} options={navigatorOptions} />
+          <Stack.Screen name="Sector" component={Sector} options={navigatorOptions} />
           <Stack.Screen name="ClimbingRoute" component={ClimbingRoute} options={navigatorOptions} />
         </Stack.Navigator>
       </NavigationContainer>

@@ -356,98 +356,96 @@
                 {
                     "name": "Isolations",
                     "routes": [
-                        [
-                            {
-                                "FIELD1": 1,
-                                "Route": "",
-                                "Grade": "★★ Roi's Roof  FA: Ofer Blutrich  Set by  Roe Midlash, 2007",
-                                "Style": "FR:7b",
-                                "FIELD5": "Sport 12m",
-                                "Selected ascents": "",
-                                "FIELD7": ""
-                            },
-                            {
-                                "FIELD1": 2,
-                                "Route": "",
-                                "Grade": "★★ Blanka  Set by  Nitzan Aurbach, 2007",
-                                "Style": "FR:6b",
-                                "FIELD5": "Sport 12m",
-                                "Selected ascents": "",
-                                "FIELD7": ""
-                            },
-                            {
-                                "FIELD1": 3,
-                                "Route": "",
-                                "Grade": "★★★ The 700 Club  FA: Oleg Margulis  Set by  Slava Rubin, 2011",
-                                "Style": "FR:6c+",
-                                "FIELD5": "Sport 12m",
-                                "Selected ascents": "",
-                                "FIELD7": ""
-                            },
-                            {
-                                "FIELD1": 4,
-                                "Route": "",
-                                "Grade": "★★ Peek  Set by  Boris Ginzburg, 2012",
-                                "Style": "FR:6b+",
-                                "FIELD5": "Sport 15m",
-                                "Selected ascents": "",
-                                "FIELD7": ""
-                            },
-                            {
-                                "FIELD1": 5,
-                                "Route": "",
-                                "Grade": "★★ Strawy Hat  Set by  Max Shuster, 2011",
-                                "Style": "FR:6a",
-                                "FIELD5": "Sport 18m",
-                                "Selected ascents": "",
-                                "FIELD7": ""
-                            },
-                            {
-                                "FIELD1": 6,
-                                "Route": "",
-                                "Grade": "★★ Porebrik  Set by  Max Shuster, 2011",
-                                "Style": "FR:6a+",
-                                "FIELD5": "Sport 18m",
-                                "Selected ascents": "",
-                                "FIELD7": ""
-                            },
-                            {
-                                "FIELD1": 7,
-                                "Route": "",
-                                "Grade": "★★ Equinox  Set by  Slava Rubin, 2011",
-                                "Style": "FR:6c+",
-                                "FIELD5": "Sport 19m",
-                                "Selected ascents": "",
-                                "FIELD7": ""
-                            },
-                            {
-                                "FIELD1": 8,
-                                "Route": "",
-                                "Grade": "★★★ Red Line  Set by  Max Shuster, 2011",
-                                "Style": "FR:7a+",
-                                "FIELD5": "Sport 20m",
-                                "Selected ascents": "",
-                                "FIELD7": ""
-                            },
-                            {
-                                "FIELD1": 9,
-                                "Route": "",
-                                "Grade": "★★ Ta'al  Set by  Slava Rubin, 2011",
-                                "Style": "FR:6b+",
-                                "FIELD5": "Sport 21m",
-                                "Selected ascents": "",
-                                "FIELD7": ""
-                            },
-                            {
-                                "FIELD1": 10,
-                                "Route": "",
-                                "Grade": "★★ Kipuring  Set by  Max Shuster, 2012",
-                                "Style": "FR:6a",
-                                "FIELD5": "Sport 22m",
-                                "Selected ascents": "",
-                                "FIELD7": ""
-                            }
-                        ]
+                        {
+                            "FIELD1": 1,
+                            "Route": "",
+                            "Grade": "★★ Roi's Roof  FA: Ofer Blutrich  Set by  Roe Midlash, 2007",
+                            "Style": "FR:7b",
+                            "FIELD5": "Sport 12m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 2,
+                            "Route": "",
+                            "Grade": "★★ Blanka  Set by  Nitzan Aurbach, 2007",
+                            "Style": "FR:6b",
+                            "FIELD5": "Sport 12m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 3,
+                            "Route": "",
+                            "Grade": "★★★ The 700 Club  FA: Oleg Margulis  Set by  Slava Rubin, 2011",
+                            "Style": "FR:6c+",
+                            "FIELD5": "Sport 12m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 4,
+                            "Route": "",
+                            "Grade": "★★ Peek  Set by  Boris Ginzburg, 2012",
+                            "Style": "FR:6b+",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 5,
+                            "Route": "",
+                            "Grade": "★★ Strawy Hat  Set by  Max Shuster, 2011",
+                            "Style": "FR:6a",
+                            "FIELD5": "Sport 18m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 6,
+                            "Route": "",
+                            "Grade": "★★ Porebrik  Set by  Max Shuster, 2011",
+                            "Style": "FR:6a+",
+                            "FIELD5": "Sport 18m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 7,
+                            "Route": "",
+                            "Grade": "★★ Equinox  Set by  Slava Rubin, 2011",
+                            "Style": "FR:6c+",
+                            "FIELD5": "Sport 19m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 8,
+                            "Route": "",
+                            "Grade": "★★★ Red Line  Set by  Max Shuster, 2011",
+                            "Style": "FR:7a+",
+                            "FIELD5": "Sport 20m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 9,
+                            "Route": "",
+                            "Grade": "★★ Ta'al  Set by  Slava Rubin, 2011",
+                            "Style": "FR:6b+",
+                            "FIELD5": "Sport 21m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 10,
+                            "Route": "",
+                            "Grade": "★★ Kipuring  Set by  Max Shuster, 2012",
+                            "Style": "FR:6a",
+                            "FIELD5": "Sport 22m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        }
                     ]
                 },
                 {
