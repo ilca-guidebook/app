@@ -8,7 +8,7 @@ export default function climbingRoute({ navigation }) {
       <Text>Welcome the a single route</Text>
       <Button
         title="take me home"
-        onPress={() => navigation.nativate('Home')}
+        onPress={() => navigation.navigate('Crags')}
       />
     </Container>
   )

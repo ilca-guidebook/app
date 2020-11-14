@@ -1,0 +1,15 @@
+{
+    "name": "Gita",
+    "description": "...",
+    "subCrags": [
+        {
+            "name": "Gita West",
+            "sectors": [
+                {
+                    "name": "Finals",
+                    "routes": []
+                }
+            ]
+        }
+    ]
+}

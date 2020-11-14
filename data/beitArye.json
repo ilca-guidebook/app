@@ -1,0 +1,24 @@
+{
+    "name": "Beit Arya",
+    "description": "...",
+    "subCrags": [
+        {
+            "name": "Main Wall",
+            "sectors": [
+                {
+                    "name": "Finals",
+                    "routes": []
+                }
+            ]
+        },
+        {
+            "name": "The Boulder",
+            "sectors": [
+                {
+                    "name": "Finals",
+                    "routes": []
+                }
+            ]
+        }
+    ]
+}

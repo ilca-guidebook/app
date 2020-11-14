@@ -1,5 +1,5 @@
 import React from "react";
-import { FlatList, Text, TouchableHighlight} from "react-native";
+import { FlatList, Text, TouchableHighlight } from "react-native";
 import Container from './styles';
 
 import { useStore } from '../context';
@@ -12,19 +12,32 @@ const CragItemView = styled.View`
   max-width: 600px;
   background-color: #f9c2ff;
   `;
-  
-  const CragTitle = styled.Text`
+
+const CragTitle = styled.Text`
     font-size: 26px;
     font-weight:bold;
 `
 
 const CragItem = ({ name, description, navigation }) => (
-    <TouchableHighlight onPress={() => navigation.navigate('Crag', {name, description})}>
-      <CragItemView >
-            <CragTitle>{name}</CragTitle>
-            <Text>{description}</Text>
-      </CragItemView>
-    </TouchableHighlight>
+  <TouchableHighlight onPress={() => navigation.navigate('Crag', { name, description })}>
+    <CragItemView >
+      <CragTitle>{name}</CragTitle>
+      {/* <Text>{description}</Text> */}
+    </CragItemView>
+  </TouchableHighlight>
+);
+
+const LocationItem = ({ location, crags, navigation }) => (
+  <>
+    <Text>{location}</Text>
+    <FlatList
+      data={crags}
+      renderItem={({ item }) => (
+        <CragItem navigation={navigation} {...item} />
+      )}
+      keyExtractor={item => item.location}
+    />
+  </>
 );
 
 export default function crags({ navigation }) {
@@ -32,16 +45,14 @@ export default function crags({ navigation }) {
   const { crags } = store.cragStore;
   return (
     <Container>
-      <Text>Welcome to the crags ! Where are we climbing today?</Text>
-      {
-         <FlatList
-          data={crags}
-          renderItem={({ item }) => (
-            <CragItem navigation={navigation} {...item} />
-          )}
-          keyExtractor={item => item.name}
-        />
-      }
+      <Text>Choose your Crag</Text>
+      <FlatList
+        data={crags}
+        renderItem={({ item }) => (
+          <LocationItem navigation={navigation} {...item} />
+        )}
+        keyExtractor={item => item.location}
+      />
     </Container>
   )
 }

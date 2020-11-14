@@ -1,5 +1,5 @@
 import React from "react";
-import { Button, Text} from "react-native";
+import { Button, Text } from "react-native";
 import Container from './styles';
 
 import styled from 'styled-components/native'
@@ -13,15 +13,15 @@ const CragDescription = styled.Text`
   max-width: 600px;
 `;
 
-export default function crag( { navigation, route } ) {
-  const {name, description} = route.params;
+export default function crag({ navigation, route }) {
+  const { name, description } = route.params;
   return (
     <Container>
       <CragTitle>Welcome to {name}</CragTitle>
       <CragDescription>{description}</CragDescription>
       <Button
         title="take me home"
-        onPress={() => navigation.push('Home')}
+        onPress={() => navigation.navigate('Crags')}
       />
     </Container>
   )

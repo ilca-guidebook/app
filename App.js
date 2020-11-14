@@ -23,8 +23,8 @@ export default function App() {
   return (
     <StoreProvider value={store}>
       <NavigationContainer>
-        <Stack.Navigator initialRouteName="Home">
-          <Stack.Screen name="Home" component={Home} options={navigatorOptions}/>
+        <Stack.Navigator initialRouteName="Crags">
+          <Stack.Screen name="Home" component={Home} options={navigatorOptions} />
           <Stack.Screen name="Crags" component={Crags} options={navigatorOptions} />
           <Stack.Screen name="Crag" component={Crag} options={navigatorOptions} />
           <Stack.Screen name="ClimbingRoute" component={ClimbingRoute} options={navigatorOptions} />
