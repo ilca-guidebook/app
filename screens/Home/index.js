@@ -1,6 +1,6 @@
 import React from "react";
 import { Button, Text } from "react-native";
-import Container from './styles';
+import { Container } from '../styles/styles';
 
 
 export default function home({ navigation }) {

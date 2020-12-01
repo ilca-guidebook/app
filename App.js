@@ -7,11 +7,11 @@ import React from "react";
 import rootStore from "./stores/rootStore";
 import { StoreProvider } from './context';
 
-import Home from './screens/home';
-import Crags from './screens/crags';
-import Crag from './screens/crag';
-import ClimbingRoute from './screens/climbingRoute';
-import Sector from './screens/sector';
+import Home from './screens/Home';
+import Crags from './screens/Crags';
+import Crag from './screens/Crag';
+import ClimbingRoute from './screens/ClimbingRoute';
+import Sector from './screens/Sector';
 
 import navigatorOptions from './navigatorConfig';
 
