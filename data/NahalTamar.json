@@ -1,0 +1,255 @@
+{
+    "name": "Nahal Tamar",
+    "description": "...",
+    "sectors": [
+        {
+            "name": "Rolling Stones",
+            "routes": [
+                {
+                    "FIELD1": 1,
+                    "Route": "",
+                    "Grade": "Thank God  Set by  Leon Khazanov, Mar 2013",
+                    "Style": "{FR} 6b",
+                    "FIELD5": "Sport 22m",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 2,
+                    "Route": "",
+                    "Grade": "Thank God Forever!  Set by  Leon Khazanov, Mar 2013",
+                    "Style": "{FR} 6a",
+                    "FIELD5": "Sport 28m",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 3,
+                    "Route": "",
+                    "Grade": "Guy's Route  Set by  Guy Mor, Mar 2013",
+                    "Style": "{FR} 6b",
+                    "FIELD5": "Sport 25m",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 4,
+                    "Route": "",
+                    "Grade": "Psychometric  Set by  Eli Senayzer, Mar 2013",
+                    "Style": "{FR} 6a+",
+                    "FIELD5": "Sport 25m",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 5,
+                    "Route": "",
+                    "Grade": "Broom  Set by  Max Shuster, Dec 2012",
+                    "Style": "{FR} 5c",
+                    "FIELD5": "Sport 25m",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 6,
+                    "Route": "",
+                    "Grade": "Slowly & Carefully  Set by  Eli Gordon, Mar 2013",
+                    "Style": "{FR} 6b",
+                    "FIELD5": "Sport 25m",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 7,
+                    "Route": "",
+                    "Grade": "Summer Is Coming  Set by  Guy Mor, Mar 2013",
+                    "Style": "{FR} 6a",
+                    "FIELD5": "Sport 22m",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 8,
+                    "Route": "",
+                    "Grade": "Zig Zag  Set by  Michael Kroitoru, Mar 2013",
+                    "Style": "{FR} 5c",
+                    "FIELD5": "Sport 20m, 9",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 9,
+                    "Route": "",
+                    "Grade": "End Of The World  Set by  Gili Tenne & Nimrod Nachmias, Dec 2012",
+                    "Style": "{FR} 5c",
+                    "FIELD5": "Sport 18m",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 10,
+                    "Route": "",
+                    "Grade": "End Of The World To The Left  Set by  Gili Tenne & Nimrod Nachmias, Dec 2012",
+                    "Style": "{FR} 5c",
+                    "FIELD5": "Sport 18m",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 11,
+                    "Route": "",
+                    "Grade": "Pearl Of Eilat  Set by  Or Wechsler, Mar 2013",
+                    "Style": "{FR} 6b+",
+                    "FIELD5": "Sport 15m",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 12,
+                    "Route": "",
+                    "Grade": "Jaro  Set by  Tom Dotan, Mar 2013",
+                    "Style": "{FR} 6b",
+                    "FIELD5": "Sport 15m, 6",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 13,
+                    "Route": "",
+                    "Grade": "Ice Grandpa  Set by  Alex Lurye, Mar 2013",
+                    "Style": "{FR} 6a+",
+                    "FIELD5": "Sport 14m",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 14,
+                    "Route": "",
+                    "Grade": "By The Way To The Wedding  Set by  Tal Azulai, Mar 2013",
+                    "Style": "{FR} 5c",
+                    "FIELD5": "Sport 12m, 5",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 15,
+                    "Route": "",
+                    "Grade": "Back In The Game  Set by  Tal Azulai, Mar 2013",
+                    "Style": "{FR} 6a",
+                    "FIELD5": "Sport 12m, 7",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 16,
+                    "Route": "",
+                    "Grade": "Tal's Route  Set by  Tal Azulay, Mar 2013",
+                    "Style": "{FR} 5c",
+                    "FIELD5": "Sport 12m",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 17,
+                    "Route": "",
+                    "Grade": "I and Oron  Set by  Tal Azulai & Oron, Mar 2013",
+                    "Style": "{FR} 5b",
+                    "FIELD5": "Sport 12m, 5",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                }
+            ]
+        },
+        {
+            "name": "Middle",
+            "routes": [
+                {
+                    "FIELD1": 1,
+                    "Route": "",
+                    "Grade": "Revenge To  Raccoon  Set by  Or Wechsler, Mar 2013",
+                    "Style": "{FR} 6b",
+                    "FIELD5": "Sport 15m",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 2,
+                    "Route": "",
+                    "Grade": "Slopy Land  Set by  Alex Lurye & Meir Ashkenazi, Mar 2013",
+                    "Style": "{FR} 6b+",
+                    "FIELD5": "Sport 15m",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 3,
+                    "Route": "",
+                    "Grade": "Ze'evi's Route  Set by  Jonathan Ze'evi, Mar 2013",
+                    "Style": "{FR} 6a",
+                    "FIELD5": "Sport 15m",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 4,
+                    "Route": "",
+                    "Grade": "White Breast  Set by  Valeri Frumkin, Mar 2013",
+                    "Style": "{FR} 6a",
+                    "FIELD5": "Sport 15m",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 5,
+                    "Route": "",
+                    "Grade": "New Page  Set by  Tom Dotan, Mar 2013",
+                    "Style": "{FR} 5c",
+                    "FIELD5": "Sport 15m, 5",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                }
+            ]
+        },
+        {
+            "name": "South",
+            "routes": [
+                {
+                    "FIELD1": 1,
+                    "Route": "",
+                    "Grade": "On The Corner  Set by  Moti Elkalai, Mar 2013",
+                    "Style": "",
+                    "FIELD5": "Sport 12m",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 2,
+                    "Route": "",
+                    "Grade": "On The Face 1  Set by  Moti Elkalai, Mar 2013",
+                    "Style": "",
+                    "FIELD5": "Sport 12m",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 3,
+                    "Route": "",
+                    "Grade": "On The Face 2  Set by  Jonathan Ze'evi, Mar 2013",
+                    "Style": "",
+                    "FIELD5": "Sport 12m",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 4,
+                    "Route": "",
+                    "Grade": "Gargamel  Set by  Valeri Frumkin, Mar 2013",
+                    "Style": "{FR} 6c",
+                    "FIELD5": "Sport 12m, 6",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                }
+            ]
+        }
+    ]
+}

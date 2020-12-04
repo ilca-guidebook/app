@@ -1,0 +1,455 @@
+{
+    "name": "Beit Arya",
+    "description": "Decent crag with a variety of difficulties.",
+    "access": "Beit Arye is an Israeli settlement in the occupied West Bank. As the crag (main wall) is within the fenced-off area of the settlement, you have to enter the settlement gates in order to reach it. If you leave a passport with the security guard he will give you a key to pass through the fence. Enter Beit Arye Settlement and ask locals how to get to the fence with the door that leads to the climbing area (main wall). Pass through and follow the trail first left and then right down to the cliff.",
+    "subCrags": [
+        {
+            "name": "Main Wall",
+            "sectors": [
+                {
+                    "name": "The Cave",
+                    "routes": [
+                        {
+                            "FIELD1": 1,
+                            "Route": "",
+                            "Grade": "Super Daddy  Set by  Ran Shadmi & Nimrod Nachmias, 2010",
+                            "Style": "{FR} 6a",
+                            "FIELD5": "Sport 23m, 9",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 2,
+                            "Route": "",
+                            "Grade": "★★ Max From The Future  Set by  Alex Luriye,  Guy Mor & Nimrod Nachmias, 2010",
+                            "Style": "{FR} 6a+",
+                            "FIELD5": "Sport 23m, 9",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 3,
+                            "Route": "",
+                            "Grade": "★★ Fredom to Climb  Set by  Alex Luriye,  Guy Mor & Nimrod Nachmias, 2010",
+                            "Style": "FR:6b+",
+                            "FIELD5": "Sport 23m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 4,
+                            "Route": "",
+                            "Grade": "★★ Moses's First Ascent  Set by  Guy Mor, 12 Apr 2013",
+                            "Style": "{FR} 6c+",
+                            "FIELD5": "Sport 12m, 6",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 5,
+                            "Route": "",
+                            "Grade": "★★ The roof is on fire  FA: Alex Lurye  Set by  Nimrod Nachmias & Alex Lurye, 2014",
+                            "Style": "{FR} 6c",
+                            "FIELD5": "Sport 25m, 8",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 6,
+                            "Route": "",
+                            "Grade": "One Step In The Dust  Set by  Alex Luriye & Zvika Veig, 2011",
+                            "Style": "{FR} 6a",
+                            "FIELD5": "Sport",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 7,
+                            "Route": "",
+                            "Grade": "Mother Earth  Set by  Nimrod Nachmias & Zvika Veig, 2011",
+                            "Style": "{FR} 6b",
+                            "FIELD5": "Sport",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 8,
+                            "Route": "",
+                            "Grade": "Dag Nahash  Set by  Alex Lurye, 2011",
+                            "Style": "{FR} 5b",
+                            "FIELD5": "Sport",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 9,
+                            "Route": "",
+                            "Grade": "Route #8  Set by  Jenya Papir, 2011",
+                            "Style": "{FR} 5c",
+                            "FIELD5": "Sport",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 10,
+                            "Route": "",
+                            "Grade": "Route #9  Set by  Uri Assido, 2011",
+                            "Style": "{FR} 5b",
+                            "FIELD5": "Sport",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "The Shelf",
+                    "routes": [
+                        {
+                            "FIELD1": 1,
+                            "Route": "",
+                            "Grade": "Judah & Samaria Express  Set by  Noam Weiss, 2007",
+                            "Style": "{FR} 6a",
+                            "FIELD5": "Sport 17m, 9",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 2,
+                            "Route": "",
+                            "Grade": "★★ Hare Krishna",
+                            "Style": "{FR} 6a+",
+                            "FIELD5": "Sport 14m, 6",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 3,
+                            "Route": "",
+                            "Grade": "★ Route #3",
+                            "Style": "{FR} 6a",
+                            "FIELD5": "Sport 14m, 6",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 4,
+                            "Route": "",
+                            "Grade": "★ Hard Left",
+                            "Style": "{FR} 6b",
+                            "FIELD5": "Sport 14m, 6",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 5,
+                            "Route": "",
+                            "Grade": "★★ Kings Road  Set by  Alon Malachi & Arik Lerne, 1994",
+                            "Style": "{FR} 6c",
+                            "FIELD5": "Sport 15m, 7",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 6,
+                            "Route": "",
+                            "Grade": "★★ The Lizard  Set by  Amos, 1994",
+                            "Style": "{FR} 6c",
+                            "FIELD5": "Sport 15m, 7",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 7,
+                            "Route": "",
+                            "Grade": "★★ Maya The Bee  Set by  Oded Levonson, 1994",
+                            "Style": "{FR} 6c",
+                            "FIELD5": "Sport 12m, 6",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 8,
+                            "Route": "",
+                            "Grade": "★ Is It Far?  Set by  Chen, 1994",
+                            "Style": "{FR} 6c",
+                            "FIELD5": "Sport 13m, 6",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 9,
+                            "Route": "",
+                            "Grade": "S.M.C.  Set by  Chen, 1994",
+                            "Style": "{FR} 5c",
+                            "FIELD5": "Sport 12m, 6",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Prison 4 / Main",
+                    "routes": [
+                        {
+                            "FIELD1": 1,
+                            "Route": "",
+                            "Grade": "★★ Hitchcock  Set by  Daniel Shalit, 2001  Set  2014",
+                            "Style": "{FR} 6c",
+                            "FIELD5": "Sport 15m, 8",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 2,
+                            "Route": "",
+                            "Grade": "★★ Circumcision  Set by  Kobi & Yaniv, 1997",
+                            "Style": "{FR} 6c",
+                            "FIELD5": "Sport 22m, 8",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 3,
+                            "Route": "",
+                            "Grade": "unknown New hard line in starting on Circumcision and then moving up right the steep face.",
+                            "Style": "{FR} 7c",
+                            "FIELD5": "Sport",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 4,
+                            "Route": "",
+                            "Grade": "★★★ Take It Or Live It  Set by  Yaniv Shezifi, 1998",
+                            "Style": "{FR} 7b+",
+                            "FIELD5": "Sport 23m, 7",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 5,
+                            "Route": "",
+                            "Grade": "★★ Vegemite Sandwich Go straight up for a 7c or snatch some holds from Picadilly on the right to make it 7a.   Set by  Yaniv Shezifi, 1994",
+                            "Style": "{FR} 7a",
+                            "FIELD5": "Sport 25m, 9",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 6,
+                            "Route": "",
+                            "Grade": "★★★ Piccadilly",
+                            "Style": "{FR} 6b",
+                            "FIELD5": "Sport 23m, 6",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 7,
+                            "Route": "",
+                            "Grade": "★★ The Piece",
+                            "Style": "{FR} 6a",
+                            "FIELD5": "Sport 25m, 8",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 8,
+                            "Route": "",
+                            "Grade": "The Snake",
+                            "Style": "{FR} 6b+",
+                            "FIELD5": "Mixed trad 10m, 2",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 9,
+                            "Route": "",
+                            "Grade": "★ Shpitz",
+                            "Style": "{FR} 7a",
+                            "FIELD5": "Sport 10m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 10,
+                            "Route": "",
+                            "Grade": "★ Keyhole  Set by  Yaniv Shezifi, 1993",
+                            "Style": "{FR} 6c+",
+                            "FIELD5": "Sport 10m, 4",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 11,
+                            "Route": "",
+                            "Grade": "★ Midlife  Set by  Yaniv Shezifi, 1995",
+                            "Style": "{FR} 6c",
+                            "FIELD5": "Sport 8m, 4",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 12,
+                            "Route": "",
+                            "Grade": "Unknown (1st route right of the small roof)  Set by  Alex Lurye, 2016",
+                            "Style": "{FR} 6a",
+                            "FIELD5": "Sport 22m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 13,
+                            "Route": "",
+                            "Grade": "★★ Yair's Stairs",
+                            "Style": "{FR} 6b",
+                            "FIELD5": "Sport 21m, 8",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 14,
+                            "Route": "",
+                            "Grade": "★★ Prison 4  Set by  Yaniv Shezifi, 1993",
+                            "Style": "{FR} 6b",
+                            "FIELD5": "Sport 22m, 7",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 15,
+                            "Route": "",
+                            "Grade": "★★ Never Upset Mom",
+                            "Style": "{FR} 6b+",
+                            "FIELD5": "Sport 21m, 8",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 16,
+                            "Route": "",
+                            "Grade": "★ 50 shades of grey  Set by  Alex Lurye, 21 Apr 2014",
+                            "Style": "{FR} 6a+",
+                            "FIELD5": "Sport",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "The Boulder",
+            "routes": [
+                {
+                    "FIELD1": 1,
+                    "Route": "",
+                    "Grade": "Balance",
+                    "Style": "FR:6a+",
+                    "FIELD5": "Sport 10m, 4",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 2,
+                    "Route": "",
+                    "Grade": "Tendentious  Set by  Adi Boyango, 1993",
+                    "Style": "FR:6b+",
+                    "FIELD5": "Sport 10m, 4",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 3,
+                    "Route": "",
+                    "Grade": "Route #3",
+                    "Style": "FR:6c+",
+                    "FIELD5": "Sport 10m, 2",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 4,
+                    "Route": "",
+                    "Grade": "The Holes",
+                    "Style": "{FR} 5c",
+                    "FIELD5": "Top rope 10m",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 5,
+                    "Route": "",
+                    "Grade": "The Clown  Set by  Tal Azulay, 1993",
+                    "Style": "FR:6a",
+                    "FIELD5": "Sport 3",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 6,
+                    "Route": "",
+                    "Grade": "Bridged",
+                    "Style": "FR:6a+",
+                    "FIELD5": "Sport 10m, 1",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 7,
+                    "Route": "",
+                    "Grade": "The Stomach",
+                    "Style": "FR:6c",
+                    "FIELD5": "Sport 10m, 3",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 8,
+                    "Route": "",
+                    "Grade": "Fork",
+                    "Style": "FR:6b",
+                    "FIELD5": "Sport 10m, 3",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 9,
+                    "Route": "",
+                    "Grade": "Route 9",
+                    "Style": "FR:5c",
+                    "FIELD5": "Top rope 10m",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 10,
+                    "Route": "",
+                    "Grade": "Route 10",
+                    "Style": "FR:5b",
+                    "FIELD5": "Top rope 7m",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 11,
+                    "Route": "",
+                    "Grade": "Uri's Garden  Set by  Arik Lerner, 1993",
+                    "Style": "FR:5c",
+                    "FIELD5": "Sport 10m, 4",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 12,
+                    "Route": "",
+                    "Grade": "The Cone",
+                    "Style": "FR:6a",
+                    "FIELD5": "Sport 10m, 4",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                }
+            ]
+        }
+    ]
+}

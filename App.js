@@ -7,10 +7,11 @@ import React from "react";
 import rootStore from "./stores/rootStore";
 import { StoreProvider } from './context';
 
-import Home from './screens/home';
-import Crags from './screens/crags';
-import Crag from './screens/crag';
-import ClimbingRoute from './screens/climbingRoute';
+import Home from './screens/Home';
+import Crags from './screens/Crags';
+import Crag from './screens/Crag';
+import ClimbingRoute from './screens/ClimbingRoute';
+import Sector from './screens/Sector';
 
 import navigatorOptions from './navigatorConfig';
 
@@ -23,10 +24,11 @@ export default function App() {
   return (
     <StoreProvider value={store}>
       <NavigationContainer>
-        <Stack.Navigator initialRouteName="Home">
-          <Stack.Screen name="Home" component={Home} options={navigatorOptions}/>
+        <Stack.Navigator initialRouteName="Crags">
+          <Stack.Screen name="Home" component={Home} options={navigatorOptions} />
           <Stack.Screen name="Crags" component={Crags} options={navigatorOptions} />
           <Stack.Screen name="Crag" component={Crag} options={navigatorOptions} />
+          <Stack.Screen name="Sector" component={Sector} options={navigatorOptions} />
           <Stack.Screen name="ClimbingRoute" component={ClimbingRoute} options={navigatorOptions} />
         </Stack.Navigator>
       </NavigationContainer>

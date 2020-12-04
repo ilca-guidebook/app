@@ -1,6 +1,6 @@
 import styled from 'styled-components/native'
 
-const Container = styled.SafeAreaView`
+export const Container = styled.SafeAreaView`
   display: flex;
   background-color: #fff;
   width: 100%;
@@ -10,5 +10,3 @@ const Container = styled.SafeAreaView`
   flex-direction: column;
   padding: 15px 10px;
 `;
-
-export default Container

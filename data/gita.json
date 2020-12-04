@@ -1,0 +1,1445 @@
+{
+    "name": "Gita",
+    "description": "...",
+    "subCrags": [
+        {
+            "name": "Gita West",
+            "sectors": [
+                {
+                    "name": "Finals",
+                    "routes": [
+                        {
+                            "FIELD1": 1,
+                            "Route": "",
+                            "Grade": "★★ Dimon  FA: Ofer Blutrich  Set by  Max Shuster, 2007",
+                            "Style": "{FR} 8a+",
+                            "FIELD5": "Sport 20m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 2,
+                            "Route": "",
+                            "Grade": "★★ Skylark  Set by  Max Shuster & Boris Ginzburg, 2007",
+                            "Style": "{FR} 6b+",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 3,
+                            "Route": "",
+                            "Grade": "★★ Kicur  Set by  Max Shuster, 2007",
+                            "Style": "{FR} 6c+",
+                            "FIELD5": "Sport 12m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 4,
+                            "Route": "",
+                            "Grade": "★★ Inglorious Bastard  Set by  Ofer Blutrich, 2014",
+                            "Style": "{FR} 5c+",
+                            "FIELD5": "Sport",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 5,
+                            "Route": "",
+                            "Grade": "★★ Slonik  Set by  Max Shuster, 2007",
+                            "Style": "{FR} 4+",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 6,
+                            "Route": "",
+                            "Grade": "★★ Yeti's Footprint  Set by  Max Shuster, 2007",
+                            "Style": "{FR} 7a",
+                            "FIELD5": "Sport 10m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 7,
+                            "Route": "",
+                            "Grade": "★★ Cracker  Set by  Slava Rubin, 2011",
+                            "Style": "{FR} 6b",
+                            "FIELD5": "Sport 10m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 8,
+                            "Route": "",
+                            "Grade": "★ Pterodactyls  Set by  Slava Rubin & Boris Ginzburg, 2007",
+                            "Style": "{FR} 7a",
+                            "FIELD5": "Sport 17m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 9,
+                            "Route": "",
+                            "Grade": "★★ Reflex  Set by  Max Shuster, 2007",
+                            "Style": "{FR} 7a+",
+                            "FIELD5": "Sport 18m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 10,
+                            "Route": "",
+                            "Grade": "★★ Relax  Set by  Max Shuster, 2007",
+                            "Style": "{FR} 7b",
+                            "FIELD5": "Sport 18m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 11,
+                            "Route": "",
+                            "Grade": "★★ Memory  Set by  Max Shuster, 2011",
+                            "Style": "{FR} 6c",
+                            "FIELD5": "Sport 17m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Preliminaries",
+                    "routes": [
+                        {
+                            "FIELD1": 1,
+                            "Route": "",
+                            "Grade": "★★★ Irish Cream  Set by  Slava Rubin & Boris Ginzburg, 2007",
+                            "Style": "FR:6b",
+                            "FIELD5": "Sport 16m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 2,
+                            "Route": "",
+                            "Grade": "★ Black Coffee  Set by  Slava Rubin & Boris Ginzburg, 2007",
+                            "Style": "FR:6b+",
+                            "FIELD5": "Sport 18m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 3,
+                            "Route": "",
+                            "Grade": "★ Starter  Set by  Max Shuster, 2007",
+                            "Style": "FR:6a+",
+                            "FIELD5": "Sport 20m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 4,
+                            "Route": "",
+                            "Grade": "★★ Tim-Tom  Set by  Max Shuster, 2007",
+                            "Style": "FR:7a+",
+                            "FIELD5": "Sport 20m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 5,
+                            "Route": "",
+                            "Grade": "★★ Cuckoo Nest  Set by  Slava Rubin & Boris Ginzburg, 2007",
+                            "Style": "FR:6c",
+                            "FIELD5": "Sport 20m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 6,
+                            "Route": "",
+                            "Grade": "★★★ Yoav's Route  FA: Yoav Nir  Set by  Max Shuster, 2007",
+                            "Style": "FR:6c+",
+                            "FIELD5": "Sport 22m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Shooting Range",
+                    "routes": [
+                        {
+                            "FIELD1": 1,
+                            "Route": "",
+                            "Grade": "★★★ Tufaphobia  Set by  Slava Rubin, 2011",
+                            "Style": "FR:7a",
+                            "FIELD5": "Sport 12m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 2,
+                            "Route": "",
+                            "Grade": "★★ Dandi  Set by  Slava Rubin, 2011",
+                            "Style": "FR:6c",
+                            "FIELD5": "Sport 13m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 3,
+                            "Route": "",
+                            "Grade": "★ Eeyore The Donkey  Set by  Max Shuster & Boris Ginzburg, 2011",
+                            "Style": "FR:7a",
+                            "FIELD5": "Sport 18m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 4,
+                            "Route": "",
+                            "Grade": "★ Winnie The Pooh  Set by  Max Shuster, 2011",
+                            "Style": "FR:6a",
+                            "FIELD5": "Sport 20m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 5,
+                            "Route": "",
+                            "Grade": "★★★ Offroad  Set by  Max Shuster, 2007",
+                            "Style": "FR:6b",
+                            "FIELD5": "Sport 23m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 6,
+                            "Route": "",
+                            "Grade": "★★★ Drive On  Set by  Slava Rubin, 2011",
+                            "Style": "FR:6b+",
+                            "FIELD5": "Sport 22m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 7,
+                            "Route": "",
+                            "Grade": "★★ Knas  Set by  Oren Nogradi & Arnon Nelzer, 2007",
+                            "Style": "FR:6a",
+                            "FIELD5": "Sport 24m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 8,
+                            "Route": "",
+                            "Grade": "★★ Kitty's Eyes  Set by  Roe Midlash, 2007",
+                            "Style": "FR:5c",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 9,
+                            "Route": "",
+                            "Grade": "★★ Mickey Mouse  Set by  Slava Rubin, 2011",
+                            "Style": "FR:5c+",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 10,
+                            "Route": "",
+                            "Grade": "★ Tayelet  Set by  Max Shuster, 2007",
+                            "Style": "FR:6a+",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 11,
+                            "Route": "",
+                            "Grade": "★ Call To Mushroom  Set  2007",
+                            "Style": "FR:6a",
+                            "FIELD5": "Sport 18m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 12,
+                            "Route": "",
+                            "Grade": "★ Hang Over  Set  2007",
+                            "Style": "FR:6b+",
+                            "FIELD5": "Sport 18m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 13,
+                            "Route": "",
+                            "Grade": "★★ Tic-Tac-Toe  Set by  Max Shuster,  Slava Rubin & Boris Ginzburg, 2011",
+                            "Style": "FR:6c",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 14,
+                            "Route": "",
+                            "Grade": "★★★ Domino  Set by  Max Shuster,  Slava Rubin & Boris Ginzburg, 2011",
+                            "Style": "FR:6c",
+                            "FIELD5": "Sport 16m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 15,
+                            "Route": "",
+                            "Grade": "★★ Puncher  Set by  Slava Rubin, 2011",
+                            "Style": "FR:7a+",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 16,
+                            "Route": "",
+                            "Grade": "★★ Up!  Set by  Boris Ginzburg, 2011",
+                            "Style": "FR:6c+",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 17,
+                            "Route": "",
+                            "Grade": "★★ Shrek  Set by  Slava Rubin & Boris Ginzburg, 2011",
+                            "Style": "FR:6b",
+                            "FIELD5": "Sport 20m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 18,
+                            "Route": "",
+                            "Grade": "★ F-factor  Set by  Slava Rubin, 2011",
+                            "Style": "FR:6a+",
+                            "FIELD5": "Sport 20m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 19,
+                            "Route": "",
+                            "Grade": "★★★ Totoro  Set by  Slava Rubin, 2011",
+                            "Style": "FR:6b",
+                            "FIELD5": "Sport 22m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 20,
+                            "Route": "",
+                            "Grade": "★★ Hide & Seek  Set by  Max Shuster, 2011",
+                            "Style": "FR:5c",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Isolations",
+                    "routes": [
+                        {
+                            "FIELD1": 1,
+                            "Route": "",
+                            "Grade": "★★ Roi's Roof  FA: Ofer Blutrich  Set by  Roe Midlash, 2007",
+                            "Style": "FR:7b",
+                            "FIELD5": "Sport 12m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 2,
+                            "Route": "",
+                            "Grade": "★★ Blanka  Set by  Nitzan Aurbach, 2007",
+                            "Style": "FR:6b",
+                            "FIELD5": "Sport 12m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 3,
+                            "Route": "",
+                            "Grade": "★★★ The 700 Club  FA: Oleg Margulis  Set by  Slava Rubin, 2011",
+                            "Style": "FR:6c+",
+                            "FIELD5": "Sport 12m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 4,
+                            "Route": "",
+                            "Grade": "★★ Peek  Set by  Boris Ginzburg, 2012",
+                            "Style": "FR:6b+",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 5,
+                            "Route": "",
+                            "Grade": "★★ Strawy Hat  Set by  Max Shuster, 2011",
+                            "Style": "FR:6a",
+                            "FIELD5": "Sport 18m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 6,
+                            "Route": "",
+                            "Grade": "★★ Porebrik  Set by  Max Shuster, 2011",
+                            "Style": "FR:6a+",
+                            "FIELD5": "Sport 18m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 7,
+                            "Route": "",
+                            "Grade": "★★ Equinox  Set by  Slava Rubin, 2011",
+                            "Style": "FR:6c+",
+                            "FIELD5": "Sport 19m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 8,
+                            "Route": "",
+                            "Grade": "★★★ Red Line  Set by  Max Shuster, 2011",
+                            "Style": "FR:7a+",
+                            "FIELD5": "Sport 20m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 9,
+                            "Route": "",
+                            "Grade": "★★ Ta'al  Set by  Slava Rubin, 2011",
+                            "Style": "FR:6b+",
+                            "FIELD5": "Sport 21m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 10,
+                            "Route": "",
+                            "Grade": "★★ Kipuring  Set by  Max Shuster, 2012",
+                            "Style": "FR:6a",
+                            "FIELD5": "Sport 22m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Kamchatka",
+                    "routes": [
+                        {
+                            "FIELD1": 1,
+                            "Route": "",
+                            "Grade": "★ Small Cave  Set by  Slava Rubin, 2012",
+                            "Style": "{FR} 6a",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 2,
+                            "Route": "",
+                            "Grade": "★ Vandal  Set by  Slava Rubin & Boris Ginzburg, 2012",
+                            "Style": "{FR} 6c",
+                            "FIELD5": "Sport 14m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 3,
+                            "Route": "",
+                            "Grade": "★★★ 3rd Dimention  Set by  Slava Rubin, 2012",
+                            "Style": "{FR} 7a",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 4,
+                            "Route": "",
+                            "Grade": "★★ Max's Fantasy  Set by  Max Shuster, 2012",
+                            "Style": "{FR} 6c",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 5,
+                            "Route": "",
+                            "Grade": "★★ Storm  Set by  Slava Rubin, 2012",
+                            "Style": "{FR} 6b",
+                            "FIELD5": "Sport 13m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 6,
+                            "Route": "",
+                            "Grade": "★ Open Book  Set by  Max Shuster & Boris Ginzburg, 2012",
+                            "Style": "{FR} 6a",
+                            "FIELD5": "Sport 14m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 7,
+                            "Route": "",
+                            "Grade": "★★ Mystery  Set by  Max Shuster, 2012",
+                            "Style": "{FR} 6a+",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 8,
+                            "Route": "",
+                            "Grade": "★★ Lost Mark  Set by  Slava Rubin, 2012",
+                            "Style": "{FR} 6a",
+                            "FIELD5": "Sport 17m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 9,
+                            "Route": "",
+                            "Grade": "★★ Inception  Set by  Slava Rubin, 2012",
+                            "Style": "{FR} 6b",
+                            "FIELD5": "Sport 14m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 10,
+                            "Route": "",
+                            "Grade": "★★★ A Beautiful Mind  Set by  Slava Rubin, 2012",
+                            "Style": "{FR} 6c",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 11,
+                            "Route": "",
+                            "Grade": "★ TBD1  Set by  Max Shuster, 2012",
+                            "Style": "{FR} 6b",
+                            "FIELD5": "Sport 14m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 12,
+                            "Route": "",
+                            "Grade": "★★ TBD2  Set by  Slava Rubin & Aya Porat, 2012",
+                            "Style": "{FR} 6a+",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 13,
+                            "Route": "",
+                            "Grade": "★ Sahalin  Set by  Max Shuster, 2012",
+                            "Style": "{FR} 6a+",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 14,
+                            "Route": "",
+                            "Grade": "★★ Kamchatka  Set by  Slava Rubin, 2012",
+                            "Style": "{FR} 6b",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "name": "Gita East",
+            "sectors": [
+                {
+                    "name": "Hilton",
+                    "routes": [
+                        {
+                            "FIELD1": 1,
+                            "Route": "",
+                            "Grade": "★ It's All Yours  Set by  Felix Shlomovich, 2001",
+                            "Style": "{FR} 5b",
+                            "FIELD5": "Sport 10m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 2,
+                            "Route": "",
+                            "Grade": "★★ Drum  Set by  Max Shuster, 2001",
+                            "Style": "{FR} 5c",
+                            "FIELD5": "Sport 13m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 3,
+                            "Route": "",
+                            "Grade": "★ Sex  Set by  Felix Shlomovich, 2001",
+                            "Style": "{FR} 6a",
+                            "FIELD5": "Sport 12m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 4,
+                            "Route": "",
+                            "Grade": "★ Drugs  Set by  Felix Shlomovich, 2001",
+                            "Style": "{FR} 6a+",
+                            "FIELD5": "Sport 12m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 5,
+                            "Route": "",
+                            "Grade": "★★ Rock'n'Roll  Set by  Felix Shlomovich & Max Shuster, 2001",
+                            "Style": "{FR} 6b",
+                            "FIELD5": "Sport 12m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 6,
+                            "Route": "",
+                            "Grade": "★ Hobbit  Set by  Max Shuster & Boris Ginzburg, 2005",
+                            "Style": "{FR} 6c",
+                            "FIELD5": "Sport 8m, 4",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 7,
+                            "Route": "",
+                            "Grade": "★★ Gandalf  Set by  Max Shuster & Boris Ginzburg, 2005",
+                            "Style": "{FR} 7a",
+                            "FIELD5": "Sport 8m, 4",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 8,
+                            "Route": "",
+                            "Grade": "★★★ Hilton  Set by  Elad Omer & Yotam Orchan, 2001",
+                            "Style": "{FR} 7a",
+                            "FIELD5": "Sport 22m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 9,
+                            "Route": "",
+                            "Grade": "★★★ Still Optimistic  Set by  Felix Shlomovich & Yotam Orchan, 2001",
+                            "Style": "{FR} 6c",
+                            "FIELD5": "Sport 18m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 10,
+                            "Route": "",
+                            "Grade": "★★ Pinocchio  Set by  Slava Rubin, 2011",
+                            "Style": "{FR} 6c+",
+                            "FIELD5": "Sport 14m, 6",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 11,
+                            "Route": "",
+                            "Grade": "★ Tetris  Set by  Shimon Bari,  Ofer Blutrich & Daniel Katorza, 2002",
+                            "Style": "{FR} 6b+",
+                            "FIELD5": "Sport 10m, 5",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 12,
+                            "Route": "",
+                            "Grade": "★★ Death Becomes Her  Set by  Ofer Blutrich & Oren Nogradi, 2003",
+                            "Style": "{FR} 7a",
+                            "FIELD5": "Sport 10m, 5",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Walk About",
+                    "routes": [
+                        {
+                            "FIELD1": 1,
+                            "Route": "",
+                            "Grade": "★★ Cactus  Set by  Felix Shlomovich, 2001",
+                            "Style": "{FR} 6c",
+                            "FIELD5": "Sport 25m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 2,
+                            "Route": "",
+                            "Grade": "★★★ Berta  Set by  Max Shuster,  Dima Fridman & Yotam Orchan, 2001",
+                            "Style": "{FR} 6a+",
+                            "FIELD5": "Sport 25m, 11",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 3,
+                            "Route": "",
+                            "Grade": "★★★ Walk About  Set by  Felix Shlomovich & Max Shuster, 2001",
+                            "Style": "{FR} 5c",
+                            "FIELD5": "Sport 30m, 14",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 4,
+                            "Route": "",
+                            "Grade": "★★★ Learning To Fly  Set by  Felix Shlomovich, 2001",
+                            "Style": "{FR} 6c",
+                            "FIELD5": "Sport 25m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 5,
+                            "Route": "",
+                            "Grade": "★★ Sunny  Set by  Felix Shlomovich, 2001",
+                            "Style": "{FR} 6b",
+                            "FIELD5": "Sport 25m, 13",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 6,
+                            "Route": "",
+                            "Grade": "★ Blade Runner  Set by  Slava Rubin, 2010",
+                            "Style": "{FR} 5c+",
+                            "FIELD5": "Sport 22m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 7,
+                            "Route": "",
+                            "Grade": "★ Chimney  Set by  Slava Rubin, 2011",
+                            "Style": "{FR} 6a+",
+                            "FIELD5": "Sport 22m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "The Stage",
+                    "routes": [
+                        {
+                            "FIELD1": 1,
+                            "Route": "",
+                            "Grade": "★★ Rolling Stones  Set by  Max Shuster, 2005",
+                            "Style": "FR:6a",
+                            "FIELD5": "Sport 25m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 2,
+                            "Route": "",
+                            "Grade": "★★★ Miss U  Set by  Max Shuster, 2005",
+                            "Style": "{FR} 6a",
+                            "FIELD5": "Sport 25m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 3,
+                            "Route": "",
+                            "Grade": "★★ Tanto  Set by  Felix Shlomovich & Avi Weiss, 2001",
+                            "Style": "{FR} 6b",
+                            "FIELD5": "Sport 22m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 4,
+                            "Route": "",
+                            "Grade": "★★★ Aqua  Set by  Felix Shlomovich & Elad Omer, 2001",
+                            "Style": "{FR} 6b+",
+                            "FIELD5": "Sport 22m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 5,
+                            "Route": "",
+                            "Grade": "★★★ The Stage",
+                            "Style": "{FR} 6b",
+                            "FIELD5": "Trad 23m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 6,
+                            "Route": "",
+                            "Grade": "★★★ Punks Around The Corner  Set by  Yotam Orchan, 2001",
+                            "Style": "{FR} 6c",
+                            "FIELD5": "Sport 23m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 7,
+                            "Route": "",
+                            "Grade": "★★ Lighter  Set by  Max Shuster & Dima Fridman, 2001",
+                            "Style": "{FR} 6b",
+                            "FIELD5": "Sport 20m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 8,
+                            "Route": "",
+                            "Grade": "★★ Take Me, Sharon!  Set by  Ofer Blutrich, 2003",
+                            "Style": "{FR} 6b",
+                            "FIELD5": "Sport 20m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 9,
+                            "Route": "",
+                            "Grade": "★★ The Book Of Books",
+                            "Style": "{FR} 6a",
+                            "FIELD5": "Trad 18m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 10,
+                            "Route": "",
+                            "Grade": "★★ Brown Sugar  Set by  Felix Shlomovich & Elad Omer, 2000",
+                            "Style": "{FR} 6b+",
+                            "FIELD5": "Sport 18m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 11,
+                            "Route": "",
+                            "Grade": "★★ Pussy  Set by  Felix Shlomovich, 2000",
+                            "Style": "{FR} 6a+",
+                            "FIELD5": "Sport 18m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 12,
+                            "Route": "",
+                            "Grade": "★★ Summer Rain  Set by  Boris Ginzburg, 2005",
+                            "Style": "{FR} 6b",
+                            "FIELD5": "Sport 24m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 13,
+                            "Route": "",
+                            "Grade": "★★ Baiba  Set by  Max Shuster & Ze'ev Glozman, 2005",
+                            "Style": "{FR} 6c",
+                            "FIELD5": "Sport 25m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Via Ferrata",
+                    "routes": [
+                        {
+                            "FIELD1": 2,
+                            "Route": "",
+                            "Grade": "★★ Premiere  Set by  Slava Rubin, 2010",
+                            "Style": "FR:6a+",
+                            "FIELD5": "Sport 12m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 3,
+                            "Route": "",
+                            "Grade": "★★ A Substitute Teacher  Set by  Oren Nogradi, 2010",
+                            "Style": "FR:6b",
+                            "FIELD5": "Sport 10m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 4,
+                            "Route": "",
+                            "Grade": "★★ Gyo Gyo  Set by  Oren Nogradi, 2010",
+                            "Style": "FR:6b",
+                            "FIELD5": "Sport 10m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 5,
+                            "Route": "",
+                            "Grade": "★★ Fenris  Set by  Oren Nogradi, 2010",
+                            "Style": "FR:6b+",
+                            "FIELD5": "Sport 10m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 6,
+                            "Route": "",
+                            "Grade": "★★ Apartment For Rent  Set by  Oren Nogradi, 2010",
+                            "Style": "FR:6c",
+                            "FIELD5": "Sport 10m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 7,
+                            "Route": "",
+                            "Grade": "★★ Look At Yourself  Set by  Slava Rubin, 2010",
+                            "Style": "FR:7a+",
+                            "FIELD5": "Sport 10m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 8,
+                            "Route": "",
+                            "Grade": "★★ Butchers Ltd.  Set by  Oren Nogradi, 2010",
+                            "Style": "FR:7a+",
+                            "FIELD5": "Sport 10m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 9,
+                            "Route": "",
+                            "Grade": "★★ Finish - Go  Set by  Oren Nogradi, 2010",
+                            "Style": "FR:6c",
+                            "FIELD5": "Sport 10m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 10,
+                            "Route": "",
+                            "Grade": "★★ Window  Set by  Slava Rubin, 2010",
+                            "Style": "FR:6c",
+                            "FIELD5": "Sport 10m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Fuel",
+                    "routes": [
+                        {
+                            "FIELD1": 1,
+                            "Route": "",
+                            "Grade": "Champs-Élysées  Set by  Slava Rubin, 2010",
+                            "Style": "{FR} 7a+",
+                            "FIELD5": "Sport 16m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 2,
+                            "Route": "",
+                            "Grade": "★★ Japanese Gardens  Set by  Ofer Blutrich & Oren Nogradi, 2003",
+                            "Style": "{FR} 7a",
+                            "FIELD5": "Sport 12m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 3,
+                            "Route": "",
+                            "Grade": "★★★ Nice At The End  FA: Ofer Blutrich  Set by  Ofer Blutrich & Oren Nogradi, 2003",
+                            "Style": "{FR} 7c",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 4,
+                            "Route": "",
+                            "Grade": "★★ Cornflake  FA: Ofer Blutrich  Set by  Ofer Blutrich, 2010",
+                            "Style": "{FR} 7c+",
+                            "FIELD5": "Sport 16m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 5,
+                            "Route": "",
+                            "Grade": "★★ Energizer  FA: Ofer Blutrich  Set by  Ofer Blutrich, 2010",
+                            "Style": "{FR} 8a",
+                            "FIELD5": "Sport 14m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 6,
+                            "Route": "",
+                            "Grade": "★★ Mr. Line  FA: Ofer Blutrich  Set by  Ofer Blutrich, 2012",
+                            "Style": "{FR} 8a+",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 7,
+                            "Route": "",
+                            "Grade": "★★★ Dr. Jackle & Mr. Hide  FA: Ofer Blutrich  Set by  Ofer Blutrich & Oren Nogradi, 2004",
+                            "Style": "{FR} 7c",
+                            "FIELD5": "Sport 16m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 8,
+                            "Route": "",
+                            "Grade": "★★★ Dr. Feel Good  FA: Ofer Blutrich  Set by  Ofer Blutrich, 2011",
+                            "Style": "{FR} 8b",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 9,
+                            "Route": "",
+                            "Grade": "★★★ Great Wednesday  FA: Ofer Blutrich  Set by  Ofer Blutrich & Oren Nogradi, 2004",
+                            "Style": "{FR} 8a",
+                            "FIELD5": "Sport 13m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 10,
+                            "Route": "",
+                            "Grade": "★★★ Ali Baba  FA: Ofer Blutrich  Set by  Ofer Blutrich & Dudu Ifrah, 2003",
+                            "Style": "{FR} 7b+",
+                            "FIELD5": "Sport 14m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 11,
+                            "Route": "",
+                            "Grade": "★★ Ali Baba Direct  FA: Ofer Blutrich  Set by  Ofer Blutrich, 2012",
+                            "Style": "{FR} 7b",
+                            "FIELD5": "Sport 14m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 12,
+                            "Route": "",
+                            "Grade": "★★ Ali-Fuel-Empire  FA: Ofer Blutrich  Set by  Ofer Blutrich, 2009",
+                            "Style": "{FR} 7c+",
+                            "FIELD5": "Sport 18m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 13,
+                            "Route": "",
+                            "Grade": "★★ A Team  FA: Ofer Blutrich  Set by  Ofer Blutrich & Eli Senayzer, 2011",
+                            "Style": "{FR} 7c",
+                            "FIELD5": "Sport 17m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 14,
+                            "Route": "",
+                            "Grade": "★★★ Super Fuel  Set by  Felix Shlomovich, 2002",
+                            "Style": "{FR} 7a",
+                            "FIELD5": "Sport 12m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 15,
+                            "Route": "",
+                            "Grade": "★★★ Hyper Fuel  FA: Ofer Blutrich  Set by  Ofer Blutrich, 2004",
+                            "Style": "{FR} 8a",
+                            "FIELD5": "Sport 18m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 16,
+                            "Route": "",
+                            "Grade": "★★★ Rock Empire  FA: Ofer Blutrich  Set by  Ofer Blutrich, 2009",
+                            "Style": "{FR} 7c+",
+                            "FIELD5": "Sport 17m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 17,
+                            "Route": "",
+                            "Grade": "★★ The Natural Formula  FA: Ofer Blutrich  Set by  Ofer Blutrich, 2009",
+                            "Style": "{FR} 8a",
+                            "FIELD5": "Sport 16m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 18,
+                            "Route": "",
+                            "Grade": "★★ Easy Starts  FA: Ofer Blutrich  Set by  Ofer Blutrich, 2009",
+                            "Style": "{FR} 8a",
+                            "FIELD5": "Sport 16m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 19,
+                            "Route": "",
+                            "Grade": "★★ All Beginings Are Hard  FA: Ofer Blutrich  Set by  Shimon Bari, 2004",
+                            "Style": "{FR} 8a+",
+                            "FIELD5": "Sport 17m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 20,
+                            "Route": "",
+                            "Grade": "★★★ Caffeine  FA: Ofer Blutrich  Set by  Shimon Bari, 2004",
+                            "Style": "{FR} 8a+",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Waves",
+                    "routes": [
+                        {
+                            "FIELD1": 1,
+                            "Route": "",
+                            "Grade": "★ Garota  Set by  Max Shuster,  Slava Rubin & Boris Ginzburg, 2009",
+                            "Style": "FR:6c",
+                            "FIELD5": "Sport 25m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 2,
+                            "Route": "",
+                            "Grade": "★★★ With A Little Help From My Friend  Set by  Max Shuster,  Slava Rubin & Boris Ginzburg, 2009",
+                            "Style": "FR:6c+",
+                            "FIELD5": "Sport 26m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 3,
+                            "Route": "",
+                            "Grade": "★★ Afikoman  Set by  Max Shuster,  Slava Rubin & Boris Ginzburg, 2007",
+                            "Style": "FR:6a+",
+                            "FIELD5": "Sport 26m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 4,
+                            "Route": "",
+                            "Grade": "★★★ Waves  Set by  Felix Shlomovich & Elad Omer, 2001",
+                            "Style": "FR:6c",
+                            "FIELD5": "Sport 26m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 5,
+                            "Route": "",
+                            "Grade": "★★ Clapesha The Dog  Set by  Felix Shlomovich & Elad Omer, 2001",
+                            "Style": "FR:6b",
+                            "FIELD5": "Sport 24m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 6,
+                            "Route": "",
+                            "Grade": "★ Warm Up  Set by  Felix Shlomovich,  Elad Omer & Yotam Orchan, 2001",
+                            "Style": "FR:6a",
+                            "FIELD5": "Sport 28m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 7,
+                            "Route": "",
+                            "Grade": "★★ Night Shift  Set by  Felix Shlomovich & Dima Fridman, 2001",
+                            "Style": "FR:6a+",
+                            "FIELD5": "Sport 26m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 8,
+                            "Route": "",
+                            "Grade": "★★ Mama Mo  Set by  Max Shuster,  Slava Rubin & Boris Ginzburg, 2009",
+                            "Style": "FR:6b",
+                            "FIELD5": "Sport 25m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 9,
+                            "Route": "",
+                            "Grade": "★★ Penicillin  Set by  Max Shuster, 2004",
+                            "Style": "FR:7a",
+                            "FIELD5": "Sport 28m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 10,
+                            "Route": "",
+                            "Grade": "★★ Russian Roulette  Set by  Max Shuster,  Slava Rubin & Boris Ginzburg, 2009",
+                            "Style": "FR:7a",
+                            "FIELD5": "Sport 26m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Holy Cow",
+                    "routes": [
+                        {
+                            "FIELD1": 1,
+                            "Route": "",
+                            "Grade": "★ Five Long Runners  Set by  Max Shuster,  Slava Rubin & Boris Ginzburg, 2009",
+                            "Style": "{FR} 6c+",
+                            "FIELD5": "Sport 25m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 2,
+                            "Route": "",
+                            "Grade": "★★★ Holy Cow  Set by  Felix Shlomovich & Shimon Bari, 2001",
+                            "Style": "{FR} 6c+",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 3,
+                            "Route": "",
+                            "Grade": "★★ The Roof Is On Fire  Set by  Roe Midlash, 2007",
+                            "Style": "{FR} 7b",
+                            "FIELD5": "Sport 14m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 4,
+                            "Route": "",
+                            "Grade": "★★ V5  FA: Slava Robin  Set by  Slava Robin, 2010",
+                            "Style": "{FR} 7a+",
+                            "FIELD5": "Sport 12m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 5,
+                            "Route": "",
+                            "Grade": "★★ Pearl Jam  FA: Ofer Blutrich  Set by  Ofer Blutrich, 2010",
+                            "Style": "{FR} 7c+",
+                            "FIELD5": "Sport 14m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 6,
+                            "Route": "",
+                            "Grade": "★★★ Juice Heart  FA: Ofer Blutrich  Set by  Ofer Blutrich & Oren Nogradi, 2005",
+                            "Style": "{FR} 7b",
+                            "FIELD5": "Sport 18m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 7,
+                            "Route": "",
+                            "Grade": "★★ Windstopper  FA: Ofer Blutrich  Set by  Ofer Blutrich & Daniel Katorza, 2009",
+                            "Style": "{FR} 8a",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 8,
+                            "Route": "",
+                            "Grade": "★★ Rubin Hood  FA: Ofer Blutrich  Set by  Slava Robin, 2011",
+                            "Style": "{FR} 8a+",
+                            "FIELD5": "Sport 14m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Fish Patish",
+                    "routes": [
+                        {
+                            "FIELD1": 1,
+                            "Route": "",
+                            "Grade": "TBD",
+                            "Style": "",
+                            "FIELD5": "SportProject",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 2,
+                            "Route": "",
+                            "Grade": "★★★ Fish Patish  Set by  Felix Shlomovich & Dudu Ifrach, 2002",
+                            "Style": "{FR} 6c+",
+                            "FIELD5": "Sport 14m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 3,
+                            "Route": "",
+                            "Grade": "★★★ Cat Walk  Set by  Felix Shlomovich & Avi Weiss, 2002",
+                            "Style": "{FR} 6b+",
+                            "FIELD5": "Sport 13m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 4,
+                            "Route": "",
+                            "Grade": "★★ Direct X  Set by  Boris Ginzburg, 2004",
+                            "Style": "{FR} 6b",
+                            "FIELD5": "Sport 20m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 5,
+                            "Route": "",
+                            "Grade": "★ Rujoom  Set by  Boris Ginzburg, 2004",
+                            "Style": "{FR} 5c+",
+                            "FIELD5": "Sport 21m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 6,
+                            "Route": "",
+                            "Grade": "★★ Haw-Haw  Set by  Max Shuster, 2001",
+                            "Style": "{FR} 7a+",
+                            "FIELD5": "Sport 15m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 7,
+                            "Route": "",
+                            "Grade": "★★ Haw-Haw Extension  Set by  Felix Shlomovich, 2002",
+                            "Style": "{FR} 7b",
+                            "FIELD5": "Sport 22m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        }
+                    ]
+                },
+                {
+                    "name": "Carob",
+                    "routes": [
+                        {
+                            "FIELD1": 1,
+                            "Route": "",
+                            "Grade": "★★ Televisions  Set by  Yotam Orchan, 2002",
+                            "Style": "{FR} 6b+",
+                            "FIELD5": "Sport 20m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 2,
+                            "Route": "",
+                            "Grade": "★★ Cheese  Set by  Max Shuster & Dima Fridman, 2002",
+                            "Style": "{FR} 6b",
+                            "FIELD5": "Sport 20m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 3,
+                            "Route": "",
+                            "Grade": "★★ Nokia 3330  Set by  Max Shuster, 2002",
+                            "Style": "{FR} 6a+",
+                            "FIELD5": "Sport 18m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        },
+                        {
+                            "FIELD1": 4,
+                            "Route": "",
+                            "Grade": "★ The Hidden Bolt  Set by  Max Shuster, 2002",
+                            "Style": "{FR} 6b",
+                            "FIELD5": "Sport 18m",
+                            "Selected ascents": "",
+                            "FIELD7": ""
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

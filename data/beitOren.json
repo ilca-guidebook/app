@@ -1,0 +1,210 @@
+{
+    "name": "Beit Oren",
+    "description": "...",
+    "sectors": [
+        {
+            "name": "Left",
+            "routes": [
+                {
+                    "FIELD1": 1,
+                    "Route": "",
+                    "Grade": "★ Left Roof",
+                    "Style": "{FR} 7a",
+                    "FIELD5": "Sport 8m, 4",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 2,
+                    "Route": "",
+                    "Grade": "★ Right Roof",
+                    "Style": "{FR} 6c+",
+                    "FIELD5": "Sport 8m, 4",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 3,
+                    "Route": "",
+                    "Grade": "★ Dina",
+                    "Style": "{FR} 6b",
+                    "FIELD5": "Sport 12m, 6",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 4,
+                    "Route": "",
+                    "Grade": "★★★ Banana",
+                    "Style": "{FR} 6c",
+                    "FIELD5": "Sport 11m, 7",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 5,
+                    "Route": "",
+                    "Grade": "★★ Hish-Gad",
+                    "Style": "{FR} 7a",
+                    "FIELD5": "Sport 13m, 8",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 6,
+                    "Route": "",
+                    "Grade": "★★ Bacchus",
+                    "Style": "{FR} 6a+",
+                    "FIELD5": "Sport 13m, 8",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 7,
+                    "Route": "",
+                    "Grade": "★★★ Spider Monkey",
+                    "Style": "{FR} 7b+",
+                    "FIELD5": "Sport 10m, 6",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 8,
+                    "Route": "",
+                    "Grade": "★★ The Crack",
+                    "Style": "{FR} 6a",
+                    "FIELD5": "Trad 9m",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                }
+            ]
+        },
+        {
+            "name": "Middle",
+            "routes": [
+                {
+                    "FIELD1": 1,
+                    "Route": "",
+                    "Grade": "★★ Hysteria",
+                    "Style": "{FR} 7c+",
+                    "FIELD5": "Sport 8m, 4",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 2,
+                    "Route": "",
+                    "Grade": "★★ Ears",
+                    "Style": "{FR} 6c+",
+                    "FIELD5": "Sport 8m, 5",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 3,
+                    "Route": "",
+                    "Grade": "★★★ Pinch",
+                    "Style": "{FR} 7a",
+                    "FIELD5": "Sport 8m, 5",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 4,
+                    "Route": "",
+                    "Grade": "★ Holes",
+                    "Style": "{FR} 5c",
+                    "FIELD5": "Sport 16m, 8",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 5,
+                    "Route": "",
+                    "Grade": "★ Shandor",
+                    "Style": "{FR} 6b",
+                    "FIELD5": "Sport 15m, 7",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 6,
+                    "Route": "",
+                    "Grade": "★ Stairs",
+                    "Style": "{FR} 5b",
+                    "FIELD5": "Sport 15m, 7",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 7,
+                    "Route": "",
+                    "Grade": "★ Fuck 6a!",
+                    "Style": "{FR} 6a",
+                    "FIELD5": "Sport 15m, 8",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 8,
+                    "Route": "",
+                    "Grade": "★ Slovotka",
+                    "Style": "{FR} 5c+",
+                    "FIELD5": "Sport 15m, 7",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 9,
+                    "Route": "",
+                    "Grade": "★★ Six Boom",
+                    "Style": "{FR} 6c",
+                    "FIELD5": "Sport 15m, 7",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                }
+            ]
+        },
+        {
+            "name": "Right",
+            "routes": [
+                {
+                    "FIELD1": 1,
+                    "Route": "",
+                    "Grade": "★ Enviromental",
+                    "Style": "{FR} 5c+",
+                    "FIELD5": "Sport 10m, 6",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 2,
+                    "Route": "",
+                    "Grade": "★ Multiverse",
+                    "Style": "{FR} 6b+",
+                    "FIELD5": "Sport 7m, 4",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 3,
+                    "Route": "",
+                    "Grade": "★★ Yulia",
+                    "Style": "{FR} 6b+",
+                    "FIELD5": "Sport 8m, 4",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                },
+                {
+                    "FIELD1": 4,
+                    "Route": "",
+                    "Grade": "★ The Nose",
+                    "Style": "{FR} 6a",
+                    "FIELD5": "Sport 10m, 4",
+                    "Selected ascents": "",
+                    "FIELD7": ""
+                }
+            ]
+        }
+    ]
+}

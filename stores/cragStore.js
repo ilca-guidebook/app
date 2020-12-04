@@ -1,25 +1,34 @@
 import { observable, computed } from "mobx";
 
+import beitArya from '../data/converted/beitArye.json'
+import beitOren from '../data/converted/beitOren.json'
+import gita from '../data/converted/gita.json'
+import nahalTamar from '../data/converted/NahalTamar.json'
+import yonim from '../data/converted/yonim.json'
+import zanuah from '../data/converted/Zanuah.json'
+
 export default class ObservableCragStore {
-  @observable crags = [
-    {
-      name: "Beit Arieh",
-      description: `Beit Aryeh-Ofarim (Hebrew: בֵּית אַרְיֵה-עֳפָרִים‎) is an Israeli settlement and local council in the northern West Bank. It is located 32 kilometers (20 mi) north of Jerusalem and 25 kilometers (16 mi) east of Tel Aviv near the Palestinian village al-Lubban al-Gharbi, 3.8 km kilometers east of the Green line. It is situated inside the Israeli West Bank barrier[2] on 8,500 dunams of land. In 2019 it had a population of 5,253.
-      Israeli settlements in the West Bank are considered illegal under international law, but the Israeli government disputes this`
-    }, 
-    {
-      name: "Hamatzok Haneelam",
-      description: 'some description'
-    },
-    {
-      name: "Ein Fara",
-      description: 'some description'
-    }
-  ];
-  
+  @observable crags = [{
+    location: 'North',
+    crags: [
+      gita,
+      yonim,
+      beitOren
+    ]
+  }, {
+    location: 'Center',
+    crags: [beitArya]
+  }, {
+    location: 'South',
+    crags: [
+      nahalTamar,
+      zanuah
+    ]
+  }]
+
   constructor(rootStore) {
     this.rootStore = rootStore;
-}
+  }
 
   @computed get report() {
     if (this.crags.length === 0) return "<none>";
