@@ -1,28 +1,38 @@
-import React from "react";
-import { FlatList, TouchableHighlight } from "react-native";
+import React, { useState } from 'react';
+import { FlatList } from 'react-native';
 import { useStore } from '../../context';
 
 import SearchBar from './SearchBar';
 import LocationSection from './LocationSection';
 import { Container } from '../styles/styles';
+import { ScreenTitleWrapper, ScreenTitle } from '../../shared/styled/ScreenTitle';
 
 const Crags = (props) => {
-  const { navigation } = props;
-  const store = useStore();
-  const { crags } = store.cragStore;
+    const { navigation } = props;
+    const store = useStore();
+    const { crags } = store.cragStore;
 
-  return (
-    <Container>
-      <SearchBar />
-      <FlatList
-        data={crags}
-        renderItem={({ item }) => (
-          <LocationSection navigation={navigation} {...item} />
-        )}
-        keyExtractor={item => item.location}
-      />
-    </Container>
-  )
+    const [searchValue, setSearchValue] = useState('');
+
+    return (
+        <Container>
+            <SearchBar
+                searchValue={searchValue}
+                onSearch={val => setSearchValue(val)} />
+            <FlatList
+                data={crags}
+                renderItem={({ item }) => (
+                    <LocationSection
+                        searchValue={searchValue}
+                        navigation={navigation}
+                        {...item} />
+                )}
+                keyExtractor={item => item.location} />
+            <ScreenTitleWrapper>
+                <ScreenTitle>CHOOSE YOUR CRAG</ScreenTitle>
+            </ScreenTitleWrapper>
+        </Container>
+    );
 };
 
 export default Crags;

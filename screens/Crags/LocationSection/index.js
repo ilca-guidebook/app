@@ -1,23 +1,31 @@
 import React from 'react';
-import { FlatList, TouchableHighlight } from 'react-native';
+import { FlatList, TouchableWithoutFeedback } from 'react-native';
 
-import { LocationTitle, ItemView, CragTitle } from './styles';
+import CragItem from './CragItem';
+import { LocationTitle } from './styles';
 
 const LocationSection = (props) => {
-    const { location, crags, navigation } = props;
+    const { location, crags, navigation, searchValue } = props;
+
+    const filteredCrags = crags.filter(crag => crag.name.includes(searchValue));
+
+    if (!filteredCrags.length) {
+        return null;
+    }
 
     return (
         <>
             <LocationTitle>{location}</LocationTitle>
             <FlatList
-                data={crags}
-                renderItem={({ item }) => {
+                data={filteredCrags}
+                renderItem={({ item, index }) => {
                     return (
-                        <TouchableHighlight onPress={() => navigation.navigate('Crag', { crag: item })}>
-                        <ItemView>
-                            <CragTitle>{item.name}</CragTitle>
-                        </ItemView>
-                        </TouchableHighlight>
+                        <TouchableWithoutFeedback
+                            onPress={() => navigation.navigate('Crag', { crag: item })}>
+                            <CragItem
+                                {...item}
+                                isLast={index === filteredCrags.length - 1} />
+                        </TouchableWithoutFeedback>
                     );
                 }}
                 keyExtractor={item => item.name} />
