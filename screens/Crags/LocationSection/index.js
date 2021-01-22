@@ -7,24 +7,19 @@ import { LocationTitle } from './styles';
 const LocationSection = (props) => {
     const { location, crags, navigation, searchValue } = props;
 
-    const filteredCrags = crags.filter(crag => crag.name.includes(searchValue));
-
-    if (!filteredCrags.length) {
-        return null;
-    }
-
     return (
         <>
             <LocationTitle>{location}</LocationTitle>
             <FlatList
-                data={filteredCrags}
+                data={crags}
                 renderItem={({ item, index }) => {
                     return (
                         <TouchableWithoutFeedback
                             onPress={() => navigation.navigate('Crag', { crag: item })}>
                             <CragItem
                                 {...item}
-                                isLast={index === filteredCrags.length - 1} />
+                                searchValue={searchValue}
+                                isLast={index === crags.length - 1} />
                         </TouchableWithoutFeedback>
                     );
                 }}
