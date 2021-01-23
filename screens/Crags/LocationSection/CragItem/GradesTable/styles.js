@@ -1,4 +1,5 @@
 import styled from 'styled-components/native';
+import ILCAText from '../../../../../shared/styled/Texts';
 
 export const Container = styled.View`
     width: 160px;
@@ -16,7 +17,7 @@ export const GradeContainer = styled.View`
     justify-content: center;
 `;
 
-export const GradeCount = styled.Text`
+export const GradeCount = styled(ILCAText)`
     color: #828282;
     font-size: 12px;
     line-height: 18px;

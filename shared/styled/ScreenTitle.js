@@ -14,6 +14,8 @@ export const ScreenTitleWrapper = styled.View`
     text-align: center;
     width: ${`${TEXT_LENGTH}px`};
     height: ${`${TEXT_HEIGHT}px`};
+    z-index: 0;
+    transform: ${`rotate(-90deg) translateX(-${OFFSET}px) translateY(${OFFSET}px)`};
 `;
 
 export const ScreenTitle = styled(ILCAText).attrs(() => ({
@@ -22,5 +24,4 @@ export const ScreenTitle = styled(ILCAText).attrs(() => ({
     font-size: 48px;
     line-height: ${`${TEXT_HEIGHT}px`};
     text-align: right;
-    transform: ${`rotate(-90deg) translateX(-${OFFSET}px) translateY(${OFFSET}px)`};
 `;

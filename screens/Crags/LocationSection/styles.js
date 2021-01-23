@@ -9,4 +9,5 @@ export const LocationTitle = styled(ILCAText)`
     line-height: 35px;
     color: #F2F2F2;
     margin-bottom: 8px;
+    z-index: -2;
 `;
