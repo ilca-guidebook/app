@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { FlatList } from 'react-native';
-import { useStore } from '../../context';
 
+import { useStore } from '../../context';
 import SearchBar from './SearchBar';
 import LocationSection from './LocationSection';
 import { Container } from '../styles/styles';
