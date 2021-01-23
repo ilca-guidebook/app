@@ -35,8 +35,8 @@ export default function App() {
         <StoreProvider value={store}>
             <NavigationContainer>
                 <Tab.Navigator>
-                    <Tab.Screen name="Home" component={HomeStackNavigator} options={navigatorOptions} />
-                    <Tab.Screen name="Crags" component={CragsStackNavigator} options={navigatorOptions} />
+                    <Tab.Screen name="Map" component={HomeStackNavigator} options={navigatorOptions} />
+                    <Tab.Screen name="List" component={CragsStackNavigator} options={navigatorOptions} />
                 </Tab.Navigator>
             </NavigationContainer>
             <StatusBar style="auto" />
