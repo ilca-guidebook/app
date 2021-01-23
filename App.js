@@ -1,17 +1,14 @@
 import React from 'react';
 import 'react-native-gesture-handler';
 import { NavigationContainer } from '@react-navigation/native';
-import { createStackNavigator } from '@react-navigation/stack';
+import { createMaterialBottomTabNavigator } from '@react-navigation/material-bottom-tabs';
 import { StatusBar } from 'expo-status-bar';
 
 import rootStore from './stores/rootStore';
 import { StoreProvider } from './context';
 
-import Home from './screens/Home';
-import Crags from './screens/Crags';
-import Crag from './screens/Crag';
-import ClimbingRoute from './screens/ClimbingRoute';
-import Sector from './screens/Sector';
+import { HomeStackNavigator, CragsStackNavigator } from './navigator/StackNavigator';
+
 import {
     useFonts,
     Heebo_400Regular,
@@ -22,7 +19,7 @@ import navigatorOptions from './navigatorConfig';
 
 const store = new rootStore();
 
-const Stack = createStackNavigator();
+const Tab = createMaterialBottomTabNavigator();
 
 export default function App() {
     let [fontsLoaded] = useFonts({
@@ -37,13 +34,10 @@ export default function App() {
     return (
         <StoreProvider value={store}>
             <NavigationContainer>
-                <Stack.Navigator initialRouteName="Crags">
-                    <Stack.Screen name="Home" component={Home} options={navigatorOptions} />
-                    <Stack.Screen name="Crags" component={Crags} options={navigatorOptions} />
-                    <Stack.Screen name="Crag" component={Crag} options={navigatorOptions} />
-                    <Stack.Screen name="Sector" component={Sector} options={navigatorOptions} />
-                    <Stack.Screen name="ClimbingRoute" component={ClimbingRoute} options={navigatorOptions} />
-                </Stack.Navigator>
+                <Tab.Navigator>
+                    <Tab.Screen name="Home" component={HomeStackNavigator} options={navigatorOptions} />
+                    <Tab.Screen name="Crags" component={CragsStackNavigator} options={navigatorOptions} />
+                </Tab.Navigator>
             </NavigationContainer>
             <StatusBar style="auto" />
         </StoreProvider>
