@@ -42,7 +42,7 @@ const CragItem = (props) => {
                     <GradesTable gradesCount={gradesCount} />
                     {!isLast && (
                         <LinearGradient
-                            colors={['transparent', 'rgba(0, 0, 0, 0.25)']}
+                            colors={['transparent', 'rgba(0, 0, 0, 0.05)']}
                             style={styles.linearBorder}
                         />
                     )}

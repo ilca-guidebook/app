@@ -18,7 +18,7 @@ export const Title = styled(ILCAText)`
 
 export const styles = StyleSheet.create({
     linearBorder: {
-        height: 4,
+        height: 6,
         width: '100%',
         marginTop: 8,
     },
