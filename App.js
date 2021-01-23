@@ -3,22 +3,18 @@ import 'react-native-gesture-handler';
 import { NavigationContainer } from '@react-navigation/native';
 import { createMaterialBottomTabNavigator } from '@react-navigation/material-bottom-tabs';
 import { StatusBar } from 'expo-status-bar';
-
-import rootStore from './stores/rootStore';
-import { StoreProvider } from './context';
-
-import { HomeStackNavigator, CragsStackNavigator } from './navigator/StackNavigator';
-
 import {
     useFonts,
     Heebo_400Regular,
     Heebo_700Bold,
 } from '@expo-google-fonts/heebo';
 
+import rootStore from './stores/rootStore';
+import { StoreProvider } from './context';
+import { HomeStackNavigator, CragsStackNavigator } from './navigator/StackNavigator';
 import navigatorOptions from './navigatorConfig';
 
 const store = new rootStore();
-
 const Tab = createMaterialBottomTabNavigator();
 
 export default function App() {
