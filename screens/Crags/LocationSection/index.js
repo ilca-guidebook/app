@@ -1,5 +1,5 @@
 import React from 'react';
-import { FlatList, TouchableWithoutFeedback } from 'react-native';
+import { FlatList } from 'react-native';
 
 import CragItem from './CragItem';
 import { LocationTitle } from './styles';
@@ -14,13 +14,11 @@ const LocationSection = (props) => {
                 data={crags}
                 renderItem={({ item, index }) => {
                     return (
-                        <TouchableWithoutFeedback
-                            onPress={() => navigation.navigate('Crag', { crag: item })}>
-                            <CragItem
-                                {...item}
-                                searchValue={searchValue}
-                                isLast={index === crags.length - 1} />
-                        </TouchableWithoutFeedback>
+                        <CragItem
+                            crag={item}
+                            navigation={navigation}
+                            searchValue={searchValue}
+                            isLast={index === crags.length - 1} />
                     );
                 }}
                 keyExtractor={item => item.name} />

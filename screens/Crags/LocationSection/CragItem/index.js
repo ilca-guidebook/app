@@ -4,9 +4,11 @@ import * as Animatable from 'react-native-animatable';
 
 import GradesTable from './GradesTable';
 import { Container, Title, styles } from './styles';
+import { TouchableWithoutFeedback } from 'react-native-gesture-handler';
 
 const CragItem = (props) => {
-    const { name, sectors, searchValue, isLast } = props;
+    const { searchValue, isLast, navigation, crag } = props;
+    const { name, sectors } = crag;
 
     const [isVisible, setVisibility] = useState(true);
     const animateRef = useRef(null);
@@ -37,16 +39,18 @@ const CragItem = (props) => {
     return (
         <Animatable.View ref={animateRef}>
             {isVisible && (
-                <Container isLast={isLast}>
-                    <Title>{name}</Title>
-                    <GradesTable gradesCount={gradesCount} />
-                    {!isLast && (
-                        <LinearGradient
-                            colors={['transparent', 'rgba(0, 0, 0, 0.05)']}
-                            style={styles.linearBorder}
-                        />
-                    )}
-                </Container>
+                <TouchableWithoutFeedback onPress={() => navigation.navigate('Crag', { crag })}>
+                    <Container isLast={isLast}>
+                        <Title>{name}</Title>
+                        <GradesTable gradesCount={gradesCount} />
+                        {!isLast && (
+                            <LinearGradient
+                                colors={['transparent', 'rgba(0, 0, 0, 0.05)']}
+                                style={styles.linearBorder}
+                            />
+                        )}
+                    </Container>
+                </TouchableWithoutFeedback>
             )}
         </Animatable.View>
     );
