@@ -9,7 +9,7 @@ export default function home({ navigation }) {
       <Text>Welcome to the online climbing guide !</Text>
       <Button
         title="Go to Crags"
-        onPress={() => navigation.navigate('Crags')}
+        onPress={() => navigation.navigate('List')}
       />
     </Container>
   )
