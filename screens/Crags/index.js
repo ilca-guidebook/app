@@ -18,7 +18,7 @@ const Crags = (props) => {
         <Container>
             <SearchBar
                 searchValue={searchValue}
-                onSearch={val => setSearchValue(val)} />
+                onSearch={setSearchValue} />
             <FlatList
                 data={crags}
                 renderItem={({ item }) => (
@@ -29,7 +29,7 @@ const Crags = (props) => {
                 )}
                 keyExtractor={item => item.location} />
             <ScreenTitleWrapper>
-                <ScreenTitle>CHOOSE YOUR CRAG</ScreenTitle>
+                <ScreenTitle>Choose your crag</ScreenTitle>
             </ScreenTitleWrapper>
         </Container>
     );

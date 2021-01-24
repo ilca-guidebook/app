@@ -20,13 +20,12 @@ const CragItem = (props) => {
         routesGrades.forEach(grade => grade ? gradesCount[grade]++ : null);
     }
 
-    useEffect(() => {
+    useEffect(async () => {
         if (name.includes(searchValue) && !isVisible) {
             setVisibility(true);
         } else if (!name.includes(searchValue) && isVisible) {
-            animateRef.current.animate({ 0: { scale: 1 }, 1: { scale: 0 } }, 300).then(() => {
-                setVisibility(false);
-            });
+            await animateRef.current.animate({ 0: { scale: 1 }, 1: { scale: 0 } }, 300);
+            setVisibility(false);
         }
     }, [searchValue]);
 

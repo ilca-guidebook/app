@@ -24,4 +24,5 @@ export const ScreenTitle = styled(ILCAText).attrs(() => ({
     font-size: 48px;
     line-height: ${`${TEXT_HEIGHT}px`};
     text-align: right;
+    text-transform: uppercase;
 `;
