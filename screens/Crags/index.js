@@ -1,43 +1,38 @@
-import React from "react";
-import { FlatList, Text, TouchableHighlight } from "react-native";
+import React, { useState } from 'react';
+import { FlatList } from 'react-native';
+
 import { useStore } from '../../context';
-
+import SearchBar from './SearchBar';
+import LocationSection from './LocationSection';
 import { Container } from '../styles/styles';
-import { ItemView, Title } from './styles';
+import { ScreenTitleWrapper, ScreenTitle } from '../../shared/styled/ScreenTitle';
 
+const Crags = (props) => {
+    const { navigation } = props;
+    const store = useStore();
+    const { crags } = store.cragStore;
 
+    const [searchValue, setSearchValue] = useState('');
 
-const LocationItem = ({ location, crags, navigation }) => (
-  <>
-    <Text>{location}</Text>
-    <FlatList
-      data={crags}
-      renderItem={({ item }) => (
-        <TouchableHighlight onPress={() => navigation.navigate('Crag', { crag: item })}>
-          <ItemView >
-            <Title>{item.name}</Title>
-          </ItemView>
-        </TouchableHighlight>
-      )}
-      keyExtractor={item => item.name}
-    />
-  </>
-);
+    return (
+        <Container>
+            <SearchBar
+                searchValue={searchValue}
+                onSearch={setSearchValue} />
+            <FlatList
+                data={crags}
+                renderItem={({ item }) => (
+                    <LocationSection
+                        searchValue={searchValue}
+                        navigation={navigation}
+                        {...item} />
+                )}
+                keyExtractor={item => item.location} />
+            <ScreenTitleWrapper>
+                <ScreenTitle>Choose your crag</ScreenTitle>
+            </ScreenTitleWrapper>
+        </Container>
+    );
+};
 
-export default function crags({ navigation }) {
-  const store = useStore();
-  const { crags } = store.cragStore;
-  return (
-    <Container>
-      <Text>Choose your Crag</Text>
-      <FlatList
-        data={crags}
-        renderItem={({ item }) => (
-          <LocationItem navigation={navigation} {...item} />
-        )}
-        keyExtractor={item => item.location}
-      />
-    </Container>
-  )
-}
-
+export default Crags;

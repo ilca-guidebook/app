@@ -1,11 +1,11 @@
 import { observable, computed } from "mobx";
 
-import beitArya from '../data/converted/beitArye.json'
-import beitOren from '../data/converted/beitOren.json'
-import gita from '../data/converted/gita.json'
-import nahalTamar from '../data/converted/NahalTamar.json'
-import yonim from '../data/converted/yonim.json'
-import zanuah from '../data/converted/Zanuah.json'
+import beitArya from '../data/beitArye.json'
+import beitOren from '../data/beitOren.json'
+import gita from '../data/gitaEast.json'
+import nahalTamar from '../data/NahalTamar.json'
+import yonim from '../data/yonim.json'
+import zanuah from '../data/Zanuah.json'
 
 export default class ObservableCragStore {
   @observable crags = [{

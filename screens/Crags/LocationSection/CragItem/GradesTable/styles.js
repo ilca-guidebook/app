@@ -1,0 +1,30 @@
+import styled from 'styled-components/native';
+import ILCAText from '../../../../../shared/styled/Texts';
+
+export const Container = styled.View`
+    width: 160px;
+    height: 60px;
+    border-bottom-width: 1px;
+    border-bottom-color: #E0E0E0;
+    padding: 0 8px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-end;
+`;
+
+export const GradeContainer = styled.View`
+    width: 18px;
+    justify-content: center;
+`;
+
+export const GradeCount = styled(ILCAText)`
+    color: #828282;
+    font-size: 12px;
+    line-height: 18px;
+    text-align: center;
+`;
+
+export const GradeIndicator = styled.View`
+    height: 100%;
+    background-color: ${props => props.color};
+`;
