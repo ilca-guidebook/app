@@ -2,8 +2,9 @@ import React, { useRef, useState, useEffect } from 'react';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Animatable from 'react-native-animatable';
 
+import Icon from '../../../../shared/Icon';
 import GradesTable from './GradesTable';
-import { Container, Title, styles } from './styles';
+import { Container, Title, IconsContainer, IconWrapper, styles } from './styles';
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler';
 
 const CragItem = (props) => {
@@ -48,6 +49,17 @@ const CragItem = (props) => {
                                 style={styles.linearBorder}
                             />
                         )}
+                        <IconsContainer>
+                            <IconWrapper>
+                                <Icon name="bolt" size={20} color="#315260" />
+                            </IconWrapper>
+                            <IconWrapper>
+                                <Icon name="trad" size={20} color="#315260" />
+                            </IconWrapper>
+                            <IconWrapper>
+                                <Icon name="bolder" size={20} color="#315260" />
+                            </IconWrapper>
+                        </IconsContainer>
                     </Container>
                 </TouchableWithoutFeedback>
             )}

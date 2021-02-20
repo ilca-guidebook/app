@@ -15,6 +15,17 @@ export const Title = styled(ILCAText)`
     margin-bottom: 6px;
 `;
 
+export const IconsContainer = styled.View`
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    justify-content: center;
+    right: 16px;
+`;
+
+export const IconWrapper = styled.View`
+    margin: 1px 0;
+`;
 
 export const styles = StyleSheet.create({
     linearBorder: {
