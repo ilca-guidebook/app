@@ -10,6 +10,7 @@ import rootStore from './stores/rootStore';
 import { StoreProvider } from './context';
 import { HomeStackNavigator, CragsStackNavigator } from './navigator/StackNavigator';
 import navigatorOptions from './navigatorConfig';
+import Icon from './shared/Icon';
 
 import iconFont from './assets/icons/icomoon.ttf';
 
@@ -30,7 +31,21 @@ export default function App() {
     return (
         <StoreProvider value={store}>
             <NavigationContainer>
-                <Tab.Navigator>
+                <Tab.Navigator
+                    screenOptions={({ route }) => ({
+                        tabBarIcon: ({ focused, color, size }) => {
+                            let iconName;
+
+                            if (route.name === 'Map') {
+                                iconName = 'location';
+                            } else if (route.name === 'List') {
+                                iconName = 'list';
+                            }
+
+                            // You can return any component that you like here!
+                            return <Icon name={iconName} size={20} color={color} />;
+                        },
+                    })}>
                     <Tab.Screen name="Map" component={HomeStackNavigator} options={navigatorOptions} />
                     <Tab.Screen name="List" component={CragsStackNavigator} options={navigatorOptions} />
                 </Tab.Navigator>

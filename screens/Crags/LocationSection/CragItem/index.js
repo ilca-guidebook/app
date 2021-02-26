@@ -9,7 +9,7 @@ import { TouchableWithoutFeedback } from 'react-native-gesture-handler';
 
 const CragItem = (props) => {
     const { searchValue, isLast, navigation, crag } = props;
-    const { name, sectors } = crag;
+    const { name, sectors, routesTypes = [] } = crag;
 
     const [isVisible, setVisibility] = useState(true);
     const animateRef = useRef(null);
@@ -21,20 +21,35 @@ const CragItem = (props) => {
         routesGrades.forEach(grade => grade ? gradesCount[grade]++ : null);
     }
 
-    useEffect(async () => {
-        if (name.includes(searchValue) && !isVisible) {
-            setVisibility(true);
-        } else if (!name.includes(searchValue) && isVisible) {
-            await animateRef.current.animate({ 0: { scale: 1 }, 1: { scale: 0 } }, 300);
-            setVisibility(false);
+    useEffect(() => {
+        async function search() {
+            if (name.includes(searchValue) && !isVisible) {
+                setVisibility(true);
+            } else if (!name.includes(searchValue) && isVisible) {
+                await animateRef.current.animate({ 0: { scale: 1 }, 1: { scale: 0 } }, 300);
+                setVisibility(false);
+            }
         }
+
+        search();
     }, [searchValue]);
 
     useEffect(() => {
         if (isVisible) {
             animateRef.current.animate({ 0: { scale: 0 }, 1: { scale: 1 } }, 300);
         }
-    }, [isVisible])
+    }, [isVisible]);
+
+    const routesTypesIcons = [];
+    if (routesTypes.includes('Sport')) {
+        routesTypesIcons.push('bolt');
+    }
+    if (routesTypes.includes('Trad')) {
+        routesTypesIcons.push('trad');
+    }
+    if (routesTypes.includes('Boulder')) {
+        routesTypesIcons.push('boulder');
+    }
 
     return (
         <Animatable.View ref={animateRef}>
@@ -49,17 +64,17 @@ const CragItem = (props) => {
                                 style={styles.linearBorder}
                             />
                         )}
-                        <IconsContainer>
-                            <IconWrapper>
-                                <Icon name="bolt" size={20} color="#315260" />
-                            </IconWrapper>
-                            <IconWrapper>
-                                <Icon name="trad" size={20} color="#315260" />
-                            </IconWrapper>
-                            <IconWrapper>
-                                <Icon name="bolder" size={20} color="#315260" />
-                            </IconWrapper>
-                        </IconsContainer>
+                        {routesTypesIcons.length > 0 && (
+                            <IconsContainer>
+                                {
+                                    routesTypesIcons.map(icon => (
+                                        <IconWrapper>
+                                            <Icon name={icon} size={20} color="#315260" />
+                                        </IconWrapper>
+                                    )
+                                )}
+                            </IconsContainer>
+                        )}
                     </Container>
                 </TouchableWithoutFeedback>
             )}
