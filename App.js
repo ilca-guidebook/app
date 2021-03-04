@@ -4,7 +4,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createMaterialBottomTabNavigator } from '@react-navigation/material-bottom-tabs';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
-import { Heebo_400Regular, Heebo_700Bold } from '@expo-google-fonts/heebo';
+import { Abel_400Regular } from '@expo-google-fonts/abel';
 
 import rootStore from './stores/rootStore';
 import { StoreProvider } from './context';
@@ -12,16 +12,15 @@ import { HomeStackNavigator, CragsStackNavigator } from './navigator/StackNaviga
 import navigatorOptions from './navigatorConfig';
 import Icon from './shared/Icon';
 
-import iconFont from './assets/icons/icomoon.ttf';
+import IcoMoon from './assets/icons/icomoon.ttf';
 
 const store = new rootStore();
 const Tab = createMaterialBottomTabNavigator();
 
 export default function App() {
     let [fontsLoaded] = useFonts({
-        Heebo_400Regular,
-        Heebo_700Bold,
-        IcoMoon: iconFont,
+        Abel_400Regular,
+        IcoMoon,
     });
 
     if (!fontsLoaded) {
