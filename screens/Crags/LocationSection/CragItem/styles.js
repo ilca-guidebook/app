@@ -23,10 +23,6 @@ export const IconsContainer = styled.View`
     right: 16px;
 `;
 
-export const IconWrapper = styled.View`
-    margin: 1px 0;
-`;
-
 export const styles = StyleSheet.create({
     linearBorder: {
         height: 6,

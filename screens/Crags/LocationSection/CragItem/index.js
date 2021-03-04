@@ -7,6 +7,11 @@ import GradesTable from './GradesTable';
 import { Container, Title, IconsContainer, IconWrapper, styles } from './styles';
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler';
 
+const ROUTE_TYPE_ICONS_MAP = {
+    Sport: 'bolt',
+    Trad: 'trad',
+    Boulder: 'boulder',
+};
 const CragItem = (props) => {
     const { searchValue, isLast, navigation, crag } = props;
     const { name, sectors, routesTypes = [] } = crag;
@@ -40,16 +45,7 @@ const CragItem = (props) => {
         }
     }, [isVisible]);
 
-    const routesTypesIcons = [];
-    if (routesTypes.includes('Sport')) {
-        routesTypesIcons.push('bolt');
-    }
-    if (routesTypes.includes('Trad')) {
-        routesTypesIcons.push('trad');
-    }
-    if (routesTypes.includes('Boulder')) {
-        routesTypesIcons.push('boulder');
-    }
+    const routesTypesIcons = routesTypes.map(type => ROUTE_TYPE_ICONS_MAP[type]);
 
     return (
         <Animatable.View ref={animateRef}>
@@ -68,9 +64,11 @@ const CragItem = (props) => {
                             <IconsContainer>
                                 {
                                     routesTypesIcons.map(icon => (
-                                        <IconWrapper>
-                                            <Icon name={icon} size={20} color="#315260" />
-                                        </IconWrapper>
+                                        <Icon
+                                            style={{ marginVertical: 2 }}
+                                            name={icon}
+                                            size={20}
+                                            color="#315260" />
                                     )
                                 )}
                             </IconsContainer>
