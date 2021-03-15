@@ -1199,6 +1199,11 @@
     minimatch "^3.0.4"
     strip-json-comments "^3.1.1"
 
+"@expo-google-fonts/abel@^0.1.0":
+  version "0.1.0"
+  resolved "https://registry.yarnpkg.com/@expo-google-fonts/abel/-/abel-0.1.0.tgz#a62d3dfab816691de96cd8f1a6eb7a23523c1ba0"
+  integrity sha512-0miMOfFr8htlLJ/z94ACKPLI/sgF+VAelER5vOWu0aIstsQGzylmbPIfGK5iVgeGm4fbtTyVElWV97V6rB5mWQ==
+
 "@expo-google-fonts/heebo@^0.1.0":
   version "0.1.0"
   resolved "https://registry.yarnpkg.com/@expo-google-fonts/heebo/-/heebo-0.1.0.tgz#ca35aa909dbf483118c718281dfbd0bb0d96e1e2"

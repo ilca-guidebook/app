@@ -2,13 +2,19 @@ import React, { useRef, useState, useEffect } from 'react';
 import { LinearGradient } from 'expo-linear-gradient';
 import * as Animatable from 'react-native-animatable';
 
+import Icon from '../../../../shared/Icon';
 import GradesTable from './GradesTable';
-import { Container, Title, styles } from './styles';
+import { Container, Title, IconsContainer, IconWrapper, styles } from './styles';
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler';
 
+const ROUTE_TYPE_ICONS_MAP = {
+    Sport: 'bolt',
+    Trad: 'trad',
+    Boulder: 'boulder',
+};
 const CragItem = (props) => {
     const { searchValue, isLast, navigation, crag } = props;
-    const { name, sectors } = crag;
+    const { name, sectors, routesTypes = [] } = crag;
 
     const [isVisible, setVisibility] = useState(true);
     const animateRef = useRef(null);
@@ -20,20 +26,26 @@ const CragItem = (props) => {
         routesGrades.forEach(grade => grade ? gradesCount[grade]++ : null);
     }
 
-    useEffect(async () => {
-        if (name.includes(searchValue) && !isVisible) {
-            setVisibility(true);
-        } else if (!name.includes(searchValue) && isVisible) {
-            await animateRef.current.animate({ 0: { scale: 1 }, 1: { scale: 0 } }, 300);
-            setVisibility(false);
+    useEffect(() => {
+        async function search() {
+            if (name.includes(searchValue) && !isVisible) {
+                setVisibility(true);
+            } else if (!name.includes(searchValue) && isVisible) {
+                await animateRef.current.animate({ 0: { scale: 1 }, 1: { scale: 0 } }, 300);
+                setVisibility(false);
+            }
         }
+
+        search();
     }, [searchValue]);
 
     useEffect(() => {
         if (isVisible) {
             animateRef.current.animate({ 0: { scale: 0 }, 1: { scale: 1 } }, 300);
         }
-    }, [isVisible])
+    }, [isVisible]);
+
+    const routesTypesIcons = routesTypes.map(type => ROUTE_TYPE_ICONS_MAP[type]);
 
     return (
         <Animatable.View ref={animateRef}>
@@ -47,6 +59,19 @@ const CragItem = (props) => {
                                 colors={['transparent', 'rgba(0, 0, 0, 0.05)']}
                                 style={styles.linearBorder}
                             />
+                        )}
+                        {routesTypesIcons.length > 0 && (
+                            <IconsContainer>
+                                {
+                                    routesTypesIcons.map(icon => (
+                                        <Icon
+                                            style={{ marginVertical: 2 }}
+                                            name={icon}
+                                            size={20}
+                                            color="#315260" />
+                                    )
+                                )}
+                            </IconsContainer>
                         )}
                     </Container>
                 </TouchableWithoutFeedback>
