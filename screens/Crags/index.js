@@ -1,38 +1,34 @@
-import React, { useState } from 'react';
-import { FlatList } from 'react-native';
+import React, { useState } from "react";
+import { FlatList } from "react-native";
 
-import { useStore } from '../../context';
-import SearchBar from './SearchBar';
-import LocationSection from './LocationSection';
-import { Container } from '../styles/styles';
-import { ScreenTitleWrapper, ScreenTitle } from '../../shared/styled/ScreenTitle';
+import { useStore } from "../../context";
+import SearchBar from "./SearchBar";
+import LocationSection from "./LocationSection";
+import { Container } from "../styles/styles";
+import { ScreenTitleWrapper, ScreenTitle } from "../../shared/styled/ScreenTitle";
 
-const Crags = (props) => {
-    const { navigation } = props;
-    const store = useStore();
-    const { crags } = store.cragStore;
+const Crags = props => {
+  const { navigation } = props;
+  const store = useStore();
+  const { crags } = store.cragStore;
 
-    const [searchValue, setSearchValue] = useState('');
+  const [searchValue, setSearchValue] = useState("");
 
-    return (
-        <Container>
-            <SearchBar
-                searchValue={searchValue}
-                onSearch={setSearchValue} />
-            <FlatList
-                data={crags}
-                renderItem={({ item }) => (
-                    <LocationSection
-                        searchValue={searchValue}
-                        navigation={navigation}
-                        {...item} />
-                )}
-                keyExtractor={item => item.location} />
-            <ScreenTitleWrapper>
-                <ScreenTitle>Choose your crag</ScreenTitle>
-            </ScreenTitleWrapper>
-        </Container>
-    );
+  return (
+    <Container>
+      <SearchBar searchValue={searchValue} onSearch={setSearchValue} />
+      <FlatList
+        data={crags}
+        renderItem={({ item }) => (
+          <LocationSection searchValue={searchValue} navigation={navigation} {...item} />
+        )}
+        keyExtractor={item => item.location}
+      />
+      <ScreenTitleWrapper>
+        <ScreenTitle>Choose your crag</ScreenTitle>
+      </ScreenTitleWrapper>
+    </Container>
+  );
 };
 
 export default Crags;
