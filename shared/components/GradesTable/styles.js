@@ -1,5 +1,5 @@
 import styled from 'styled-components/native';
-import ILCAText from '../../../../../shared/styled/Texts';
+import ILCAText from '../../styled/Texts';
 
 export const Container = styled.View`
     width: 160px;

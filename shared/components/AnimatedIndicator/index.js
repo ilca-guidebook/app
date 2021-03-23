@@ -1,23 +1,23 @@
-import React, { useEffect, useRef } from 'react';
-import * as Animatable from 'react-native-animatable';
+import React, { useEffect, useRef } from "react";
+import * as Animatable from "react-native-animatable";
 
-const AnimatedIndicator = (props) => {
-    const { children, height, delay = 0, duration = 500 } = props;
-    const animateRef = useRef(null);
+const AnimatedIndicator = props => {
+  const { children, height, delay = 0, duration = 500 } = props;
+  const animateRef = useRef(null);
 
-    useEffect(() => {
-        if (animateRef) {
-            setTimeout(() => {
-                animateRef.current.transitionTo({ height }, duration, 'ease-in');
-            }, delay);
-        }
-    }, [animateRef]);
+  useEffect(() => {
+    if (animateRef) {
+      setTimeout(() => {
+        animateRef.current.transitionTo({ height }, duration, "ease-in");
+      }, delay);
+    }
+  }, [animateRef]);
 
-    return (
-        <Animatable.View ref={animateRef} style={{ width: '100%', height: 0 }}>
-            {children}
-        </Animatable.View>
-    )
+  return (
+    <Animatable.View ref={animateRef} style={{ width: "100%", height: 0 }}>
+      {children}
+    </Animatable.View>
+  );
 };
 
 export default AnimatedIndicator;
