@@ -17,4 +17,4 @@ const navigatorOptions = {
     },
 }
 
-export default navigatorOptions
+export default navigatorOptions;

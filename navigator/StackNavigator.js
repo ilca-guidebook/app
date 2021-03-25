@@ -12,7 +12,7 @@ const Stack = createStackNavigator();
 
 export const HomeStackNavigator = () => {
     return (
-        <Stack.Navigator initialRouteName="Home">
+        <Stack.Navigator initialRouteName="Home" screenOptions={{ headerShown: false }}>
             <Stack.Screen name="Home" component={Home} options={navigatorOptions} />
             <Stack.Screen name="Crag" component={Crag} options={navigatorOptions} />
             <Stack.Screen name="Sector" component={Sector} options={navigatorOptions} />
@@ -23,7 +23,7 @@ export const HomeStackNavigator = () => {
 
 export const CragsStackNavigator = () => {
     return (
-        <Stack.Navigator initialRouteName="Crags">
+        <Stack.Navigator initialRouteName="Crags" screenOptions={{ headerShown: false }}>
             <Stack.Screen name="Crags" component={Crags} options={navigatorOptions} />
             <Stack.Screen name="Crag" component={Crag} options={navigatorOptions} />
             <Stack.Screen name="Sector" component={Sector} options={navigatorOptions} />
