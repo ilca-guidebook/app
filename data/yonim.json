@@ -2,6 +2,10 @@
   "name": "Yonim",
   "description": "...",
   "area": "North",
+  "location": {
+      "lat": 32.923600357002634,
+      "lng": 35.217162409305544
+  },
   "sectors": [
     {
       "name": "Hamsa",

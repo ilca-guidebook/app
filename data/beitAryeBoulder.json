@@ -3,6 +3,10 @@
     "description": "...",
     "access": "...",
     "area": "Center",
+    "location": {
+        "lat": 32.045931237659374,
+        "lng": 35.04593162490907
+    },
     "sectors": [
       {
         "name": "The Boulder",

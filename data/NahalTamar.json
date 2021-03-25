@@ -2,6 +2,10 @@
   "name": "Nahal Tamar",
   "description": "...",
   "area": "South",
+  "location": {
+      "lat": 30.984011051521236,
+      "lng": 35.29890545745463
+  },
   "sectors": [
     {
       "name": "Rolling Stones",
