@@ -60,11 +60,6 @@ export const PhotosTxt = styled(ILCAText)`
 `;
 
 export const ImageContainer = styled.Image`
-  :before {
-    content: "";
-    display: block;
-    padding-top: 100%;
-  }
   position: relative;
   width: 32%;
   overflow: hidden;
@@ -82,4 +77,42 @@ export const ImageContaineBefore = styled.View`
   content: "";
   display: block;
   padding-top: 32%;
+`;
+
+export const CoverImgContainer = styled.Image`
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  div {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background-position: center;
+    background-size: cover;
+  }
+`;
+export const CoverImageContaineBefore = styled.View`
+  content: "";
+  display: block;
+  padding-top: 50%;
+`;
+
+export const RoutesBtn = styled.TouchableOpacity`
+  width: 216px;
+  margin: auto;
+  background-color: #315260;
+  border-radius: 6px;
+  padding: 4px;
+  margin-bottom: 20px;
+  margin-top: 20px;
+`;
+
+export const RoutesBtnTxt = styled(ILCAText)`
+  color: white;
+  text-align: center;
+  padding: 6px;
+  font-size: 16px;
+  text-transform: capitalize;
 `;

@@ -6,12 +6,13 @@ import { Title, RowName } from "./styles";
 import { TouchableWithoutFeedback } from "react-native-gesture-handler";
 
 export default function sector({ navigation, route }) {
-  const { sector } = route.params;
+  const { sectors } = route.params;
+  console.log("sectors are", sectors);
   return (
     <Container>
       {/* <Title>{sector.name}</Title> */}
       <FlatList
-        data={sector.routes}
+        data={sectors[0].routes}
         renderItem={({ item }) => (
           // <RowName>{item.name}</RowName>
           <TouchableWithoutFeedback

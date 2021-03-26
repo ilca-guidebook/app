@@ -1,19 +1,21 @@
 import React, { useState } from "react";
 import Collapsible from "react-native-collapsible";
 
-import { FlatList, Image, View } from "react-native";
+import { FlatList, Image, View, Button, TouchableOpacity, Text } from "react-native";
 import Sectors from "./sectors";
 
 import { imageUris } from "./Images";
+import { coverImgUri } from "./coverImg";
 
 import { Container } from "../styles/styles";
 import {
-  styles,
+  RoutesBtn,
   ImageContaineBefore,
+  CoverImageContaineBefore,
   ImageContainer,
   PhotosContainer,
-  DetailsItem,
-  Title,
+  CoverImgContainer,
+  RoutesBtnTxt,
   DetailsSection,
   SubTitle,
   HowtoGetThereHeader,
@@ -37,16 +39,28 @@ export default function crag({ navigation, route }) {
 
   return (
     <Container>
-      <Title>{crag.name}</Title>
-      <div>image</div>
-      <div>------------</div>
+      {/* <Title>{crag.name}</Title> */}
+      <PhotosContainer>
+        <CoverImageContaineBefore />
+        <CoverImgContainer source={{ uri: coverImgUri }} />
+      </PhotosContainer>
       <div>sport</div>
       <div>Trad</div>
       <div>Boulder</div>
       <div>------------</div>
+      {/* <Button
+        style={styles.routesBtn}
+        title="Routes"
+        onPress={() => navigation.navigate("Sector", { sectors: crag.sectors })}
+      /> */}
+      <RoutesBtn onPress={() => navigation.navigate("Sector", { sectors: crag.sectors })}>
+        <RoutesBtnTxt>Routes</RoutesBtnTxt>
+      </RoutesBtn>
+
       <HowtoGetThereHeader onClick={toggleDetailsVisibility}>
         <HowtoGetThereHeaderTxt>How to get there</HowtoGetThereHeaderTxt>
       </HowtoGetThereHeader>
+
       <Collapsible collapsed={isDetailsViewHidden} easing={"easeInCubic"}>
         <DetailsSection>
           <div style={{ marginBottom: "10px" }}>
