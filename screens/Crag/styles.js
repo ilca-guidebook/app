@@ -60,12 +60,26 @@ export const PhotosTxt = styled(ILCAText)`
 `;
 
 export const ImageContainer = styled.Image`
-  display: "flex";
-`;
-
-export const styles = StyleSheet.create({
-  logo: {
-    width: 104,
-    height: 104
+  :before {
+    content: "";
+    display: block;
+    padding-top: 100%;
   }
-});
+  position: relative;
+  width: 32%;
+  overflow: hidden;
+  div {
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    background-position: center;
+    background-size: cover;
+  }
+`;
+export const ImageContaineBefore = styled.View`
+  content: "";
+  display: block;
+  padding-top: 32%;
+`;

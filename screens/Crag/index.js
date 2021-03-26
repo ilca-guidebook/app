@@ -9,6 +9,7 @@ import { imageUris } from "./Images";
 import { Container } from "../styles/styles";
 import {
   styles,
+  ImageContaineBefore,
   ImageContainer,
   PhotosContainer,
   DetailsItem,
@@ -66,7 +67,10 @@ export default function crag({ navigation, route }) {
         <PhotosTxt>Photos</PhotosTxt>
         <PhotosContainer>
           {imageUris.map((imageUri, i) => (
-            <ImageContainer key={i} style={styles.logo} source={{ uri: imageUri }} />
+            <>
+              <ImageContaineBefore />
+              <ImageContainer key={i} source={{ uri: imageUri }} />
+            </>
           ))}
         </PhotosContainer>
       </PhotosSection>
