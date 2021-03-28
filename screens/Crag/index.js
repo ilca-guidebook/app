@@ -1,13 +1,10 @@
 import React, { useState } from "react";
 import Collapsible from "react-native-collapsible";
 
-import { FlatList, Image, View, Button, TouchableOpacity, Text } from "react-native";
-import Sectors from "./sectors";
-
 import { ROUTE_TYPES, ROUTE_TYPE_ICONS_MAP } from "../../shared/lib/routeTypes";
 import { sectorGradesDetailed } from "../../shared/lib/sectorHelpers";
-import { imageUris } from "./Images";
-import { coverImgUri } from "./coverImg";
+import { imageUris } from "./assets/Images";
+import { coverImgUri } from "./assets/coverImg";
 
 import RoutesChart from "./RoutesChart";
 
@@ -31,8 +28,6 @@ import {
 export default function crag({ navigation, route }) {
   const { crag } = route.params;
   const { sectors } = crag;
-  // const { name } = crag;
-  // console.log(crag.sectors);
 
   const [isDetailsViewHidden, setIsDetailsViewHidden] = useState(false);
   const toggleDetailsVisibility = () => {
@@ -41,6 +36,7 @@ export default function crag({ navigation, route }) {
 
   return (
     <Container>
+      <div>{crag.name}</div>
       <CoverPhotoContainer>
         <CoverImageContaineBefore />
         <CoverImgContainer source={{ uri: coverImgUri }} />
@@ -59,7 +55,7 @@ export default function crag({ navigation, route }) {
         gradesCount={sectorGradesDetailed(sectors, ROUTE_TYPES.Boulder)}
       />
 
-      <RoutesBtn onPress={() => navigation.navigate("Sector", { sectors: crag.sectors })}>
+      <RoutesBtn onPress={() => navigation.navigate("Sectors", { sectors: crag.sectors })}>
         <RoutesBtnTxt>Routes</RoutesBtnTxt>
       </RoutesBtn>
 
@@ -95,16 +91,6 @@ export default function crag({ navigation, route }) {
           ))}
         </PhotosContainer>
       </PhotosSection>
-      {/* <FlatList
-        data={crag.subCrags}
-        renderItem={({ item }) => (
-          <>
-            <SubTitle>{item.name}</SubTitle>
-            <Sectors navigation={navigation} sectors={item.sectors} />
-          </>
-        )}
-        keyExtractor={item => item.name}
-      /> */}
     </Container>
   );
 }

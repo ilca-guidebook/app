@@ -11,14 +11,6 @@ const GradesTable = props => {
   const { gradesCount, gradeIndicatorsToShow = {}, style, wide = false } = props;
   const highestGradeCount = maxGradeCount(gradesCount);
 
-  /*
-  boris -
-  // TODO - pass in a list of grades to show in the props // and then here only if it's
-    in the list to show it // also change the class name from GradeCount to something more
-    meaningful and // change the width to be more dynamic then the icons and separate by
-    type of route (sport, boulder, etc)
-  */
-
   const width = wide ? 320 : 160;
   return (
     <Container style={{ width, ...style }}>
