@@ -2,6 +2,10 @@
   "name": "Zanuah",
   "description": "...",
   "area": "Center",
+  "location": {
+      "lat": 31.713693626330535,
+      "lng": 35.03067435558624
+  },
   "sectors": [
     {
       "name": "Royal Road",

@@ -1,16 +1,31 @@
 import React from "react";
+// import MapView, { Marker } from "react-native-maps";
 import { Button, Text } from "react-native";
-import { Container } from '../styles/styles';
 
+import { useStore } from "../../context";
+import { styles } from "./styles";
 
-export default function home({ navigation }) {
-  return (
-    <Container>
-      <Text>Welcome to the online climbing guide !</Text>
-      <Button
-        title="Go to Crags"
-        onPress={() => navigation.navigate('List')}
-      />
-    </Container>
-  )
-}
+const Home = ({ navigation }) => {
+  const store = useStore();
+  const crags = store.cragStore.crags.flatMap(area => area.crags);
+
+  return <Button title="Go to Crags" onPress={() => navigation.navigate("List")} />;
+  // return (
+  //     <MapView style={styles.map}>
+  //         {Object.values(crags).map((item, index) => {
+  //             const { location, name, description } = item;
+  //             const { lat, lng } = location;
+
+  //             return (
+  //                 <Marker
+  //                     key={`marker-${index}`}
+  //                     coordinate={{ latitude: lat, longitude: lng }}
+  //                     title={name}
+  //                     description={description} />
+  //             );
+  //         })}
+  //     </MapView>
+  // )
+};
+
+export default Home;

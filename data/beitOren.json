@@ -2,6 +2,10 @@
   "name": "Beit Oren",
   "description": "...",
   "area": "North",
+  "location": {
+      "lat": 32.72811547136526,
+      "lng": 35.01474215678429
+  },
   "sectors": [
     {
       "name": "Left",

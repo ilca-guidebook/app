@@ -6,6 +6,10 @@
         "Sport",
         "Trad"
     ],
+    "location": {
+        "lat": 32.96227201173132,
+        "lng": 35.241929913278014
+    },
     "sectors": [
         {
             "name": "Hilton",
