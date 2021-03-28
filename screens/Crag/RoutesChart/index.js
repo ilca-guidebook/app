@@ -1,66 +1,45 @@
-import React, { useRef, useState, useEffect } from "react";
-import { TouchableWithoutFeedback } from "react-native-gesture-handler";
+import React, { useRef } from "react";
 import * as Animatable from "react-native-animatable";
-import { LinearGradient } from "expo-linear-gradient";
 
 import Icon from "../../../shared/Icon";
-import { ROUTE_TYPE_ICONS_MAP } from "../../../../shared/lib/routeTypes";
-import { sectorGrades } from "../../../../shared/lib/sectorHelpers";
-import {
-  DEFAULT_ANIMATION_TIMEOUT,
-  SCALE_ANIMATION_SHOW,
-  SCALE_ANIMATION_HIDE
-} from "../../../../shared/lib/animationHelpers";
-
 import GradesTable from "../../../shared/components/GradesTable";
-import { Container, Title, IconsContainer, styles } from "./styles";
+
+import { Container } from "./styles";
+
+const GRADE_INDICATORS_TO_SHOW = {
+  4: true,
+  "5a": true,
+  "6a": true,
+  "7a": true,
+  "8a": true,
+  "9a": true
+};
 
 const CragItem = props => {
-  const { searchValue, isLast, navigation, crag } = props;
-  const { name, sectors, routesTypes = [] } = crag;
-
-  const [isVisible, setVisibility] = useState(true);
+  const { gradesCount, icon } = props;
   const animateRef = useRef(null);
 
-  const gradesCount = sectorGrades(sectors);
-
-  useEffect(() => {
-    async function search() {
-      if (name.includes(searchValue) && !isVisible) {
-        setVisibility(true);
-      } else if (!name.includes(searchValue) && isVisible) {
-        await animateRef.current.animate(SCALE_ANIMATION_SHOW, DEFAULT_ANIMATION_TIMEOUT);
-        setVisibility(false);
-      }
-    }
-
-    search();
-  }, [searchValue]);
-
-  useEffect(() => {
-    if (isVisible) {
-      animateRef.current.animate(SCALE_ANIMATION_HIDE, DEFAULT_ANIMATION_TIMEOUT);
-    }
-  }, [isVisible]);
-
-  const routesTypesIcons = routesTypes.map(type => ROUTE_TYPE_ICONS_MAP[type]);
-
-  return (
-    <Animatable.View ref={animateRef}>
-      {isVisible && (
-        <Container isLast={isLast}>
-          <GradesTable gradesCount={gradesCount} />
-          {routesTypesIcons.length > 0 && (
-            <IconsContainer>
-              {routesTypesIcons.map(icon => (
-                <Icon style={{ marginVertical: 2 }} name={icon} size={20} color="#315260" />
-              ))}
-            </IconsContainer>
-          )}
+  if (Object.values(gradesCount).reduce((acc, val) => acc + val === 0)) {
+    return null;
+  } else
+    return (
+      <Animatable.View ref={animateRef}>
+        <Container>
+          <Icon
+            style={{ marginTop: "18px", width: "50px" }}
+            name={icon}
+            size={44}
+            color="#315260"
+          />
+          <GradesTable
+            gradesCount={gradesCount}
+            gradeIndicatorsToShow={GRADE_INDICATORS_TO_SHOW}
+            wide
+            style={{ flex: 1 }}
+          />
         </Container>
-      )}
-    </Animatable.View>
-  );
+      </Animatable.View>
+    );
 };
 
 export default CragItem;

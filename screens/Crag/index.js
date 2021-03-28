@@ -4,8 +4,12 @@ import Collapsible from "react-native-collapsible";
 import { FlatList, Image, View, Button, TouchableOpacity, Text } from "react-native";
 import Sectors from "./sectors";
 
+import { ROUTE_TYPES, ROUTE_TYPE_ICONS_MAP } from "../../shared/lib/routeTypes";
+import { sectorGradesDetailed } from "../../shared/lib/sectorHelpers";
 import { imageUris } from "./Images";
 import { coverImgUri } from "./coverImg";
+
+import RoutesChart from "./RoutesChart";
 
 import { Container } from "../styles/styles";
 import {
@@ -15,9 +19,9 @@ import {
   ImageContainer,
   PhotosContainer,
   CoverImgContainer,
+  CoverPhotoContainer,
   RoutesBtnTxt,
   DetailsSection,
-  SubTitle,
   HowtoGetThereHeader,
   HowtoGetThereHeaderTxt,
   PhotosSection,
@@ -26,33 +30,35 @@ import {
 
 export default function crag({ navigation, route }) {
   const { crag } = route.params;
-  const { name } = crag;
+  const { sectors } = crag;
+  // const { name } = crag;
+  // console.log(crag.sectors);
 
   const [isDetailsViewHidden, setIsDetailsViewHidden] = useState(false);
-  console.log(crag.sectors);
-
-  // render gradesTable three times, one per type of grade
-
   const toggleDetailsVisibility = () => {
     setIsDetailsViewHidden(!isDetailsViewHidden);
   };
 
   return (
     <Container>
-      {/* <Title>{crag.name}</Title> */}
-      <PhotosContainer>
+      <CoverPhotoContainer>
         <CoverImageContaineBefore />
         <CoverImgContainer source={{ uri: coverImgUri }} />
-      </PhotosContainer>
-      <div>sport</div>
-      <div>Trad</div>
-      <div>Boulder</div>
-      <div>------------</div>
-      {/* <Button
-        style={styles.routesBtn}
-        title="Routes"
-        onPress={() => navigation.navigate("Sector", { sectors: crag.sectors })}
-      /> */}
+      </CoverPhotoContainer>
+
+      <RoutesChart
+        icon={ROUTE_TYPE_ICONS_MAP.Sport}
+        gradesCount={sectorGradesDetailed(sectors, ROUTE_TYPES.Sport)}
+      />
+      <RoutesChart
+        icon={ROUTE_TYPE_ICONS_MAP.Trad}
+        gradesCount={sectorGradesDetailed(sectors, ROUTE_TYPES.Trad)}
+      />
+      <RoutesChart
+        icon={ROUTE_TYPE_ICONS_MAP.Boulder}
+        gradesCount={sectorGradesDetailed(sectors, ROUTE_TYPES.Boulder)}
+      />
+
       <RoutesBtn onPress={() => navigation.navigate("Sector", { sectors: crag.sectors })}>
         <RoutesBtnTxt>Routes</RoutesBtnTxt>
       </RoutesBtn>
@@ -77,6 +83,7 @@ export default function crag({ navigation, route }) {
           </div>
         </DetailsSection>
       </Collapsible>
+
       <PhotosSection>
         <PhotosTxt>Photos</PhotosTxt>
         <PhotosContainer>
@@ -98,7 +105,6 @@ export default function crag({ navigation, route }) {
         )}
         keyExtractor={item => item.name}
       /> */}
-      {}
     </Container>
   );
 }

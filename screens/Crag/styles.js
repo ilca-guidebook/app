@@ -42,6 +42,11 @@ export const PhotosSection = styled.View`
   background-color: white;
 `;
 
+export const CoverPhotoContainer = styled.View`
+  flex-direction: row;
+  margin-bottom: 30px;
+`;
+
 export const PhotosContainer = styled.View`
   display: flex;
   align-items: stretch;
