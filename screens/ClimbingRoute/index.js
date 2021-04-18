@@ -8,7 +8,6 @@ import { RoutesContainer, TextContainer, IconsContainer, InfoText } from "./styl
 
 export default function climbingRoute({ navigation, route }) {
   const { climbingRoute } = route.params;
-  console.log("climbingRoute", climbingRoute);
   return (
     <Container>
       <RoutesContainer>
