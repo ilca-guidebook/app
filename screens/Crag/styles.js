@@ -1,15 +1,31 @@
-import ILCAText, { ILCATextView } from '../../shared/styled/Texts';
-import { StyleSheet } from 'react-native';
 import styled from 'styled-components/native';
+import ILCAText from '../../shared/styled/Texts';
 
-export const Title = styled.Text`
-    font-size: 26px;
-    font-weight: bold;
+export const Header = styled.SafeAreaView`
+    background-color: #315260;
+    box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.25);
+    elevation: 6;
+    z-index: 1;
 `;
 
-export const SubTitle = styled.Text`
-    font-size: 16px;
-    font-weight: bold;
+export const TitleWrapper = styled.View`
+    background-color: #4386a0;
+`;
+
+export const Title = styled(ILCAText)`
+    font-size: 24px;
+    line-height: 30px;
+    text-align: center;
+    color: #f2f2f2;
+`;
+
+export const BackArrow = styled.View`
+    position: absolute;
+    left: 18px;
+    top: 3px;
+    background-color: blue;
+    width: 24px;
+    height: 24px;
 `;
 
 export const HowtoGetThereHeader = styled.View`
@@ -24,7 +40,7 @@ export const HowtoGetThereHeader = styled.View`
 `;
 
 export const HowtoGetThereHeaderTxt = styled(ILCAText)`
-    color: black;
+    color: #132b3e;
     font-size: 20px;
     font-weight: 600;
     line-height: 40px;
@@ -32,10 +48,10 @@ export const HowtoGetThereHeaderTxt = styled(ILCAText)`
     padding-right: 40px;
 `;
 
-export const DetailsSection = styled(ILCATextView)`
-    color: black;
+export const DetailsSection = styled.View`
     padding: 24px 16px;
 `;
+
 export const DetailsItem = styled.View``;
 
 export const PhotosSection = styled.View`
@@ -43,7 +59,6 @@ export const PhotosSection = styled.View`
 `;
 
 export const CoverPhotoContainer = styled.View`
-    flex-direction: row;
     margin-bottom: 30px;
 `;
 
@@ -63,40 +78,13 @@ export const PhotosTxt = styled(ILCAText)`
     margin-left: 40px;
 `;
 
-export const ImageContainer = styled.Image`
+export const ImageContainer = styled.View`
     position: relative;
     width: 32%;
-    overflow: hidden;
-    div {
-        position: absolute;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        right: 0;
-        background-position: center;
-        background-size: cover;
-    }
-`;
-export const ImageContainerBefore = styled.View`
-    padding-top: 32%;
 `;
 
-export const CoverImgContainer = styled.Image`
-    position: relative;
-    width: 100%;
-    overflow: hidden;
-    div {
-        position: absolute;
-        top: 0;
-        left: 0;
-        bottom: 0;
-        right: 0;
-        background-position: center;
-        background-size: cover;
-    }
-`;
-export const CoverImageContainerBefore = styled.View`
-    padding-top: 50%;
+export const ImageContainerBefore = styled.View`
+    padding-top: 32%;
 `;
 
 export const RoutesBtn = styled.TouchableOpacity`

@@ -63,7 +63,11 @@ export function sectorGradesDetailed(sectors, type) {
     if (sectors) {
         sectors.forEach((sector) => {
             sector.routes.forEach((route) => {
-                if (route.metaData.routeType === type) {
+                if (!route.metaData.grade) {
+                    console.log('invalid route grade on route: ', toJS(route));
+                } else if (!route.metaData.routeType || !ROUTE_TYPES[route.metaData.routeType]) {
+                    console.log('invalid route type: ', toJS(route));
+                } else if (route.metaData.routeType === type) {
                     // remove + and - signs
                     const grade = route.metaData.grade.replace(/\+|\-/, '');
                     gradesCount[grade] = gradesCount[grade] ? gradesCount[grade] + 1 : 1;

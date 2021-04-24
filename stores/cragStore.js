@@ -1,5 +1,5 @@
 import { observable, computed } from 'mobx';
-import { getCrags } from '../screens/Crags/api';
+import { getCrags } from '../lib/api/crags';
 
 // in case we'd want to work locally with no server the local crags data can be used instead of the api request:
 
