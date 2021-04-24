@@ -1,7 +1,7 @@
 import React from 'react';
 
 import AnimatedIndicator from '../AnimatedIndicator';
-import { Container, GradeContainer, GradeCount, GradeIndicator, GradeCagtegory } from './styles';
+import { Container, GradeContainer, GradeCount, GradeIndicator, GradeCategory } from './styles';
 import { maxGradeCount, gradeColor } from '../../lib/sectorHelpers';
 
 const MAX_INDICATOR_HEIGHT = 48;
@@ -19,9 +19,9 @@ const GradesTable = (props) => {
                 return (
                     <GradeContainer key={`${grade}-${value}`}>
                         <GradeCount>{value}</GradeCount>
-                        <AnimatedIndicator delay={150 * index} height={indicatorHeight}>
+                        <AnimatedIndicator delay={150 * index} height={indicatorHeight + 1}>
                             <GradeIndicator color={gradeColor(grade)} />
-                            {gradeIndicatorsToShow[grade] && <GradeCagtegory>{grade}</GradeCagtegory>}
+                            {gradeIndicatorsToShow[grade] && <GradeCategory>{grade}</GradeCategory>}
                         </AnimatedIndicator>
                     </GradeContainer>
                 );

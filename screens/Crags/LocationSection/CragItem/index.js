@@ -48,7 +48,7 @@ const CragItem = (props) => {
     return (
         <Animatable.View ref={animateRef}>
             {isVisible && (
-                <TouchableWithoutFeedback onPress={() => navigation.navigate('Crag', { crag })}>
+                <TouchableWithoutFeedback onPress={() => navigation.push('Crag', { crag })}>
                     <Container isLast={isLast}>
                         <Title>{name}</Title>
                         <GradesTable gradesCount={gradesCount} />

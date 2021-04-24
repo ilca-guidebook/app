@@ -66,7 +66,7 @@ const Crag = ({ navigation, route }) => {
                         gradesCount={sectorGradesDetailed(sectors, ROUTE_TYPES.Boulder)}
                     />
 
-                    <RoutesBtn onPress={() => navigation.navigate('Sectors', { sectors })}>
+                    <RoutesBtn onPress={() => navigation.push('Sectors', { sectors })}>
                         <RoutesBtnTxt>Routes</RoutesBtnTxt>
                     </RoutesBtn>
 

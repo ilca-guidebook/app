@@ -28,6 +28,30 @@ export const BackArrow = styled.View`
     height: 24px;
 `;
 
+export const CoverPhotoContainer = styled.View`
+    margin-bottom: 30px;
+    box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.25);
+    elevation: 6;
+`;
+
+export const RoutesBtn = styled.TouchableOpacity`
+    width: 216px;
+    margin: auto;
+    background-color: #315260;
+    border-radius: 6px;
+    padding: 4px;
+    margin-bottom: 20px;
+    margin-top: 20px;
+`;
+
+export const RoutesBtnTxt = styled(ILCAText)`
+    color: white;
+    text-align: center;
+    padding: 6px;
+    font-size: 16px;
+    text-transform: capitalize;
+`;
+
 export const HowtoGetThereHeader = styled.View`
     height: 64px;
     background-color: white;
@@ -56,51 +80,25 @@ export const DetailsItem = styled.View``;
 
 export const PhotosSection = styled.View`
     background-color: white;
-`;
-
-export const CoverPhotoContainer = styled.View`
-    margin-bottom: 30px;
-`;
-
-export const PhotosContainer = styled.View`
-    align-items: stretch;
-    justify-content: space-evenly;
-    margin-top: 20px;
-    margin-bottom: 20px;
-    flex-direction: row;
+    padding: 20px 16px;
 `;
 
 export const PhotosTxt = styled(ILCAText)`
-    color: black;
-    font-weight: 600;
+    color: #132b3e;
     font-size: 20px;
-    margin-top: 10px;
-    margin-left: 40px;
+    line-height: 24px;
+    margin-bottom: 16px;
+`;
+
+export const PhotosContainer = styled.View`
+    flex-direction: row;
+    margin: 0 -8px;
 `;
 
 export const ImageContainer = styled.View`
     position: relative;
-    width: 32%;
-`;
-
-export const ImageContainerBefore = styled.View`
-    padding-top: 32%;
-`;
-
-export const RoutesBtn = styled.TouchableOpacity`
-    width: 216px;
-    margin: auto;
-    background-color: #315260;
-    border-radius: 6px;
-    padding: 4px;
-    margin-bottom: 20px;
-    margin-top: 20px;
-`;
-
-export const RoutesBtnTxt = styled(ILCAText)`
-    color: white;
-    text-align: center;
-    padding: 6px;
-    font-size: 16px;
-    text-transform: capitalize;
+    width: 33.3333%;
+    padding: 0 8px;
+    box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.25);
+    elevation: 6;
 `;

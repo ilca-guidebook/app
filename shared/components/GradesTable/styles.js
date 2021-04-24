@@ -23,11 +23,14 @@ export const GradeCount = styled(ILCAText)`
     line-height: 18px;
     text-align: center;
 `;
-export const GradeCagtegory = styled(ILCAText)`
+export const GradeCategory = styled(ILCAText)`
+    position: absolute;
+    bottom: -20px;
+    left: 4px;
     color: #828282;
     font-size: 12px;
+    line-height: 16px;
     text-align: center;
-    font-weight: 600;
     color: #132b3e;
 `;
 
