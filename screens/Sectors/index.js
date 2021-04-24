@@ -1,56 +1,68 @@
-import { toJS } from "mobx";
-import React, { useMemo, useRef, useState } from "react";
-import { Dimensions, SafeAreaView, View } from "react-native";
+import React, { useRef } from 'react';
+import { View, Dimensions, TouchableWithoutFeedback } from 'react-native';
+import Carousel from 'react-native-snap-carousel';
 
-import Carousel from "react-native-snap-carousel";
+import Sector from './Sector';
+import TitleHeader from '../../shared/components/TitleHeader';
 
-import Sector from "./components/Sector";
+import { PrevButton, NextButton, ButtonsContainer, Container } from './styles';
 
-import * as styles from "./styles";
+const Sectors = ({ navigation, route }) => {
+    const sliderWidth = Dimensions.get('window').width;
+    const activeSectorRef = useRef(0);
+    const carouselRef = useRef(null);
 
-export default function sectors({ navigation, route }) {
-  const sliderWidth = Dimensions.get("window").width;
-  const activeSectorRef = useRef(0);
-  const carouselRef = useRef(null);
+    const { sectors } = route.params;
 
-  const { sectors } = route.params;
+    const next = () => {
+        if (activeSectorRef.current === sectors.length - 1) {
+            activeSectorRef.current = 0;
+        } else {
+            activeSectorRef.current++;
+        }
 
-  const next = () => {
-    if (activeSectorRef.current === sectors.length - 1) {
-      activeSectorRef.current = 0;
-    } else {
-      activeSectorRef.current++;
-    }
+        carouselRef.current.snapToItem(activeSectorRef.current);
+    };
 
-    carouselRef.current.snapToItem(activeSectorRef.current);
-  };
+    const prev = () => {
+        if (activeSectorRef.current === 0) {
+            activeSectorRef.current = sectors.length - 1;
+        } else {
+            activeSectorRef.current--;
+        }
 
-  const prev = () => {
-    if (activeSectorRef.current === 0) {
-      activeSectorRef.current = sectors.length - 1;
-    } else {
-      activeSectorRef.current--;
-    }
+        carouselRef.current.snapToItem(activeSectorRef.current);
+    };
 
-    carouselRef.current.snapToItem(activeSectorRef.current);
-  };
+    return (
+        <>
+            <TitleHeader navigation={navigation} title={sectors[activeSectorRef.current].name} />
+            <Container>
+                <ButtonsContainer>
+                    <TouchableWithoutFeedback onPress={prev}>
+                        <View>
+                            <PrevButton>{'<'}</PrevButton>
+                        </View>
+                    </TouchableWithoutFeedback>
+                    <TouchableWithoutFeedback onPress={next}>
+                        <View>
+                            <NextButton>{'>'}</NextButton>
+                        </View>
+                    </TouchableWithoutFeedback>
+                </ButtonsContainer>
 
-  return (
-    <SafeAreaView style={{ flex: 1, padding: 0, margin: 0 }}>
-      <styles.Prev onClick={prev}>{"<"}</styles.Prev>
-      <styles.Next onClick={next}>{">"}</styles.Next>
+                <View style={{ flex: 1 }}>
+                    <Carousel
+                        ref={carouselRef}
+                        data={sectors}
+                        renderItem={Sector}
+                        sliderWidth={sliderWidth}
+                        itemWidth={sliderWidth}
+                    />
+                </View>
+            </Container>
+        </>
+    );
+};
 
-      <View style={{ flex: 1, flexDirection: "row", justifyContent: "center" }}>
-        <Carousel
-          scrollEnabled={false}
-          layout={"tinder"}
-          ref={carouselRef}
-          data={sectors}
-          renderItem={Sector}
-          sliderWidth={sliderWidth}
-          itemWidth={sliderWidth}
-        />
-      </View>
-    </SafeAreaView>
-  );
-}
+export default Sectors;

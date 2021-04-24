@@ -13,9 +13,6 @@ import ScrollView from '../../shared/components/ScrollView';
 
 import { Container } from '../styles/styles';
 import {
-    Header,
-    TitleWrapper,
-    Title,
     RoutesBtn,
     ImageContainer,
     PhotosContainer,
@@ -26,8 +23,8 @@ import {
     HowtoGetThereHeaderTxt,
     PhotosSection,
     PhotosTxt,
-    BackArrow,
 } from './styles';
+import TitleHeader from '../../shared/components/TitleHeader';
 
 const Crag = ({ navigation, route }) => {
     const { crag: { sectors, name } = {} } = route.params;
@@ -39,14 +36,7 @@ const Crag = ({ navigation, route }) => {
 
     return (
         <>
-            <Header>
-                <TitleWrapper>
-                    <Title>{name}</Title>
-                    <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
-                        <BackArrow />
-                    </TouchableWithoutFeedback>
-                </TitleWrapper>
-            </Header>
+            <TitleHeader title={name} navigation={navigation} />
             <ScrollView>
                 <Container>
                     <CoverPhotoContainer>

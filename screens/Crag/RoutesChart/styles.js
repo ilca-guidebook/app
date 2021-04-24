@@ -1,6 +1,4 @@
 import styled from 'styled-components/native';
-import { StyleSheet } from 'react-native';
-import ILCAText from '../../../shared/styled/Texts';
 
 export const Container = styled.View`
     flex-direction: row;

@@ -1,23 +1,28 @@
 import styled from 'styled-components/native';
-import ILCAText from '../../../../shared/styled/Texts';
+import { StyleSheet } from 'react-native';
+import ILCAText from '../../../shared/styled/Texts';
 
 export const RouteContainer = styled.View`
     flex-direction: row;
-    margin: 15px 0px 15px 10px;
+    align-items: center;
+    padding: 16px;
 `;
 
 export const RouteName = styled(ILCAText)`
-    font-size: 20px;
-    font-weight: 600;
+    font-size: 16px;
     color: #132b3e;
     flex: 1;
+`;
+
+export const StarsContainer = styled.View`
+    flex-direction: row;
+    align-items: center;
 `;
 
 export const Stars = styled(ILCAText)`
     font-size: 22px;
     color: #e1d3b6;
     width: 80px;
-    line-height: 24px;
 `;
 
 export const Height = styled(ILCAText)`
@@ -37,3 +42,10 @@ export const Grade = styled(ILCAText)`
 export const Icon = styled.View`
     width: 50px;
 `;
+
+export const styles = StyleSheet.create({
+    linearBorder: {
+        height: 6,
+        width: '100%',
+    },
+});
