@@ -1,12 +1,7 @@
 {
-    "extends": "airbnb",
+    "extends": ["airbnb", "prettier"],
     "parser": "babel-eslint",
-    "plugins": [
-        "react",
-        "react-native",
-        "jsx-a11y",
-        "import"
-    ],
+    "plugins": ["react", "react-native", "jsx-a11y", "import", "prettier"],
     "settings": {
         "import/resolver": {
             "babel-module": {}
@@ -16,7 +11,10 @@
         "indent": ["error", 4, { "SwitchCase": 1 }],
         "react/jsx-indent": ["error", 4],
         "react/jsx-indent-props": ["error", 4],
-        "max-len": ["error", { "code": 120, "ignoreStrings": true, "ignoreTemplateLiterals": true, "ignoreUrls": true }],
+        "max-len": [
+            "error",
+            { "code": 120, "ignoreStrings": true, "ignoreTemplateLiterals": true, "ignoreUrls": true }
+        ],
         "react/prop-types": 0,
         "react/jsx-filename-extension": 0,
         "react/jsx-first-prop-new-line": 0,
@@ -39,7 +37,7 @@
         "arrow-body-style": 0,
         "class-methods-use-this": 0,
         "react-native/no-inline-styles": 1,
-        "arrow-parens": [2, "as-needed", { "requireForBlockBody": true }],
+        "arrow-parens": ["error", "always"],
         "react/jsx-props-no-spreading": ["off"],
         "react/no-did-update-set-state": 0,
         "newline-per-chained-call": [0]
