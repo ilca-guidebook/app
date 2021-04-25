@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { View, Dimensions, TouchableWithoutFeedback } from 'react-native';
 import Carousel from 'react-native-snap-carousel';
 
@@ -9,34 +9,22 @@ import { PrevButton, NextButton, ButtonsContainer, Container } from './styles';
 
 const Sectors = ({ navigation, route }) => {
     const sliderWidth = Dimensions.get('window').width;
-    const activeSectorRef = useRef(0);
+    const [activeSectorIndex, setActiveSectorIndex] = useState(0);
     const carouselRef = useRef(null);
 
     const { sectors } = route.params;
 
     const next = () => {
-        if (activeSectorRef.current === sectors.length - 1) {
-            activeSectorRef.current = 0;
-        } else {
-            activeSectorRef.current++;
-        }
-
-        carouselRef.current.snapToItem(activeSectorRef.current);
+        carouselRef.current.snapToNext();
     };
 
     const prev = () => {
-        if (activeSectorRef.current === 0) {
-            activeSectorRef.current = sectors.length - 1;
-        } else {
-            activeSectorRef.current--;
-        }
-
-        carouselRef.current.snapToItem(activeSectorRef.current);
+        carouselRef.current.snapToPrev();
     };
 
     return (
         <>
-            <TitleHeader navigation={navigation} title={sectors[activeSectorRef.current].name} />
+            <TitleHeader navigation={navigation} title={sectors[activeSectorIndex].name} />
             <Container>
                 <ButtonsContainer>
                     <TouchableWithoutFeedback onPress={prev}>
@@ -53,11 +41,13 @@ const Sectors = ({ navigation, route }) => {
 
                 <View style={{ flex: 1 }}>
                     <Carousel
+                        onSnapToItem={(index) => setActiveSectorIndex(index)}
                         ref={carouselRef}
                         data={sectors}
                         renderItem={Sector}
                         sliderWidth={sliderWidth}
                         itemWidth={sliderWidth}
+                        loop
                     />
                 </View>
             </Container>

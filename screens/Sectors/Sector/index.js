@@ -1,7 +1,7 @@
 import React from 'react';
 import { FlatList } from 'react-native';
 
-import Route from '../Route';
+import ClimbingRoute from '../ClimbingRoute';
 import { coverImgUri } from './assets/coverImg';
 import AutoDimensionImage from '../../../shared/components/AutoDimensionImage';
 import { SectorContainer, CoverPhotoContainer } from './styles';
@@ -16,7 +16,7 @@ const Sector = ({ item: sector }) => {
             <FlatList
                 data={sector.routes}
                 renderItem={({ item, index }) => (
-                    <Route isLast={index === sector.routes.length - 1} routeData={item} index={index + 1} />
+                    <ClimbingRoute isLast={index === sector.routes.length - 1} routeData={item} index={index + 1} />
                 )}
                 keyExtractor={(item) => item.name}
             />

@@ -8,8 +8,8 @@ const OFFSET = TEXT_LENGTH / 2 - TEXT_HEIGHT / 2;
 
 export const ScreenTitleWrapper = styled.View`
     position: absolute;
-    top: 120px;
-    left: 16px;
+    top: 150px;
+    left: 10px;
     flex-wrap: nowrap;
     text-align: center;
     width: ${`${TEXT_LENGTH}px`};

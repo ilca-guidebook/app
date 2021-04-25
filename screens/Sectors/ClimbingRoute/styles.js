@@ -29,18 +29,25 @@ export const Height = styled(ILCAText)`
     font-size: 14px;
     color: #315260;
     width: 60px;
-    line-height: 30px;
 `;
 
 export const Grade = styled(ILCAText)`
     font-size: 16px;
     color: #315260;
     width: 40px;
-    line-height: 30px;
 `;
 
-export const Icon = styled.View`
+export const BoltsContainer = styled.View`
     width: 50px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    margin-left: 24px;
+`;
+
+export const BoltsCounter = styled(ILCAText)`
+    font-size: 14px;
+    color: #315260;
 `;
 
 export const styles = StyleSheet.create({

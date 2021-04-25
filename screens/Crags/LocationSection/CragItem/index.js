@@ -61,7 +61,13 @@ const CragItem = (props) => {
                         {routesTypesIcons.length > 0 && (
                             <IconsContainer>
                                 {routesTypesIcons.map((icon) => (
-                                    <Icon style={{ marginVertical: 2 }} name={icon} size={20} color="#315260" />
+                                    <Icon
+                                        key={icon}
+                                        style={{ marginVertical: 2 }}
+                                        name={icon}
+                                        size={20}
+                                        color="#315260"
+                                    />
                                 ))}
                             </IconsContainer>
                         )}
