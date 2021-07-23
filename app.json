@@ -19,8 +19,11 @@
     "ios": {
       "supportsTablet": true
     },
-  "web": {
+    "web": {
       "favicon": "./assets/favicon.png"
+    },
+    "android": {
+      "package": "guidebook.apk"
     }
   }
 }
