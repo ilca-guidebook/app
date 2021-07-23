@@ -2,6 +2,7 @@ import React from 'react';
 import { Image } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 
+import Icon from '../../../shared/Icon';
 import {
     RouteContainer,
     RouteName,
@@ -24,7 +25,11 @@ const ClimbingRoute = ({ routeData, index, isLast }) => {
             <RouteContainer>
                 <RouteName>{`${index}. ${name}`}</RouteName>
                 <StarsContainer>
-                    <Stars>{Array.from(Array(stars)).map(() => '★')}</Stars>
+                    <Stars>
+                        {Array.from(Array(stars)).map((item, i) => (
+                            <Icon key={`star-${i}`} name="star" size={24} color="#e1d3b6" />
+                        ))}
+                    </Stars>
                 </StarsContainer>
                 <Height>{height ? `${height}m` : ''}</Height>
                 <Grade>{grade}</Grade>

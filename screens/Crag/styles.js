@@ -26,7 +26,10 @@ export const RoutesBtnTxt = styled(ILCAText)`
 `;
 
 export const HowtoGetThereHeader = styled.View`
-    height: 64px;
+    flex-direction: row;
+    padding: 4px 16px;
+    align-items: center;
+    justify-content: space-between;
     background-color: white;
 
     border-bottom-width: 2px;
@@ -42,7 +45,6 @@ export const HowtoGetThereHeaderTxt = styled(ILCAText)`
     font-weight: 600;
     line-height: 40px;
     text-align: right;
-    padding-right: 40px;
 `;
 
 export const DetailsSection = styled.View`

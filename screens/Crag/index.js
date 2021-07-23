@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
+import { TouchableWithoutFeedback, Image } from 'react-native';
 import Collapsible from 'react-native-collapsible';
-import { TouchableWithoutFeedback } from 'react-native';
 
 import { ROUTE_TYPES, ROUTE_TYPE_ICONS_MAP } from '../../shared/lib/routeTypes';
 import { sectorGradesDetailed } from '../../shared/lib/sectorHelpers';
@@ -25,6 +25,7 @@ import {
     PhotosTxt,
 } from './styles';
 import TitleHeader from '../../shared/components/TitleHeader';
+import navigationIcon from '../../assets/images/navigation/navigation.png';
 
 const Crag = ({ navigation, route }) => {
     const { crag: { sectors, name } = {} } = route.params;
@@ -62,6 +63,7 @@ const Crag = ({ navigation, route }) => {
 
                     <TouchableWithoutFeedback onPress={toggleDetailsVisibility}>
                         <HowtoGetThereHeader>
+                            <Image source={navigationIcon} />
                             <HowtoGetThereHeaderTxt>How to get there</HowtoGetThereHeaderTxt>
                         </HowtoGetThereHeader>
                     </TouchableWithoutFeedback>

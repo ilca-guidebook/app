@@ -16,7 +16,10 @@ const Sector = ({ item: sector }) => {
             <FlatList
                 data={sector.routes}
                 renderItem={({ item, index }) => (
-                    <ClimbingRoute isLast={index === sector.routes.length - 1} routeData={item} index={index + 1} />
+                    <ClimbingRoute
+                        isLast={index === sector.routes.length - 1}
+                        routeData={item}
+                        index={index + 1} />
                 )}
                 keyExtractor={(item) => item.name}
             />

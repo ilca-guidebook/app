@@ -9,7 +9,11 @@ export const Container = styled.SafeAreaView`
 `;
 
 export const TitleWrapper = styled.View`
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
     background-color: #4386a0;
+    padding: 2px 18px;
 `;
 
 export const Title = styled(ILCAText)`
@@ -17,13 +21,14 @@ export const Title = styled(ILCAText)`
     line-height: 30px;
     text-align: center;
     color: #f2f2f2;
+    flex: 1;
 `;
 
 export const BackArrow = styled.View`
-    position: absolute;
-    left: 18px;
-    top: 3px;
-    background-color: blue;
-    width: 24px;
-    height: 24px;
+    flex: 0.3;
+`;
+
+export const Spacer = styled.View`
+    flex: 0.3;
+    height: 1px;
 `;

@@ -5,7 +5,8 @@ import Carousel from 'react-native-snap-carousel';
 import Sector from './Sector';
 import TitleHeader from '../../shared/components/TitleHeader';
 
-import { PrevButton, NextButton, ButtonsContainer, Container } from './styles';
+import { ButtonsContainer, Container, CarouselContainer } from './styles';
+import Icon from '../../shared/Icon';
 
 const Sectors = ({ navigation, route }) => {
     const sliderWidth = Dimensions.get('window').width;
@@ -29,17 +30,17 @@ const Sectors = ({ navigation, route }) => {
                 <ButtonsContainer>
                     <TouchableWithoutFeedback onPress={prev}>
                         <View>
-                            <PrevButton>{'<'}</PrevButton>
+                            <Icon name="gallery_left_arrow" size={100} color="#F2F2F2" />
                         </View>
                     </TouchableWithoutFeedback>
                     <TouchableWithoutFeedback onPress={next}>
                         <View>
-                            <NextButton>{'>'}</NextButton>
+                            <Icon name="gallery_right_arrow" size={100} color="#F2F2F2" />
                         </View>
                     </TouchableWithoutFeedback>
                 </ButtonsContainer>
 
-                <View style={{ flex: 1 }}>
+                <CarouselContainer>
                     <Carousel
                         onSnapToItem={(index) => setActiveSectorIndex(index)}
                         ref={carouselRef}
@@ -49,7 +50,7 @@ const Sectors = ({ navigation, route }) => {
                         itemWidth={sliderWidth}
                         loop
                     />
-                </View>
+                </CarouselContainer>
             </Container>
         </>
     );

@@ -19,10 +19,11 @@ export const StarsContainer = styled.View`
     align-items: center;
 `;
 
-export const Stars = styled(ILCAText)`
-    font-size: 22px;
+export const Stars = styled.View`
+    flex-direction: row;
     color: #e1d3b6;
     width: 80px;
+    margin-left: 10px;
 `;
 
 export const Height = styled(ILCAText)`
