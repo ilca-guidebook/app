@@ -18,6 +18,7 @@ import IcoMoon from './assets/icons/icomoon.ttf';
 const store = new RootStore();
 const Tab = createMaterialBottomTabNavigator();
 
+I18nManager.forceRTL(false);
 I18nManager.allowRTL(false);
 export default function App() {
     let [fontsLoaded] = useFonts({
