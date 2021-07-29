@@ -7,7 +7,6 @@ import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import { Abel_400Regular } from '@expo-google-fonts/abel';
 
-import { StoreProvider } from './context';
 import { HomeStackNavigator, CragsStackNavigator } from './navigator/StackNavigator';
 import navigatorOptions from './navigatorConfig';
 import Icon from './shared/Icon';
@@ -56,6 +55,7 @@ export default function App() {
         <>
             <NavigationContainer>
                 <Tab.Navigator
+                    barStyle={{ backgroundColor: '#4386A0' }}
                     screenOptions={({ route }) => ({
                         tabBarIcon: ({ focused, color, size }) => {
                             let iconName;

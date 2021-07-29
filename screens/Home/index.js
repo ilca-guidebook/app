@@ -1,12 +1,12 @@
+import { observer } from 'mobx-react';
 import React from 'react';
 import MapView, { Marker } from 'react-native-maps';
 
-import { useStore } from '../../context';
+import cragStore from '../../stores/cragStore';
 import { styles } from './styles';
 
 const Home = () => {
-    const store = useStore();
-    const crags = store.cragStore.crags.flatMap((area) => area.crags);
+    const crags = cragStore.crags.flatMap((area) => area.crags);
 
     return (
         <MapView style={styles.map}>
@@ -27,4 +27,4 @@ const Home = () => {
     );
 };
 
-export default Home;
+export default observer(Home);

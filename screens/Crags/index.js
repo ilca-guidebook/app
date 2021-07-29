@@ -8,7 +8,7 @@ import LocationSection from './LocationSection';
 import { Container } from '../styles/styles';
 import { ScreenTitleWrapper, ScreenTitle } from '../../shared/styled/ScreenTitle';
 
-const Crags = observer((props) => {
+const Crags = (props) => {
     const { navigation } = props;
     const { crags } = cragStore;
 
@@ -29,6 +29,6 @@ const Crags = observer((props) => {
             </ScreenTitleWrapper>
         </Container>
     );
-});
+};
 
-export default Crags    ;
+export default observer(Crags);
