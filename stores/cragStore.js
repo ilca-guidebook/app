@@ -1,5 +1,4 @@
-import { observable, computed } from 'mobx';
-import { getCrags } from '../lib/api/crags';
+import { makeAutoObservable } from 'mobx';
 
 // in case we'd want to work locally with no server the local crags data can be used instead of the api request:
 
@@ -24,43 +23,17 @@ import { getCrags } from '../lib/api/crags';
 //     crags: [nahalTamar, zanuah]
 //   }
 // ];
-export default class ObservableCragStore {
-    @observable crags = [];
+class ObservableCragStore {
+    crags = [];
 
-    constructor(rootStore) {
-        this.rootStore = rootStore;
-        this.getData();
+    constructor() {
+        makeAutoObservable(this);
     }
 
-    async getData() {
-        const data = await getCrags();
-        const locations = {};
-        data.forEach((crag) => {
-            if (locations[crag.location.area]) {
-                locations[crag.location.area].push(crag);
-            } else {
-                locations[crag.location.area] = [crag];
-            }
-        });
-
-        const crags = Object.entries(locations).map(([location, crags]) => ({
-            location,
-            crags,
-        }));
-
-        this.crags = crags;
-    }
-
-    @computed get report() {
-        if (this.crags.length === 0) return '<none>';
-        const nextcrag = this.crags.find((crag) => crag.completed === false);
-        return (
-            `Next crag: "${nextcrag ? nextcrag.task : '<none>'}". ` +
-            `Progress: ${this.completedcragsCount}/${this.crags.length}`
-        );
-    }
-
-    addcrag(cragName) {
-        this.crags.push(cragName);
-    }
+    setCrags = (data) => {
+        this.crags = data;
+    };
 }
+
+const cragStore = new ObservableCragStore();
+export default cragStore;

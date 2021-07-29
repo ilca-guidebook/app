@@ -23,12 +23,14 @@ import {
     HowtoGetThereHeaderTxt,
     PhotosSection,
     PhotosTxt,
+    HowToGetThereContent,
+    HowToGetThereSection,
 } from './styles';
 import TitleHeader from '../../shared/components/TitleHeader';
 import navigationIcon from '../../assets/images/navigation/navigation.png';
 
 const Crag = ({ navigation, route }) => {
-    const { crag: { sectors, name } = {} } = route.params;
+    const { crag: { sectors, name, location } = {} } = route.params;
 
     const [isDetailsViewHidden, setIsDetailsViewHidden] = useState(false);
     const toggleDetailsVisibility = () => {
@@ -62,26 +64,33 @@ const Crag = ({ navigation, route }) => {
                     </RoutesBtn>
 
                     <TouchableWithoutFeedback onPress={toggleDetailsVisibility}>
-                        <HowtoGetThereHeader>
-                            <Image source={navigationIcon} />
-                            <HowtoGetThereHeaderTxt>How to get there</HowtoGetThereHeaderTxt>
-                        </HowtoGetThereHeader>
+                        <HowToGetThereSection>
+                            <HowtoGetThereHeader>
+                                <Image source={navigationIcon} />
+                                <HowtoGetThereHeaderTxt>How to get there</HowtoGetThereHeaderTxt>
+                            </HowtoGetThereHeader>
+                            <Collapsible collapsed={isDetailsViewHidden} easing="easeInCubic">
+                                <HowToGetThereContent>
+                                    <ILCAText>
+                                        {!!location && location.description}
+                                    </ILCAText>
+                                </HowToGetThereContent>
+                            </Collapsible>
+                        </HowToGetThereSection>
                     </TouchableWithoutFeedback>
 
-                    <Collapsible collapsed={isDetailsViewHidden} easing="easeInCubic">
-                        <DetailsSection>
-                            <ILCAText style={{ marginBottom: 10 }}>
-                                Rock: Lorem ipsum dolor sit amet, consectetur adipiscing elit
-                            </ILCAText>
-                            <ILCAText style={{ marginBottom: 10 }}>
-                                Season: sed do eiusmod tempor incididunt ut labore et dolore magna aliqua
-                            </ILCAText>
-                            <ILCAText>
-                                Recommended Gear: Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
-                                nisi ut aliquip ex ea commodo consequat
-                            </ILCAText>
-                        </DetailsSection>
-                    </Collapsible>
+                    <DetailsSection>
+                        <ILCAText style={{ marginBottom: 10 }}>
+                            Rock: Lorem ipsum dolor sit amet, consectetur adipiscing elit
+                        </ILCAText>
+                        <ILCAText style={{ marginBottom: 10 }}>
+                            Season: sed do eiusmod tempor incididunt ut labore et dolore magna aliqua
+                        </ILCAText>
+                        <ILCAText>
+                            Recommended Gear: Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
+                            nisi ut aliquip ex ea commodo consequat
+                        </ILCAText>
+                    </DetailsSection>
 
                     <PhotosSection>
                         <PhotosTxt>Photos</PhotosTxt>

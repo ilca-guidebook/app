@@ -25,11 +25,8 @@ export const RoutesBtnTxt = styled(ILCAText)`
     text-transform: capitalize;
 `;
 
-export const HowtoGetThereHeader = styled.View`
-    flex-direction: row;
-    padding: 4px 16px;
-    align-items: center;
-    justify-content: space-between;
+export const HowToGetThereSection = styled.View`
+    padding: 4px 16px
     background-color: white;
 
     border-bottom-width: 2px;
@@ -37,6 +34,16 @@ export const HowtoGetThereHeader = styled.View`
 
     border-top-width: 2px;
     border-top-color: #dedede;
+`;
+
+export const HowtoGetThereHeader = styled.View`
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+`;
+
+export const HowToGetThereContent = styled.View`
+    margin: 16px 0;
 `;
 
 export const HowtoGetThereHeaderTxt = styled(ILCAText)`

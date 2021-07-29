@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { I18nManager } from 'react-native';
 import 'react-native-gesture-handler';
 import { NavigationContainer } from '@react-navigation/native';
@@ -7,20 +7,42 @@ import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import { Abel_400Regular } from '@expo-google-fonts/abel';
 
-import RootStore from './stores/rootStore';
 import { StoreProvider } from './context';
 import { HomeStackNavigator, CragsStackNavigator } from './navigator/StackNavigator';
 import navigatorOptions from './navigatorConfig';
 import Icon from './shared/Icon';
 
 import IcoMoon from './assets/icons/icomoon.ttf';
+import { getCrags } from './lib/api/crags';
+import ObservableCragStore from './stores/cragStore';
 
-const store = new RootStore();
 const Tab = createMaterialBottomTabNavigator();
 
 I18nManager.forceRTL(false);
 I18nManager.allowRTL(false);
 export default function App() {
+    useEffect(() => {
+        const fetchCrags = async () => {
+            const data = await getCrags();
+            const locations = {};
+            data.forEach((crag) => {
+                if (locations[crag.location.area]) {
+                    locations[crag.location.area].push(crag);
+                } else {
+                    locations[crag.location.area] = [crag];
+                }
+            });
+
+            const crags = Object.entries(locations).map(([location, cragsList]) => ({
+                location,
+                crags: cragsList,
+            }));
+
+            ObservableCragStore.setCrags(crags);
+        }
+
+        fetchCrags();
+    }, []);
     let [fontsLoaded] = useFonts({
         Abel_400Regular,
         IcoMoon,
@@ -31,7 +53,7 @@ export default function App() {
     }
 
     return (
-        <StoreProvider value={store}>
+        <>
             <NavigationContainer>
                 <Tab.Navigator
                     screenOptions={({ route }) => ({
@@ -49,11 +71,12 @@ export default function App() {
                         },
                     })}
                 >
-                    <Tab.Screen name="Map" component={HomeStackNavigator} options={navigatorOptions} />
                     <Tab.Screen name="List" component={CragsStackNavigator} options={navigatorOptions} />
+                    <Tab.Screen name="Map" component={HomeStackNavigator} options={navigatorOptions} />
                 </Tab.Navigator>
             </NavigationContainer>
+            { /* eslint-disable-next-line react/style-prop-object */ }
             <StatusBar style="auto" />
-        </StoreProvider>
+        </>
     );
 }

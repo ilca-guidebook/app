@@ -1,16 +1,16 @@
 import React, { useState } from 'react';
 import { FlatList } from 'react-native';
+import { observer } from 'mobx-react';
 
-import { useStore } from '../../context';
+import cragStore from '../../stores/cragStore';
 import SearchBar from './SearchBar';
 import LocationSection from './LocationSection';
 import { Container } from '../styles/styles';
 import { ScreenTitleWrapper, ScreenTitle } from '../../shared/styled/ScreenTitle';
 
-const Crags = (props) => {
+const Crags = observer((props) => {
     const { navigation } = props;
-    const store = useStore();
-    const { crags } = store.cragStore;
+    const { crags } = cragStore;
 
     const [searchValue, setSearchValue] = useState('');
 
@@ -29,6 +29,6 @@ const Crags = (props) => {
             </ScreenTitleWrapper>
         </Container>
     );
-};
+});
 
-export default Crags;
+export default Crags    ;
