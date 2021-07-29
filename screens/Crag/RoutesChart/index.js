@@ -15,7 +15,7 @@ const GRADE_INDICATORS_TO_SHOW = {
     '9a': true,
 };
 
-const CragItem = (props) => {
+const RoutesChart = (props) => {
     const { gradesCount, icon } = props;
     const animateRef = useRef(null);
 
@@ -25,7 +25,7 @@ const CragItem = (props) => {
     return (
         <Animatable.View ref={animateRef}>
             <Container>
-                <Icon style={{ marginTop: 18 }} name={icon} size={44} color="#315260" />
+                <Icon style={{ marginTop: 18 }} name={icon} size={30} color="#315260" />
                 <GradesTable
                     gradesCount={gradesCount}
                     gradeIndicatorsToShow={GRADE_INDICATORS_TO_SHOW}
@@ -37,4 +37,4 @@ const CragItem = (props) => {
     );
 };
 
-export default CragItem;
+export default RoutesChart;
