@@ -1,20 +1,19 @@
 import React, { useRef, useState } from 'react';
-import { View, Dimensions, TouchableWithoutFeedback, Modal } from 'react-native';
+import { View, Dimensions, TouchableWithoutFeedback } from 'react-native';
 import Carousel from 'react-native-snap-carousel';
-import ImageViewer from 'react-native-image-zoom-viewer';
 
 import Sector from './Sector';
 import TitleHeader from '../../shared/components/TitleHeader';
 
 import { ButtonsContainer, ButtonsContainerRight, Container, CarouselContainer } from './styles';
 import Icon from '../../shared/Icon';
+import ImageGallery from '../../shared/components/ImageGallery';
 
 const Sectors = ({ navigation, route }) => {
     const sliderWidth = Dimensions.get('window').width;
     const [activeSectorIndex, setActiveSectorIndex] = useState(0);
-    const [isGalleryOpen, setGalleryOpen] = useState(false);
-    const [galleryImages, setGalleryImages] = useState(null);
     const carouselRef = useRef(null);
+    const galleryRef = useRef(null);
 
     const { sectors } = route.params;
 
@@ -24,11 +23,6 @@ const Sectors = ({ navigation, route }) => {
 
     const prev = () => {
         carouselRef.current.snapToPrev();
-    };
-
-    const openGallery = (images) => {
-        setGalleryImages(images.map((imageUrl) => ({ url: imageUrl })));
-        setGalleryOpen(true);
     };
 
     return (
@@ -55,20 +49,18 @@ const Sectors = ({ navigation, route }) => {
                         onSnapToItem={(index) => setActiveSectorIndex(index)}
                         ref={carouselRef}
                         data={sectors}
-                        renderItem={({ item }) => <Sector sector={item} openGallery={openGallery} />}
+                        renderItem={({ item }) => (
+                            <Sector
+                                sector={item}
+                                openGallery={(images) => galleryRef.current.open(images)} />
+                        )}
                         sliderWidth={sliderWidth}
                         itemWidth={sliderWidth}
                         loop
                     />
                 </CarouselContainer>
             </Container>
-            <Modal visible={isGalleryOpen} transparent>
-                <ImageViewer
-                    renderIndicator={() => null}
-                    enableSwipeDown
-                    onCancel={() => setGalleryOpen(false)}
-                    imageUrls={galleryImages}/>
-            </Modal>
+            <ImageGallery ref={galleryRef} galleryProps={{ renderIndicator: () => null }} />
         </>
     );
 };
