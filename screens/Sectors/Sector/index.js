@@ -1,5 +1,6 @@
 import React from 'react';
 import { FlatList } from 'react-native';
+import Lightbox from 'react-native-lightbox-v2';
 
 import ClimbingRoute from '../ClimbingRoute';
 import { coverImgUri } from './assets/coverImg';
@@ -10,7 +11,9 @@ const Sector = ({ item: sector }) => {
     return (
         <SectorContainer>
             <CoverPhotoContainer>
-                <AutoDimensionImage source={{ uri: coverImgUri }} />
+                <Lightbox>
+                    <AutoDimensionImage source={{ uri: coverImgUri }} />
+                </Lightbox>
             </CoverPhotoContainer>
 
             <FlatList

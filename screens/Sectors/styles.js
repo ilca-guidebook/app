@@ -13,8 +13,9 @@ export const ButtonsContainer = styled.View`
     position: absolute;
     top: 60px;
     z-index: 2;
-    flex-direction: row;
-    width: 100%;
-    justify-content: space-between;
     padding: 0 16px;
+`;
+
+export const ButtonsContainerRight = styled(ButtonsContainer)`
+    right: 0;
 `;

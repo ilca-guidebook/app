@@ -5,7 +5,7 @@ import Carousel from 'react-native-snap-carousel';
 import Sector from './Sector';
 import TitleHeader from '../../shared/components/TitleHeader';
 
-import { ButtonsContainer, Container, CarouselContainer } from './styles';
+import { ButtonsContainer, ButtonsContainerRight, Container, CarouselContainer } from './styles';
 import Icon from '../../shared/Icon';
 
 const Sectors = ({ navigation, route }) => {
@@ -33,12 +33,14 @@ const Sectors = ({ navigation, route }) => {
                             <Icon name="gallery_left_arrow" size={100} color="#F2F2F2" />
                         </View>
                     </TouchableWithoutFeedback>
+                </ButtonsContainer>
+                <ButtonsContainerRight>
                     <TouchableWithoutFeedback onPress={next}>
                         <View>
                             <Icon name="gallery_right_arrow" size={100} color="#F2F2F2" />
                         </View>
                     </TouchableWithoutFeedback>
-                </ButtonsContainer>
+                </ButtonsContainerRight>
 
                 <CarouselContainer>
                     <Carousel

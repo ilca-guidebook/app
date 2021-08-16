@@ -1,6 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { TouchableWithoutFeedback, Image } from 'react-native';
 import Collapsible from 'react-native-collapsible';
+import * as Animatable from 'react-native-animatable';
+import Lightbox from 'react-native-lightbox-v2';
 
 import { ROUTE_TYPES, ROUTE_TYPE_ICONS_MAP } from '../../shared/lib/routeTypes';
 import { sectorGradesDetailed } from '../../shared/lib/sectorHelpers';
@@ -10,6 +12,7 @@ import ILCAText from '../../shared/styled/Texts';
 import AutoDimensionImage from '../../shared/components/AutoDimensionImage';
 import RoutesChart from './RoutesChart';
 import ScrollView from '../../shared/components/ScrollView';
+import Icon from '../../shared/Icon';
 
 import { Container } from '../styles/styles';
 import {
@@ -25,16 +28,29 @@ import {
     PhotosTxt,
     HowToGetThereContent,
     HowToGetThereSection,
+    HowToGetThereHeaderRight,
 } from './styles';
 import TitleHeader from '../../shared/components/TitleHeader';
 import navigationIcon from '../../assets/images/navigation/navigation.png';
+import {
+    DEFAULT_ANIMATION_TIMEOUT,
+    CLOSE_ARROW_ANIMATION,
+    OPEN_ARROW_ANIMATION,
+} from '../../shared/lib/animationHelpers';
 
 const Crag = ({ navigation, route }) => {
     const { crag: { sectors, name, location } = {} } = route.params;
 
-    const [isDetailsViewHidden, setIsDetailsViewHidden] = useState(false);
+    const [isHowToGetThereShown, setIsHowToGetThereShown] = useState(false);
+    const animateRef = useRef(null);
+
     const toggleDetailsVisibility = () => {
-        setIsDetailsViewHidden((prevState) => !prevState);
+        if (isHowToGetThereShown) {
+            animateRef.current.animate(CLOSE_ARROW_ANIMATION, DEFAULT_ANIMATION_TIMEOUT);
+        } else {
+            animateRef.current.animate(OPEN_ARROW_ANIMATION, DEFAULT_ANIMATION_TIMEOUT);
+        }
+        setIsHowToGetThereShown((prevState) => !prevState);
     };
 
     return (
@@ -67,9 +83,14 @@ const Crag = ({ navigation, route }) => {
                         <HowToGetThereSection>
                             <HowtoGetThereHeader>
                                 <Image source={navigationIcon} />
-                                <HowtoGetThereHeaderTxt>How to get there</HowtoGetThereHeaderTxt>
+                                <HowToGetThereHeaderRight>
+                                    <HowtoGetThereHeaderTxt>How to get there</HowtoGetThereHeaderTxt>
+                                    <Animatable.View style={{ transform: [{ rotate: '-90deg' }] }} ref={animateRef}>
+                                        <Icon name="down_arrow" size={20} color="#9AC4C2" />
+                                    </Animatable.View>
+                                </HowToGetThereHeaderRight>
                             </HowtoGetThereHeader>
-                            <Collapsible collapsed={isDetailsViewHidden} easing="easeInCubic">
+                            <Collapsible collapsed={!isHowToGetThereShown} easing="easeInCubic">
                                 <HowToGetThereContent>
                                     <ILCAText>
                                         {!!location && location.description}
@@ -97,7 +118,9 @@ const Crag = ({ navigation, route }) => {
                         <PhotosContainer>
                             {imageUris.map((imageUri, i) => (
                                 <ImageContainer key={i}>
-                                    <AutoDimensionImage source={{ uri: imageUri }} />
+                                    <Lightbox>
+                                        <AutoDimensionImage source={{ uri: imageUri }} />
+                                    </Lightbox>
                                 </ImageContainer>
                             ))}
                         </PhotosContainer>
