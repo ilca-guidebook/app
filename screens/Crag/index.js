@@ -1,8 +1,8 @@
-import React, { useState, useRef } from 'react';
-import { TouchableWithoutFeedback, Image } from 'react-native';
+import React, { useState, useRef, useEffect } from 'react';
+import { TouchableWithoutFeedback, Image, Modal, TouchableOpacity, BackHandler } from 'react-native';
 import Collapsible from 'react-native-collapsible';
 import * as Animatable from 'react-native-animatable';
-import Lightbox from 'react-native-lightbox-v2';
+import ImageViewer from 'react-native-image-zoom-viewer';
 
 import { ROUTE_TYPES, ROUTE_TYPE_ICONS_MAP } from '../../shared/lib/routeTypes';
 import { sectorGradesDetailed } from '../../shared/lib/sectorHelpers';
@@ -43,6 +43,33 @@ const Crag = ({ navigation, route }) => {
 
     const [isHowToGetThereShown, setIsHowToGetThereShown] = useState(false);
     const animateRef = useRef(null);
+
+    const [isGalleryOpen, setGalleryOpen] = useState(false);
+    const [galleryImages, setGalleryImages] = useState(null);
+    const [galleryInitIndex, setGalleryInitIndex] = useState(0);
+
+    const onBackPress = () => {
+        if (isGalleryOpen) {
+            setGalleryOpen(false);
+            return true;
+        }
+
+        return false;
+    };
+
+    useEffect(() => {
+        BackHandler.addEventListener('hardwareBackPress', onBackPress);
+
+        return () => {
+            BackHandler.removeEventListener('hardwareBackPress', onBackPress);
+        };
+    }, []);
+
+    const openGallery = (images, initIndex) => {
+        setGalleryImages(images.map((imageUrl) => ({ url: imageUrl })));
+        setGalleryInitIndex(initIndex);
+        setGalleryOpen(true);
+    };
 
     const toggleDetailsVisibility = () => {
         if (isHowToGetThereShown) {
@@ -118,15 +145,22 @@ const Crag = ({ navigation, route }) => {
                         <PhotosContainer>
                             {imageUris.map((imageUri, i) => (
                                 <ImageContainer key={i}>
-                                    <Lightbox>
+                                    <TouchableOpacity activeOpacity={1} onPress={() => openGallery(imageUris, i)}>
                                         <AutoDimensionImage source={{ uri: imageUri }} />
-                                    </Lightbox>
+                                    </TouchableOpacity>
                                 </ImageContainer>
                             ))}
                         </PhotosContainer>
                     </PhotosSection>
                 </Container>
             </ScrollView>
+            <Modal visible={isGalleryOpen} transparent>
+                <ImageViewer
+                    index={galleryInitIndex}
+                    enableSwipeDown
+                    onCancel={() => setGalleryOpen(false)}
+                    imageUrls={galleryImages}/>
+            </Modal>
         </>
     );
 };

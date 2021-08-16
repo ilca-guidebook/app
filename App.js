@@ -57,7 +57,7 @@ export default function App() {
                 <Tab.Navigator
                     barStyle={{ backgroundColor: '#4386A0' }}
                     screenOptions={({ route }) => ({
-                        tabBarIcon: ({ focused, color, size }) => {
+                        tabBarIcon: ({ color }) => {
                             let iconName;
 
                             if (route.name === 'Map') {

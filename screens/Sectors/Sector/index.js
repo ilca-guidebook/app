@@ -1,19 +1,18 @@
 import React from 'react';
-import { FlatList } from 'react-native';
-import Lightbox from 'react-native-lightbox-v2';
+import { FlatList, TouchableOpacity } from 'react-native';
 
 import ClimbingRoute from '../ClimbingRoute';
 import { coverImgUri } from './assets/coverImg';
 import AutoDimensionImage from '../../../shared/components/AutoDimensionImage';
 import { SectorContainer, CoverPhotoContainer } from './styles';
 
-const Sector = ({ item: sector }) => {
+const Sector = ({ sector, openGallery }) => {
     return (
         <SectorContainer>
             <CoverPhotoContainer>
-                <Lightbox>
+                <TouchableOpacity activeOpacity={1} onPress={() => openGallery([coverImgUri])}>
                     <AutoDimensionImage source={{ uri: coverImgUri }} />
-                </Lightbox>
+                </TouchableOpacity>
             </CoverPhotoContainer>
 
             <FlatList
