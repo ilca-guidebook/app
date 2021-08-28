@@ -1,25 +1,31 @@
-import React, { useEffect } from 'react';
-import { I18nManager } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { I18nManager, View } from 'react-native';
 import 'react-native-gesture-handler';
 import { NavigationContainer } from '@react-navigation/native';
 import { createMaterialBottomTabNavigator } from '@react-navigation/material-bottom-tabs';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import { Abel_400Regular } from '@expo-google-fonts/abel';
+import LottieView from 'lottie-react-native';
 
+import { getCrags } from './lib/api/crags';
+import ObservableCragStore from './stores/cragStore';
 import { HomeStackNavigator, CragsStackNavigator } from './navigator/StackNavigator';
 import navigatorOptions from './navigatorConfig';
 import Icon from './shared/Icon';
 
 import IcoMoon from './assets/icons/icomoon.ttf';
-import { getCrags } from './lib/api/crags';
-import ObservableCragStore from './stores/cragStore';
+import appLoadingAnimaton from './assets/lottieAnimations/appLoader.json';
 
 const Tab = createMaterialBottomTabNavigator();
 
 I18nManager.forceRTL(false);
 I18nManager.allowRTL(false);
-export default function App() {
+const App = () => {
+    const [isFetchingData, setIsFetchingData] = useState(true);
+    const [isLoaderAnimating, setIsLoaderAnimating] = useState(true);
+    const [shouldShowLoader, setShouldShowLoader] = useState(true);
+
     useEffect(() => {
         const fetchCrags = async () => {
             const data = await getCrags();
@@ -38,10 +44,18 @@ export default function App() {
             }));
 
             ObservableCragStore.setCrags(crags);
+            setIsFetchingData(false);
         }
 
         fetchCrags();
     }, []);
+
+    useEffect(() => {
+        if (!isLoaderAnimating && !isFetchingData) {
+            setShouldShowLoader(false);
+        }
+    }, [isLoaderAnimating, isFetchingData]);
+    
     let [fontsLoaded] = useFonts({
         Abel_400Regular,
         IcoMoon,
@@ -49,6 +63,17 @@ export default function App() {
 
     if (!fontsLoaded) {
         return null;
+    }
+
+    if (shouldShowLoader) {
+        return (
+            <LottieView
+                source={appLoadingAnimaton}
+                autoPlay
+                loop={false}
+                onAnimationFinish={() => setIsLoaderAnimating(false)}
+            />
+        );
     }
 
     return (
@@ -80,3 +105,5 @@ export default function App() {
         </>
     );
 }
+
+export default App;
