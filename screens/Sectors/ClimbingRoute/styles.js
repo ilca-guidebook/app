@@ -8,6 +8,10 @@ export const RouteContainer = styled.View`
     padding: 16px;
 `;
 
+export const RouteDescription = styled(ILCAText)`
+    
+`;
+
 export const RouteName = styled(ILCAText)`
     font-size: 16px;
     color: #132b3e;

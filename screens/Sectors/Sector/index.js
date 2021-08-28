@@ -1,6 +1,7 @@
 import React from 'react';
-import { FlatList, TouchableOpacity } from 'react-native';
+import { FlatList } from 'react-native';
 
+import Touchable from '../../../shared/components/Touchable';
 import ClimbingRoute from '../ClimbingRoute';
 import { coverImgUri } from './assets/coverImg';
 import AutoDimensionImage from '../../../shared/components/AutoDimensionImage';
@@ -10,9 +11,9 @@ const Sector = ({ sector, openGallery }) => {
     return (
         <SectorContainer>
             <CoverPhotoContainer>
-                <TouchableOpacity activeOpacity={1} onPress={() => openGallery([coverImgUri])}>
+                <Touchable onPress={() => openGallery([coverImgUri])}>
                     <AutoDimensionImage source={{ uri: coverImgUri }} />
-                </TouchableOpacity>
+                </Touchable>
             </CoverPhotoContainer>
 
             <FlatList

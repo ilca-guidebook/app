@@ -1,8 +1,9 @@
 import React, { useState, useRef } from 'react';
-import { TouchableWithoutFeedback, Image, TouchableOpacity } from 'react-native';
+import { TouchableWithoutFeedback, Image } from 'react-native';
 import Collapsible from 'react-native-collapsible';
 import * as Animatable from 'react-native-animatable';
 
+import Touchable from '../../shared/components/Touchable';
 import { ROUTE_TYPES, ROUTE_TYPE_ICONS_MAP } from '../../shared/lib/routeTypes';
 import { sectorGradesDetailed } from '../../shared/lib/sectorHelpers';
 import { imageUris } from './assets/Images';
@@ -123,11 +124,11 @@ const Crag = ({ navigation, route }) => {
                         <PhotosContainer>
                             {imageUris.map((imageUri, i) => (
                                 <ImageContainer key={i}>
-                                    <TouchableOpacity
+                                    <Touchable
                                         activeOpacity={1}
                                         onPress={() => galleryRef.current.open(imageUris, i)}>
                                         <AutoDimensionImage source={{ uri: imageUri }} />
-                                    </TouchableOpacity>
+                                    </Touchable>
                                 </ImageContainer>
                             ))}
                         </PhotosContainer>

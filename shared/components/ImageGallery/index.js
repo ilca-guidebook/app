@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useImperativeHandle } from 'react';
-import { Modal, BackHandler, SafeAreaView, TouchableOpacity } from 'react-native';
+import { Modal, BackHandler } from 'react-native';
 import ImageViewer from 'react-native-image-zoom-viewer';
 
+import Touchable from '../Touchable';
 import Icon from '../../Icon';
 import { BackArrowWrapper } from './styles';
 
@@ -54,9 +55,9 @@ const ImageGallery = React.forwardRef((props, ref) => {
                 imageUrls={images}
                 {...galleryProps} />
             <BackArrowWrapper>
-                <TouchableOpacity activeOpacity={1} onPress={onClose}>
+                <Touchable onPress={onClose}>
                     <Icon name="close" color="#FFFFFF" size={20} />
-                </TouchableOpacity>
+                </Touchable>
             </BackArrowWrapper>
         </Modal>
     );
