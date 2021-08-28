@@ -46,12 +46,14 @@ const Crag = ({ navigation, route }) => {
     const galleryRef = useRef(null);
 
     const toggleDetailsVisibility = () => {
-        if (isHowToGetThereShown) {
-            animateRef.current.animate(CLOSE_ARROW_ANIMATION, DEFAULT_ANIMATION_TIMEOUT);
-        } else {
-            animateRef.current.animate(OPEN_ARROW_ANIMATION, DEFAULT_ANIMATION_TIMEOUT);
+        if (location?.description) {
+            if (isHowToGetThereShown) {
+                animateRef.current.animate(CLOSE_ARROW_ANIMATION, DEFAULT_ANIMATION_TIMEOUT);
+            } else {
+                animateRef.current.animate(OPEN_ARROW_ANIMATION, DEFAULT_ANIMATION_TIMEOUT);
+            }
+            setIsHowToGetThereShown((prevState) => !prevState);
         }
-        setIsHowToGetThereShown((prevState) => !prevState);
     };
 
     return (
@@ -86,15 +88,17 @@ const Crag = ({ navigation, route }) => {
                                 <Image source={navigationIcon} />
                                 <HowToGetThereHeaderRight>
                                     <HowtoGetThereHeaderTxt>How to get there</HowtoGetThereHeaderTxt>
-                                    <Animatable.View style={{ transform: [{ rotate: '-90deg' }] }} ref={animateRef}>
-                                        <Icon name="down_arrow" size={20} color="#9AC4C2" />
-                                    </Animatable.View>
+                                    {!!location?.description && (
+                                        <Animatable.View style={{ transform: [{ rotate: '-90deg' }] }} ref={animateRef}>
+                                            <Icon name="down_arrow" size={20} color="#9AC4C2" />
+                                        </Animatable.View>
+                                    )}
                                 </HowToGetThereHeaderRight>
                             </HowtoGetThereHeader>
                             <Collapsible collapsed={!isHowToGetThereShown} easing="easeInCubic">
                                 <HowToGetThereContent>
                                     <ILCAText>
-                                        {!!location && location.description}
+                                        {location.description}
                                     </ILCAText>
                                 </HowToGetThereContent>
                             </Collapsible>
