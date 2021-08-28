@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useMemo } from 'react';
 import { TouchableWithoutFeedback, Image } from 'react-native';
 import Collapsible from 'react-native-collapsible';
 import * as Animatable from 'react-native-animatable';
@@ -29,6 +29,7 @@ import {
     HowToGetThereContent,
     HowToGetThereSection,
     HowToGetThereHeaderRight,
+    CragFeatureWrapper,
 } from './styles';
 import TitleHeader from '../../shared/components/TitleHeader';
 import navigationIcon from '../../assets/images/navigation/navigation.png';
@@ -39,12 +40,63 @@ import {
 } from '../../shared/lib/animationHelpers';
 import ImageGallery from '../../shared/components/ImageGallery';
 
+const getFeatureTitleByKey = (key) => {
+    switch (key) {
+        case 'rockType':
+            return 'Rock';
+        case 'routesLength':
+            return 'Routes Length';
+        case 'season':
+            return 'Season';
+        case 'shade':
+            return 'Shade';
+        case 'cellularCoverage':
+            return 'Cellular Coverage';
+        default:
+            return null;
+    }
+}
+
+const getRoutesQuantity = (sectors) => {
+    let trad = 0;
+    let sport = 0;
+    let boulder = 0;
+
+    sectors.forEach((sector) => {
+        sector.routes.forEach(({ metaData: { routeType } }) => {
+            if (routeType === ROUTE_TYPES.Trad) {
+                trad++;
+            } else if (routeType === ROUTE_TYPES.Boulder) {
+                boulder++;
+            } else {
+                sport++;
+            }
+        });
+    });
+
+    const quantities = [];
+    
+    if (sport) {
+        quantities.push(`${sport} Sport`);
+    }
+    if (trad) {
+        quantities.push(`${trad} Trad`);
+    }
+    if (boulder) {
+        quantities.push(`${boulder} Boulder`);
+    }
+
+    return quantities.join(', ');
+};
+
 const Crag = ({ navigation, route }) => {
-    const { crag: { sectors, name, location } = {} } = route.params;
+    const { crag: { sectors, name, location, cragFeatures } = {} } = route.params;
 
     const [isHowToGetThereShown, setIsHowToGetThereShown] = useState(false);
     const animateRef = useRef(null);
     const galleryRef = useRef(null);
+
+    const routeQuantities = useMemo(() => getRoutesQuantity(sectors), [sectors]);
 
     const toggleDetailsVisibility = () => {
         if (location?.description) {
@@ -107,16 +159,20 @@ const Crag = ({ navigation, route }) => {
                     </TouchableWithoutFeedback>
 
                     <DetailsSection>
-                        <ILCAText style={{ marginBottom: 10 }}>
-                            Rock: Lorem ipsum dolor sit amet, consectetur adipiscing elit
-                        </ILCAText>
-                        <ILCAText style={{ marginBottom: 10 }}>
-                            Season: sed do eiusmod tempor incididunt ut labore et dolore magna aliqua
-                        </ILCAText>
-                        <ILCAText>
-                            Recommended Gear: Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris
-                            nisi ut aliquip ex ea commodo consequat
-                        </ILCAText>
+                        {Object.entries(cragFeatures).map(([key, value]) => {
+                            return (
+                                <CragFeatureWrapper key={`feature-${key}`}>
+                                    <ILCAText>
+                                        {getFeatureTitleByKey(key)}: {value}
+                                    </ILCAText>
+                                </CragFeatureWrapper>
+                            )
+                        })}
+                        <CragFeatureWrapper key="feature-routes-quantity" isLast>
+                            <ILCAText>
+                                Routes Quantity: {routeQuantities}
+                            </ILCAText>
+                        </CragFeatureWrapper>
                     </DetailsSection>
 
                     <PhotosSection>

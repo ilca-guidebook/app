@@ -24,7 +24,7 @@ const Sector = ({ sector, openGallery }) => {
                         routeData={item}
                         index={index + 1} />
                 )}
-                keyExtractor={(item) => item.name}
+                keyExtractor={(item) => item._id}
             />
         </SectorContainer>
     );

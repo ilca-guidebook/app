@@ -88,3 +88,7 @@ export const ImageContainer = styled.View`
     box-shadow: 4px 4px 4px rgba(0, 0, 0, 0.25);
     elevation: 6;
 `;
+
+export const CragFeatureWrapper = styled.View`
+    margin-bottom: ${(props) => props.isLast ? '0' : '4px'};
+`;
