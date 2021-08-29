@@ -18,9 +18,7 @@ export const ScreenTitleWrapper = styled.View`
     transform: ${`rotate(-90deg) translateX(-${OFFSET}px) translateY(${OFFSET}px)`};
 `;
 
-export const ScreenTitle = styled(ILCAText).attrs(() => ({
-    weight: 'bold',
-}))`
+export const ScreenTitle = styled(ILCAText)`
     font-size: 48px;
     line-height: ${`${TEXT_HEIGHT}px`};
     text-align: right;
