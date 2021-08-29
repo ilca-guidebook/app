@@ -1,11 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { I18nManager, View } from 'react-native';
+import { I18nManager } from 'react-native';
 import 'react-native-gesture-handler';
 import { NavigationContainer } from '@react-navigation/native';
 import { createMaterialBottomTabNavigator } from '@react-navigation/material-bottom-tabs';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import { Abel_400Regular } from '@expo-google-fonts/abel';
+import { Montserrat_400Regular, Montserrat_700Bold } from '@expo-google-fonts/montserrat';
 import LottieView from 'lottie-react-native';
 
 import { getCrags } from './lib/api/crags';
@@ -15,7 +16,8 @@ import navigatorOptions from './navigatorConfig';
 import Icon from './shared/Icon';
 
 import IcoMoon from './assets/icons/icomoon.ttf';
-import appLoadingAnimaton from './assets/lottieAnimations/appLoader.json';
+import appLoadingAnimation from './assets/lottieAnimations/appLoader.json';
+import appLoadingAnimation2 from './assets/lottieAnimations/appLoader2.json';
 
 const Tab = createMaterialBottomTabNavigator();
 
@@ -23,7 +25,7 @@ I18nManager.forceRTL(false);
 I18nManager.allowRTL(false);
 const App = () => {
     const [isFetchingData, setIsFetchingData] = useState(true);
-    const [isLoaderAnimating, setIsLoaderAnimating] = useState(true);
+    const [loaderAnimationStatus, setLoaderAnimationStatus] = useState('loading');
     const [shouldShowLoader, setShouldShowLoader] = useState(true);
 
     useEffect(() => {
@@ -51,13 +53,16 @@ const App = () => {
     }, []);
 
     useEffect(() => {
-        if (!isLoaderAnimating && !isFetchingData) {
+        if (loaderAnimationStatus === 'done' && !isFetchingData) {
             setShouldShowLoader(false);
         }
-    }, [isLoaderAnimating, isFetchingData]);
+    }, [loaderAnimationStatus, isFetchingData]);
     
+    // eslint-disable-next-line prefer-const
     let [fontsLoaded] = useFonts({
         Abel_400Regular,
+        'montserrat_400': Montserrat_400Regular,
+        'montserrat_700': Montserrat_700Bold,
         IcoMoon,
     });
 
@@ -66,12 +71,22 @@ const App = () => {
     }
 
     if (shouldShowLoader) {
+        if (loaderAnimationStatus === 'done') {
+            return (
+                <LottieView
+                    source={appLoadingAnimation2}
+                    autoPlay
+                    loop
+                />
+            );
+        }
+
         return (
             <LottieView
-                source={appLoadingAnimaton}
+                source={appLoadingAnimation}
                 autoPlay
                 loop={false}
-                onAnimationFinish={() => setIsLoaderAnimating(false)}
+                onAnimationFinish={() => setLoaderAnimationStatus('done')}
             />
         );
     }
