@@ -1,14 +1,15 @@
 import React from 'react';
 import { TouchableWithoutFeedback } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import Icon from '../../Icon';
 
-import { Container, Title, TitleWrapper, BackArrow, Spacer } from './styles';
+import { Title, TitleWrapper, BackArrow, Spacer, styles } from './styles';
 
 const TitleHeader = (props) => {
     const { title, navigation } = props;
 
     return (
-        <Container>
+        <SafeAreaView style={styles.safeAreaContainer}>
             <TitleWrapper>
                 <TouchableWithoutFeedback onPress={() => navigation.goBack()}>
                     <BackArrow>
@@ -18,7 +19,7 @@ const TitleHeader = (props) => {
                 <Title>{title}</Title>
                 <Spacer />
             </TitleWrapper>
-        </Container>
+        </SafeAreaView>
     );
 };
 

@@ -1,12 +1,17 @@
+import { StyleSheet } from 'react-native'
 import styled from 'styled-components/native';
 import ILCAText from '../../styled/Texts';
 
-export const Container = styled.SafeAreaView`
-    background-color: #4386A0;
-    box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.25);
-    elevation: 6;
-    z-index: 1;
-`;
+export const styles = StyleSheet.create({
+    safeAreaContainer: {
+        backgroundColor: '#4386A0',
+        shadowOffset: { width: 4,  height: 4 },
+        shadowColor: '#000000',
+        shadowOpacity: 0.25,
+        elevation: 6,
+        zIndex: 1,
+    }
+});
 
 export const TitleWrapper = styled.View`
     flex-direction: row;
