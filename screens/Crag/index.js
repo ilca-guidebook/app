@@ -1,5 +1,5 @@
 import React, { useState, useRef, useMemo } from 'react';
-import { TouchableWithoutFeedback, Image } from 'react-native';
+import { TouchableWithoutFeedback, Image, Linking } from 'react-native';
 import Collapsible from 'react-native-collapsible';
 import * as Animatable from 'react-native-animatable';
 
@@ -138,7 +138,13 @@ const Crag = ({ navigation, route }) => {
                     <TouchableWithoutFeedback onPress={toggleDetailsVisibility}>
                         <HowToGetThereSection>
                             <HowtoGetThereHeader>
-                                <Image source={navigationIcon} />
+                                <TouchableWithoutFeedback onPress={() => {
+                                    return location?.wazeLink
+                                        ? Linking.openURL(location.wazeLink)
+                                        : toggleDetailsVisibility()
+                                }}>
+                                    <Image source={navigationIcon} />
+                                </TouchableWithoutFeedback>
                                 <HowToGetThereHeaderRight>
                                     <HowtoGetThereHeaderTxt>How to get there</HowtoGetThereHeaderTxt>
                                     {!!location?.description && (
