@@ -164,22 +164,24 @@ const Crag = ({ navigation, route }) => {
                         </HowToGetThereSection>
                     </TouchableWithoutFeedback>
 
-                    <DetailsSection>
-                        {Object.entries(cragFeatures).map(([key, value]) => {
-                            return (
-                                <CragFeatureWrapper key={`feature-${key}`}>
-                                    <ILCAText>
-                                        {getFeatureTitleByKey(key)}: {value}
-                                    </ILCAText>
-                                </CragFeatureWrapper>
-                            )
-                        })}
-                        <CragFeatureWrapper key="feature-routes-quantity" isLast>
-                            <ILCAText>
-                                Routes Quantity: {routeQuantities}
-                            </ILCAText>
-                        </CragFeatureWrapper>
-                    </DetailsSection>
+                    {cragFeatures && (
+                        <DetailsSection>
+                            {Object.entries(cragFeatures).map(([key, value]) => {
+                                return (
+                                    <CragFeatureWrapper key={`feature-${key}`}>
+                                        <ILCAText>
+                                            {getFeatureTitleByKey(key)}: {value}
+                                        </ILCAText>
+                                    </CragFeatureWrapper>
+                                )
+                            })}
+                            <CragFeatureWrapper key="feature-routes-quantity" isLast>
+                                <ILCAText>
+                                    Routes Quantity: {routeQuantities}
+                                </ILCAText>
+                            </CragFeatureWrapper>
+                        </DetailsSection>
+                    )}
 
                     <PhotosSection>
                         <PhotosTxt>Photos</PhotosTxt>
