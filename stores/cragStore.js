@@ -1,4 +1,6 @@
 import { makeAutoObservable } from 'mobx';
+import { makePersistable } from 'mobx-persist-store';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 // in case we'd want to work locally with no server the local crags data can be used instead of the api request:
 
@@ -23,11 +25,14 @@ import { makeAutoObservable } from 'mobx';
 //     crags: [nahalTamar, zanuah]
 //   }
 // ];
+
 class ObservableCragStore {
     crags = [];
 
     constructor() {
         makeAutoObservable(this);
+
+        makePersistable(this, { name: 'cragsStore', properties: ['crags'], storage: AsyncStorage });
     }
 
     setCrags = (data) => {
