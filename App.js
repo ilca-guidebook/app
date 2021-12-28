@@ -33,10 +33,10 @@ const App = () => {
             const data = await getCrags();
             const locations = {};
             data.forEach((crag) => {
-                if (locations[crag.location.area]) {
-                    locations[crag.location.area].push(crag);
+                if (locations[crag.area]) {
+                    locations[crag.area].push(crag);
                 } else {
-                    locations[crag.location.area] = [crag];
+                    locations[crag.area] = [crag];
                 }
             });
 
