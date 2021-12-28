@@ -31,8 +31,8 @@ export function sectorGrades(sectors) {
     if (sectors) {
         sectors.forEach((sector) => {
             sector.routes.forEach((route) => {
-                if (route.metaData.grade) {
-                    const gradeInt = parseInt(route.metaData.grade, 10);
+                if (route.grade) {
+                    const gradeInt = parseInt(route.grade, 10);
                     gradesCount[gradeInt] = gradesCount[gradeInt] ? gradesCount[gradeInt] + 1 : 1;
                 }
             });
@@ -63,13 +63,13 @@ export function sectorGradesDetailed(sectors, type) {
     if (sectors) {
         sectors.forEach((sector) => {
             sector.routes.forEach((route) => {
-                if (!route.metaData.grade) {
+                if (!route.grade) {
                     console.log('invalid route grade on route: ', toJS(route));
-                } else if (!route.metaData.routeType || !ROUTE_TYPES[route.metaData.routeType]) {
+                } else if (!route.routeType || !ROUTE_TYPES[route.routeType]) {
                     console.log('invalid route type: ', toJS(route));
-                } else if (route.metaData.routeType === type) {
+                } else if (route.routeType === type) {
                     // remove + and - signs
-                    const grade = route.metaData.grade.replace(/\+|\-/, '');
+                    const grade = route.grade.replace(/\+|\-/, '');
                     gradesCount[grade] = gradesCount[grade] ? gradesCount[grade] + 1 : 1;
                 }
             });

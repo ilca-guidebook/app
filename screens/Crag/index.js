@@ -63,7 +63,7 @@ const getRoutesQuantity = (sectors) => {
     let boulder = 0;
 
     sectors.forEach((sector) => {
-        sector.routes.forEach(({ metaData: { routeType } }) => {
+        sector.routes.forEach(({ routeType }) => {
             if (routeType === ROUTE_TYPES.Trad) {
                 trad++;
             } else if (routeType === ROUTE_TYPES.Boulder) {

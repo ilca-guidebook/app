@@ -21,8 +21,7 @@ import quickdrawIcon from '../../../assets/images/quickdraws/Quickdraw.png';
 
 const ClimbingRoute = ({ routeData, index, isLast }) => {
     const [isDescriptionOpen, setDescriptionVisibility] = useState(false);
-    const { name, description, metaData } = routeData;
-    const { stars, height, grade, bolts } = metaData;
+    const { name, description, stars, height, grade, bolts } = routeData;
 
     const toggleDescriptionVisibility = (prevState) => {
         if (description) {
