@@ -37,9 +37,11 @@ const ClimbingRoute = ({ routeData, index, isLast }) => {
                         <RouteName>{`${index}. ${name}`}</RouteName>
                         <StarsContainer>
                             <Stars>
-                                {Array.from(Array(stars)).map((item, i) => (
-                                    <Icon key={`star-${i}`} name="star" size={24} color="#e1d3b6" />
-                                ))}
+                                {stars && (
+                                    Array.from(Array(stars)).map((item, i) => (
+                                        <Icon key={`star-${i}`} name="star" size={24} color="#e1d3b6" />
+                                    ))
+                                )}
                             </Stars>
                         </StarsContainer>
                         <Height>{height ? `${height}m` : ''}</Height>

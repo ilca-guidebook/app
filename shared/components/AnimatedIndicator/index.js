@@ -14,7 +14,7 @@ const AnimatedIndicator = (props) => {
     }, [animateRef]);
 
     return (
-        <Animatable.View ref={animateRef} style={{ width: '100%', height: 0 }}>
+        <Animatable.View ref={animateRef} style={{ width: '100%', height: 1 }}>
             {children}
         </Animatable.View>
     );

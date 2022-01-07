@@ -13,6 +13,7 @@ import AutoDimensionImage from '../../shared/components/AutoDimensionImage';
 import RoutesChart from './RoutesChart';
 import ScrollView from '../../shared/components/ScrollView';
 import Icon from '../../shared/Icon';
+import { getFeatureTitleByKey, getRoutesQuantity } from './utils';
 
 import { Container } from '../styles/styles';
 import {
@@ -39,55 +40,6 @@ import {
     OPEN_ARROW_ANIMATION,
 } from '../../shared/lib/animationHelpers';
 import ImageGallery from '../../shared/components/ImageGallery';
-
-const getFeatureTitleByKey = (key) => {
-    switch (key) {
-        case 'rockType':
-            return 'Rock';
-        case 'routesLength':
-            return 'Routes Length';
-        case 'season':
-            return 'Season';
-        case 'shade':
-            return 'Shade';
-        case 'cellularCoverage':
-            return 'Cellular Coverage';
-        default:
-            return null;
-    }
-}
-
-const getRoutesQuantity = (sectors) => {
-    let trad = 0;
-    let sport = 0;
-    let boulder = 0;
-
-    sectors.forEach((sector) => {
-        sector.routes.forEach(({ routeType }) => {
-            if (routeType === ROUTE_TYPES.Trad) {
-                trad++;
-            } else if (routeType === ROUTE_TYPES.Boulder) {
-                boulder++;
-            } else {
-                sport++;
-            }
-        });
-    });
-
-    const quantities = [];
-    
-    if (sport) {
-        quantities.push(`${sport} Sport`);
-    }
-    if (trad) {
-        quantities.push(`${trad} Trad`);
-    }
-    if (boulder) {
-        quantities.push(`${boulder} Boulder`);
-    }
-
-    return quantities.join(', ');
-};
 
 const Crag = ({ navigation, route }) => {
     const { crag: { sectors, name, location, cragFeatures } = {} } = route.params;

@@ -19,9 +19,10 @@ const RoutesChart = (props) => {
     const { gradesCount, icon } = props;
     const animateRef = useRef(null);
 
-    if (Object.values(gradesCount).reduce((acc, val) => acc + val === 0)) {
+    if (Object.values(gradesCount).reduce((acc, val) => acc + val) === 0) {
         return null;
     }
+
     return (
         <Animatable.View ref={animateRef}>
             <Container>

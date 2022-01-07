@@ -1,9 +1,6 @@
 import { toJS } from 'mobx';
 import { ROUTE_TYPES } from './routeTypes';
 
-const START_GRADE = 4;
-const END_GRADE = 9;
-
 export const GRADE_COLORS = {
     4: '#656954',
     5: '#B6C4B3',
@@ -29,11 +26,14 @@ export function sectorGrades(sectors) {
     };
 
     if (sectors) {
-        sectors.forEach((sector) => {
-            sector.routes.forEach((route) => {
+        sectors.forEach(({ climbingRoutes, boulderProblems }) => {
+            [...climbingRoutes, ...boulderProblems].forEach((route) => {
                 if (route.grade) {
                     const gradeInt = parseInt(route.grade, 10);
-                    gradesCount[gradeInt] = gradesCount[gradeInt] ? gradesCount[gradeInt] + 1 : 1;
+
+                    if (!Number.isNaN(gradeInt)) { // Could be "unknown"
+                        gradesCount[gradeInt] = gradesCount[gradeInt] ? gradesCount[gradeInt] + 1 : 1;
+                    }
                 }
             });
         });
@@ -60,9 +60,11 @@ export function sectorGradesDetailed(sectors, type) {
         '9a': 0,
     };
 
+    const availableGrades = Object.keys(gradesCount);
+
     if (sectors) {
-        sectors.forEach((sector) => {
-            sector.routes.forEach((route) => {
+        sectors.forEach(({ climbingRoutes, boulderProblems }) => {
+            climbingRoutes.forEach((route) => {
                 if (!route.grade) {
                     console.log('invalid route grade on route: ', toJS(route));
                 } else if (!route.routeType || !ROUTE_TYPES[route.routeType]) {
@@ -73,6 +75,21 @@ export function sectorGradesDetailed(sectors, type) {
                     gradesCount[grade] = gradesCount[grade] ? gradesCount[grade] + 1 : 1;
                 }
             });
+
+            if (ROUTE_TYPES.Boulder === type) {
+                boulderProblems.forEach((route) => {
+                    if (!route.grade) {
+                        console.log('invalid route grade on route: ', toJS(route));
+                    } else {
+                        // remove + and - signs
+                        const grade = route.grade.replace(/\+|\-/, '');
+
+                        if (availableGrades.includes(grade)) { // grade could be "unknown"
+                            gradesCount[grade] = gradesCount[grade] ? gradesCount[grade] + 1 : 1;
+                        }
+                    }
+                });
+            }
         });
     }
     return gradesCount;
