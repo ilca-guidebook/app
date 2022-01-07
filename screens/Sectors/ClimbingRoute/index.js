@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Image, View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Collapsible from 'react-native-collapsible';
@@ -19,19 +19,12 @@ import {
 } from './styles';
 import quickdrawIcon from '../../../assets/images/quickdraws/Quickdraw.png';
 
-const ClimbingRoute = ({ routeData, index, isLast }) => {
-    const [isDescriptionOpen, setDescriptionVisibility] = useState(false);
+const ClimbingRoute = ({ routeData, index, isLast, isSelected, onClick }) => {
     const { name, description, stars, height, grade, bolts } = routeData;
-
-    const toggleDescriptionVisibility = (prevState) => {
-        if (description) {
-            return !prevState;
-        }
-    }
 
     return (
         <>
-            <Touchable onPress={() => setDescriptionVisibility(toggleDescriptionVisibility)}>
+            <Touchable onPress={onClick}>
                 <View>
                     <RouteContainer>
                         <RouteName>{`${index}. ${name}`}</RouteName>
@@ -55,7 +48,7 @@ const ClimbingRoute = ({ routeData, index, isLast }) => {
                             )}
                         </BoltsContainer>
                     </RouteContainer>
-                    <Collapsible collapsed={!isDescriptionOpen} easing="easeInCubic">
+                    <Collapsible collapsed={!isSelected || !description} easing="easeInCubic">
                         <RouteDescription>{description}</RouteDescription>
                     </Collapsible>
                 </View>
