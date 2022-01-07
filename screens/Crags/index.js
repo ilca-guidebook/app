@@ -22,7 +22,7 @@ const Crags = (props) => {
                 renderItem={({ item }) => (
                     <LocationSection searchValue={searchValue} navigation={navigation} {...item} />
                 )}
-                keyExtractor={(item) => item.location}
+                keyExtractor={(item) => item.id}
             />
             <ScreenTitleWrapper>
                 <ScreenTitle>Choose your crag</ScreenTitle>

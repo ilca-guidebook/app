@@ -20,7 +20,7 @@ const LocationSection = (props) => {
                         isLast={index === crags.length - 1}
                     />
                 )}
-                keyExtractor={(item) => item.name}
+                keyExtractor={(item) => item.id}
             />
         </>
     );
