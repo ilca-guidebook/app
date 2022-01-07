@@ -6,10 +6,19 @@ const AnimatedIndicator = (props) => {
     const animateRef = useRef(null);
 
     useEffect(() => {
+        let timeout = null;
+
         if (animateRef) {
-            setTimeout(() => {
+            timeout = setTimeout(() => {
                 animateRef.current.transitionTo({ height }, duration, 'ease-in');
             }, delay);
+        }
+
+        return () => {
+            if (timeout) {
+                clearTimeout(timeout);
+                timeout = null;
+            }
         }
     }, [animateRef]);
 
