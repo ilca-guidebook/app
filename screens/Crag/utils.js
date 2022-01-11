@@ -1,4 +1,4 @@
-import { ROUTE_TYPES } from '../../shared/lib/routeTypes';
+import { ROUTE_TYPES } from '../../lib/enums/routeTypes';
 
 export const getFeatureTitleByKey = (key) => {
     switch (key) {

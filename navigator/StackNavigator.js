@@ -6,7 +6,7 @@ import Crags from '../screens/Crags';
 import Crag from '../screens/Crag';
 import ClimbingRoute from '../screens/ClimbingRoute';
 import Sectors from '../screens/Sectors';
-import navigatorOptions from '../navigatorConfig';
+import navigatorOptions from './config';
 
 const Stack = createStackNavigator();
 

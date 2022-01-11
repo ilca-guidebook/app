@@ -4,16 +4,16 @@ import * as Animatable from 'react-native-animatable';
 import { LinearGradient } from 'expo-linear-gradient';
 
 import Icon from '../../../../shared/Icon';
-import { ROUTE_TYPE_ICONS_MAP } from '../../../../shared/lib/routeTypes';
+import { ROUTE_TYPE_ICONS_MAP } from '../../../../lib/enums/routeTypes';
 
 import GradesTable from '../../../../shared/components/GradesTable';
 import { Container, Title, IconsContainer, styles } from './styles';
-import { sectorGrades } from '../../../../shared/lib/sectorHelpers';
+import { sectorGrades } from '../../../../lib/utils/sectorHelpers';
 import {
     DEFAULT_ANIMATION_TIMEOUT,
     SCALE_ANIMATION_SHOW,
     SCALE_ANIMATION_HIDE,
-} from '../../../../shared/lib/animationHelpers';
+} from '../../../../lib/utils/animationHelpers';
 
 const CragItem = (props) => {
     const { searchValue, isLast, navigation, crag } = props;

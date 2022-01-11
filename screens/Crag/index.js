@@ -4,8 +4,8 @@ import Collapsible from 'react-native-collapsible';
 import * as Animatable from 'react-native-animatable';
 
 import Touchable from '../../shared/components/Touchable';
-import { ROUTE_TYPES, ROUTE_TYPE_ICONS_MAP } from '../../shared/lib/routeTypes';
-import { sectorGradesDetailed } from '../../shared/lib/sectorHelpers';
+import { ROUTE_TYPES, ROUTE_TYPE_ICONS_MAP } from '../../lib/enums/routeTypes';
+import { sectorGradesDetailed } from '../../lib/utils/sectorHelpers';
 import { imageUris } from './assets/Images';
 import { coverImgUri } from './assets/coverImg';
 import ILCAText from '../../shared/styled/Texts';
@@ -38,7 +38,7 @@ import {
     DEFAULT_ANIMATION_TIMEOUT,
     CLOSE_ARROW_ANIMATION,
     OPEN_ARROW_ANIMATION,
-} from '../../shared/lib/animationHelpers';
+} from '../../lib/utils/animationHelpers';
 import ImageGallery from '../../shared/components/ImageGallery';
 
 const Crag = ({ navigation, route }) => {
