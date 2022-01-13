@@ -74,8 +74,6 @@ const Screens = () => {
         );
     }
 
-    console.log('nitzanDev userStore.user.id', userStore.user);
-
     if (!userStore.user.id) {
         return (
             <NavigationContainer>

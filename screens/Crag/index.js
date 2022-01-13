@@ -61,6 +61,8 @@ const Crag = ({ navigation, route }) => {
         }
     };
 
+    console.log('nitzanDev location', location);
+
     return (
         <>
             <TitleHeader title={name} navigation={navigation} />

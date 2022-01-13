@@ -3,12 +3,15 @@ import { I18nManager } from 'react-native';
 import { observer } from 'mobx-react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import 'react-native-gesture-handler';
+import Constants from 'expo-constants';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import { Abel_400Regular } from '@expo-google-fonts/abel';
 import { Montserrat_400Regular, Montserrat_700Bold } from '@expo-google-fonts/montserrat';
 
+import { checkIfHasNewVersion } from './lib/api/app';
 import { setToken } from './lib/server';
+import globalStore from './stores/globalStore';
 
 import Screens from './screens';
 
@@ -21,17 +24,21 @@ const App = () => {
     const [isGettingToken, setIsGettingToken] = useState(true);
 
     useEffect(() => {
-        const getToken = async () => {
+        const initApp = async () => {
+            const { manifest: { version } = {} } = Constants;
             const token = await AsyncStorage.getItem('token');
 
             if (token) {
                 setToken(token);
             }
             
+            const hasNewVersion = await checkIfHasNewVersion(version);
+            globalStore.setHasUpdateAvailable(hasNewVersion);
+            
             setIsGettingToken(false);
         };
 
-        getToken();
+        initApp();
     }, []);
 
     // eslint-disable-next-line prefer-const
