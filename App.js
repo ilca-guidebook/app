@@ -32,8 +32,9 @@ const App = () => {
                 setToken(token);
             }
             
-            const hasNewVersion = await checkIfHasNewVersion(version);
-            globalStore.setHasUpdateAvailable(hasNewVersion);
+            const { needUpdate, updateUrl } = await checkIfHasNewVersion(version);
+            globalStore.setHasUpdateAvailable(needUpdate);
+            globalStore.setUpdateUrl(updateUrl);
             
             setIsGettingToken(false);
         };
