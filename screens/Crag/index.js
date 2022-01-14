@@ -6,7 +6,6 @@ import { ROUTE_TYPES, ROUTE_TYPE_ICONS_MAP } from '../../lib/enums/routeTypes';
 import { sectorGradesDetailed } from '../../lib/utils/sectorHelpers';
 import { imageUris } from './assets/Images';
 import { coverImgUri } from './assets/coverImg';
-import ILCAText from '../../shared/styled/Texts';
 import AutoDimensionImage from '../../shared/components/AutoDimensionImage';
 import RoutesChart from './RoutesChart';
 import ScrollView from '../../shared/components/ScrollView';
@@ -62,7 +61,7 @@ const Crag = ({ navigation, route }) => {
                         gradesCount={sectorGradesDetailed(sectors, ROUTE_TYPES.Boulder)}
                     />
 
-                    <RoutesBtn onPress={() => navigation.push('Sectors', { sectors })}>
+                    <RoutesBtn onPress={() => navigation.push('Sector', { sector: sectors[0] })}>
                         <RoutesBtnTxt>Routes</RoutesBtnTxt>
                     </RoutesBtn>
 
@@ -124,24 +123,3 @@ const Crag = ({ navigation, route }) => {
 };
 
 export default Crag;
-
-
-/**
- * "cellularCoverage": "Yes",
-  "description": "The Oaks crag was bolted and developed in the summer of 2019 by the one and only Alon Malachi, with the help of some other local climbers.
-The cliff faces east, so is sunny until noon. There is a beautiful view of Hula valley and the Golan Heights.
-Most of the routes are easy (5-6b), and combined with the easy access to the crag it makes it perfect for beginners.",
-  "id": "5XWnjq8MMfBbbRxW4iDK4N",
-  "location": Object {
-    "lat": 33.16379,
-    "lon": 35.555866,
-  },
-  "name": "The Oaks",
-  "rockType": "Limestone",
-  "routesLength": "10-33m",
-  "routesTypes": Array [
-    "Sport",
-    "MultiPitch",
-  ],
-  "season": "All year",
- */

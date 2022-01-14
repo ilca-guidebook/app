@@ -4,7 +4,7 @@ import { Image } from 'react-native';
 import { Container } from './styles';
 
 const AutoDimensionImage = (props) => {
-    const { source, containerStyles = {}, imageStyle = {}, onLoad } = props;
+    const { source, containerStyles = {}, imageStyle = {}, onLoad, onDimensionsCalculated } = props;
     const [style, setStyle] = useState({ opacity: 0 });
 
     const calculateStyle = (containerWidth, w, h) => {
@@ -24,6 +24,10 @@ const AutoDimensionImage = (props) => {
         } else if (width) {
             calculatedStyle.width = width;
             calculatedStyle.height = width / imageRatio;
+        }
+
+        if (onDimensionsCalculated) {
+            onDimensionsCalculated(calculatedStyle);
         }
 
         return calculatedStyle;
