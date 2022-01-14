@@ -9,6 +9,8 @@ import { ButtonsContainer, ButtonsContainerRight, Container, CarouselContainer }
 import Icon from '../../shared/components/Icon';
 import ImageGallery from '../../shared/components/ImageGallery';
 
+const SECTOR_TITLE_SUFFIX = 'Sector';
+
 const Sectors = ({ navigation, route }) => {
     const sliderWidth = Dimensions.get('window').width;
     const [activeSectorIndex, setActiveSectorIndex] = useState(0);
@@ -25,9 +27,11 @@ const Sectors = ({ navigation, route }) => {
         carouselRef.current.snapToPrev();
     };
 
+    const sectorTitle = `${sectors[activeSectorIndex].name} ${SECTOR_TITLE_SUFFIX}`;
+
     return (
         <>
-            <TitleHeader navigation={navigation} title={sectors[activeSectorIndex].name} />
+            <TitleHeader navigation={navigation} title={sectorTitle} />
             <Container>
                 <ButtonsContainer>
                     <TouchableWithoutFeedback onPress={prev}>
