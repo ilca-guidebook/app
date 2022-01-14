@@ -6,7 +6,7 @@ import Sector from './Sector';
 import TitleHeader from '../../shared/components/TitleHeader';
 
 import { ButtonsContainer, ButtonsContainerRight, Container, CarouselContainer } from './styles';
-import Icon from '../../shared/Icon';
+import Icon from '../../shared/components/Icon';
 import ImageGallery from '../../shared/components/ImageGallery';
 
 const Sectors = ({ navigation, route }) => {

@@ -15,7 +15,7 @@ import { getUser } from '../lib/api/user';
 
 import { HomeStackNavigator, CragsStackNavigator } from '../navigator/StackNavigator';
 import SignIn from './SignIn';
-import Icon from '../shared/Icon';
+import Icon from '../shared/components/Icon';
 
 import appLoadingAnimation from '../assets/lottieAnimations/appLoader.json';
 import appLoadingAnimation2 from '../assets/lottieAnimations/appLoader2.json';

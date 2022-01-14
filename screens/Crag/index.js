@@ -11,7 +11,7 @@ import ILCAText from '../../shared/styled/Texts';
 import AutoDimensionImage from '../../shared/components/AutoDimensionImage';
 import RoutesChart from './RoutesChart';
 import ScrollView from '../../shared/components/ScrollView';
-import Icon from '../../shared/Icon';
+import Icon from '../../shared/components/Icon';
 import { getFeatureTitleByKey, getRoutesQuantity } from './utils';
 
 import { Container } from '../styles/styles';

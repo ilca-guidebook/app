@@ -3,7 +3,7 @@ import { TouchableWithoutFeedback } from 'react-native-gesture-handler';
 import * as Animatable from 'react-native-animatable';
 import { LinearGradient } from 'expo-linear-gradient';
 
-import Icon from '../../../../shared/Icon';
+import Icon from '../../../../shared/components/Icon';
 import { ROUTE_TYPE_ICONS_MAP } from '../../../../lib/enums/routeTypes';
 
 import GradesTable from '../../../../shared/components/GradesTable';

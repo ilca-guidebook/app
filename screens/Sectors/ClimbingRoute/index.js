@@ -4,7 +4,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import Collapsible from 'react-native-collapsible';
 
 import Touchable from '../../../shared/components/Touchable';
-import Icon from '../../../shared/Icon';
+import Icon from '../../../shared/components/Icon';
 import {
     RouteContainer,
     RouteDescription,

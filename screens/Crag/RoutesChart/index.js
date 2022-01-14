@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import * as Animatable from 'react-native-animatable';
 
-import Icon from '../../../shared/Icon';
+import Icon from '../../../shared/components/Icon';
 import GradesTable from '../../../shared/components/GradesTable';
 
 import { Container } from './styles';

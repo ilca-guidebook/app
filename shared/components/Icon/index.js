@@ -1,7 +1,7 @@
 import React from 'react';
 import { createIconSetFromIcoMoon } from '@expo/vector-icons';
 
-import iconMap from '../../assets/icons/selection.json';
+import iconMap from '../../../assets/icons/selection.json';
 
 const IconCreator = createIconSetFromIcoMoon(
     iconMap,
