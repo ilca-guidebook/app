@@ -21,7 +21,7 @@ const Sector = ({ navigation }) => {
     const [selectedRoute, setSelectedRoute] = useState(null);
     const [imageDimensions, setImageDimensions] = useState({});
 
-    const { currentSector, setSelectedSectorId } = cragStore;
+    const { currentSector, setSelectedSectorId, cragSectors } = cragStore;
 
     const { climbingRoutes, boulderProblems, name: sectorTitle } = currentSector;
     const routes = [...climbingRoutes, ...boulderProblems];
@@ -34,13 +34,20 @@ const Sector = ({ navigation }) => {
         return setSelectedRoute(routeIndex);
     };
 
+    const isSingleSectorInCrag = cragSectors.length === 1;
+
     return (
         <>
             <TitleHeader navigation={navigation}>
-                <Touchable onPress={() => setIsSelectSectorVisible(true)}>
+                <Touchable
+                    onPress={() => {
+                        if (!isSingleSectorInCrag) {
+                            setIsSelectSectorVisible(true);
+                        }
+                    }}>
                     <TitleWrapper>
                         <Title>{sectorTitle}</Title>
-                        <Icon name="bottom_arrow_fill" size={18} color="#f2f2f2" />
+                        {!isSingleSectorInCrag && <Icon name="bottom_arrow_fill" size={18} color="#f2f2f2" />}
                     </TitleWrapper>
                 </Touchable>
             </TitleHeader>
