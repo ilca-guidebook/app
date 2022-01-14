@@ -26,9 +26,9 @@ const CragItem = (props) => {
 
     useEffect(() => {
         async function search() {
-            if (name.includes(searchValue) && !isVisible) {
+            if (name.toLowerCase().includes(searchValue.toLowerCase()) && !isVisible) {
                 setVisibility(true);
-            } else if (!name.includes(searchValue) && isVisible) {
+            } else if (!name.toLowerCase().includes(searchValue.toLowerCase()) && isVisible) {
                 await animateRef.current.animate(SCALE_ANIMATION_SHOW, DEFAULT_ANIMATION_TIMEOUT);
                 setVisibility(false);
             }
