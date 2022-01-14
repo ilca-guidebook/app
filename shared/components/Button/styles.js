@@ -19,3 +19,8 @@ export const ButtonText = styled(ILCAText)`
     text-align: center;
 `;
 
+export const SpinnerWrapper = styled.View`
+    position: absolute;
+    right: 10px;
+`;
+
