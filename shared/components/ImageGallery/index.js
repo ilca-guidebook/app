@@ -3,7 +3,7 @@ import { Modal, BackHandler } from 'react-native';
 import ImageViewer from 'react-native-image-zoom-viewer';
 
 import Touchable from '../Touchable';
-import Icon from '../../Icon';
+import Icon from '../Icon';
 import { BackArrowWrapper } from './styles';
 
 const ImageGallery = React.forwardRef((props, ref) => {

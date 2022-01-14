@@ -1,7 +1,7 @@
 import React from 'react';
 import { TouchableWithoutFeedback } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import Icon from '../../Icon';
+import Icon from '../Icon';
 
 import { Title, TitleWrapper, BackArrow, Spacer, styles } from './styles';
 
