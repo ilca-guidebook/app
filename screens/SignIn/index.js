@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { TextInput, TouchableOpacity, Text } from 'react-native';
 import { observer } from 'mobx-react';
 
 import userStore from '../../stores/userStore';
@@ -7,7 +6,12 @@ import cragStore from '../../stores/cragStore';
 import { loginUser } from '../../lib/api/user';
 import { setToken } from '../../lib/server';
 
-import { Container, LogoWrapper, FormWrapper, Title, InputWrapper } from './styles';
+import Input from '../../shared/styled/Input';
+import Button from '../../shared/components/Button';
+
+import LogoImage from '../../assets/images/logo/logo.png';
+
+import { Container, Logo, FormWrapper, Title, InputWrapper } from './styles';
 
 const SignIn = () => {
     const [isLoading, setIsLoading] = useState(false);
@@ -32,20 +36,17 @@ const SignIn = () => {
 
     return (
         <Container>
-            <LogoWrapper />
+            <Logo source={LogoImage} />
+            <Title>GUIDEBOOK</Title>
             <FormWrapper>
                 <InputWrapper>
-                    <TextInput keyboardType="number-pad" placeholder="ID" onChangeText={setIdNumber} />
+                    <Input keyboardType="number-pad" placeholder="ID" onChangeText={setIdNumber} />
                 </InputWrapper>
                 <InputWrapper>
-                    <TextInput secureTextEntry placeholder="Password" onChangeText={setPassword} />
+                    <Input secureTextEntry placeholder="Your ILCA Password" onChangeText={setPassword} />
                 </InputWrapper>
-                <TouchableOpacity
-                    onPress={onSubmit}>
-                    <Text>Submit</Text>
-                </TouchableOpacity>
+                <Button isLoading={isLoading} isDark text="ENTER" onPress={onSubmit} />
             </FormWrapper>
-            <Title />
         </Container>
     );
 };

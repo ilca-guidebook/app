@@ -7,7 +7,7 @@ import Constants from 'expo-constants';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import { Abel_400Regular } from '@expo-google-fonts/abel';
-import { Montserrat_400Regular, Montserrat_700Bold } from '@expo-google-fonts/montserrat';
+import { Montserrat_400Regular, Montserrat_500Medium, Montserrat_700Bold } from '@expo-google-fonts/montserrat';
 
 import { checkIfHasNewVersion } from './lib/api/app';
 import { setToken } from './lib/server';
@@ -46,6 +46,7 @@ const App = () => {
     let [fontsLoaded] = useFonts({
         Abel_400Regular,
         'montserrat_400': Montserrat_400Regular,
+        'montserrat_500': Montserrat_500Medium,
         'montserrat_700': Montserrat_700Bold,
         IcoMoon,
     });

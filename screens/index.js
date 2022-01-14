@@ -78,7 +78,10 @@ const Screens = () => {
         return (
             <NavigationContainer>
                 <Stack.Navigator>
-                    <Stack.Screen name="SignIn" component={SignIn} />
+                    <Stack.Screen
+                        options={{ headerShown: false }}
+                        name="SignIn"
+                        component={SignIn} />
                 </Stack.Navigator>
             </NavigationContainer>
         )
