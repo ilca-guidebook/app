@@ -1,7 +1,6 @@
 import React, { useState, useRef, useMemo } from 'react';
 import { TouchableWithoutFeedback, Image, Linking } from 'react-native';
 import Collapsible from 'react-native-collapsible';
-import * as Animatable from 'react-native-animatable';
 
 import Touchable from '../../shared/components/Touchable';
 import { ROUTE_TYPES, ROUTE_TYPE_ICONS_MAP } from '../../lib/enums/routeTypes';
@@ -34,34 +33,15 @@ import {
 } from './styles';
 import TitleHeader from '../../shared/components/TitleHeader';
 import navigationIcon from '../../assets/images/navigation/navigation.png';
-import {
-    DEFAULT_ANIMATION_TIMEOUT,
-    CLOSE_ARROW_ANIMATION,
-    OPEN_ARROW_ANIMATION,
-} from '../../lib/utils/animationHelpers';
 import ImageGallery from '../../shared/components/ImageGallery';
 
 const Crag = ({ navigation, route }) => {
     const { crag: { sectors, name, location, cragFeatures } = {} } = route.params;
 
     const [isHowToGetThereShown, setIsHowToGetThereShown] = useState(false);
-    const animateRef = useRef(null);
     const galleryRef = useRef(null);
 
     const routeQuantities = useMemo(() => getRoutesQuantity(sectors), [sectors]);
-
-    const toggleDetailsVisibility = () => {
-        if (location?.description) {
-            if (isHowToGetThereShown) {
-                animateRef.current.animate(CLOSE_ARROW_ANIMATION, DEFAULT_ANIMATION_TIMEOUT);
-            } else {
-                animateRef.current.animate(OPEN_ARROW_ANIMATION, DEFAULT_ANIMATION_TIMEOUT);
-            }
-            setIsHowToGetThereShown((prevState) => !prevState);
-        }
-    };
-
-    console.log('nitzanDev location', location);
 
     return (
         <>
@@ -89,23 +69,21 @@ const Crag = ({ navigation, route }) => {
                         <RoutesBtnTxt>Routes</RoutesBtnTxt>
                     </RoutesBtn>
 
-                    <TouchableWithoutFeedback onPress={toggleDetailsVisibility}>
+                    <TouchableWithoutFeedback onPress={() => {
+                        if (location?.wazeLink) {
+                            return Linking.openURL(location.wazeLink);
+                        }
+                        
+                        if (location?.lat) {
+                            const wazeLink = `https://waze.com/ul?ll=${location.lat},${location?.lon}&navigate=yes`;
+                            return Linking.openURL(wazeLink);
+                        }
+                    }}>
                         <HowToGetThereSection>
                             <HowtoGetThereHeader>
-                                <TouchableWithoutFeedback onPress={() => {
-                                    return location?.wazeLink
-                                        ? Linking.openURL(location.wazeLink)
-                                        : toggleDetailsVisibility()
-                                }}>
-                                    <Image source={navigationIcon} />
-                                </TouchableWithoutFeedback>
+                                <Image source={navigationIcon} />
                                 <HowToGetThereHeaderRight>
                                     <HowtoGetThereHeaderTxt>How to get there</HowtoGetThereHeaderTxt>
-                                    {!!location?.description && (
-                                        <Animatable.View style={{ transform: [{ rotate: '-90deg' }] }} ref={animateRef}>
-                                            <Icon name="down_arrow" size={20} color="#9AC4C2" />
-                                        </Animatable.View>
-                                    )}
                                 </HowToGetThereHeaderRight>
                             </HowtoGetThereHeader>
                             <Collapsible collapsed={!isHowToGetThereShown} easing="easeInCubic">
