@@ -1,6 +1,5 @@
-import React, { useState, useRef, useMemo } from 'react';
+import React, { useRef } from 'react';
 import { TouchableWithoutFeedback, Image, Linking } from 'react-native';
-import Collapsible from 'react-native-collapsible';
 
 import Touchable from '../../shared/components/Touchable';
 import { ROUTE_TYPES, ROUTE_TYPE_ICONS_MAP } from '../../lib/enums/routeTypes';
@@ -11,8 +10,7 @@ import ILCAText from '../../shared/styled/Texts';
 import AutoDimensionImage from '../../shared/components/AutoDimensionImage';
 import RoutesChart from './RoutesChart';
 import ScrollView from '../../shared/components/ScrollView';
-import Icon from '../../shared/components/Icon';
-import { getFeatureTitleByKey, getRoutesQuantity } from './utils';
+import { getFeatureTitleByKey } from './utils';
 
 import { Container } from '../styles/styles';
 import {
@@ -26,22 +24,21 @@ import {
     HowtoGetThereHeaderTxt,
     PhotosSection,
     PhotosTxt,
-    HowToGetThereContent,
     HowToGetThereSection,
     HowToGetThereHeaderRight,
     CragFeatureWrapper,
+    CragFeaturesText,
+    CragFeatureName,
 } from './styles';
 import TitleHeader from '../../shared/components/TitleHeader';
 import navigationIcon from '../../assets/images/navigation/navigation.png';
 import ImageGallery from '../../shared/components/ImageGallery';
 
 const Crag = ({ navigation, route }) => {
-    const { crag: { sectors, name, location, cragFeatures } = {} } = route.params;
+    const { crag = {} } = route.params;
+    const { sectors, name, location, cragFeatures } = crag;
 
-    const [isHowToGetThereShown, setIsHowToGetThereShown] = useState(false);
     const galleryRef = useRef(null);
-
-    const routeQuantities = useMemo(() => getRoutesQuantity(sectors), [sectors]);
 
     return (
         <>
@@ -86,32 +83,22 @@ const Crag = ({ navigation, route }) => {
                                     <HowtoGetThereHeaderTxt>How to get there</HowtoGetThereHeaderTxt>
                                 </HowToGetThereHeaderRight>
                             </HowtoGetThereHeader>
-                            <Collapsible collapsed={!isHowToGetThereShown} easing="easeInCubic">
-                                <HowToGetThereContent>
-                                    <ILCAText>
-                                        {location.description}
-                                    </ILCAText>
-                                </HowToGetThereContent>
-                            </Collapsible>
                         </HowToGetThereSection>
                     </TouchableWithoutFeedback>
 
                     {cragFeatures && (
                         <DetailsSection>
-                            {Object.entries(cragFeatures).map(([key, value]) => {
+                            {Object.entries(cragFeatures).map(([key, value], index) => {
                                 return (
-                                    <CragFeatureWrapper key={`feature-${key}`}>
-                                        <ILCAText>
-                                            {getFeatureTitleByKey(key)}: {value}
-                                        </ILCAText>
+                                    <CragFeatureWrapper
+                                        key={`feature-${key}`}
+                                        isLast={index === Object.entries(cragFeatures).length - 1}>
+                                        <CragFeaturesText>
+                                            <CragFeatureName>{getFeatureTitleByKey(key)}:</CragFeatureName> {value}
+                                        </CragFeaturesText>
                                     </CragFeatureWrapper>
                                 )
                             })}
-                            <CragFeatureWrapper key="feature-routes-quantity" isLast>
-                                <ILCAText>
-                                    Routes Quantity: {routeQuantities}
-                                </ILCAText>
-                            </CragFeatureWrapper>
                         </DetailsSection>
                     )}
 
@@ -137,3 +124,24 @@ const Crag = ({ navigation, route }) => {
 };
 
 export default Crag;
+
+
+/**
+ * "cellularCoverage": "Yes",
+  "description": "The Oaks crag was bolted and developed in the summer of 2019 by the one and only Alon Malachi, with the help of some other local climbers.
+The cliff faces east, so is sunny until noon. There is a beautiful view of Hula valley and the Golan Heights.
+Most of the routes are easy (5-6b), and combined with the easy access to the crag it makes it perfect for beginners.",
+  "id": "5XWnjq8MMfBbbRxW4iDK4N",
+  "location": Object {
+    "lat": 33.16379,
+    "lon": 35.555866,
+  },
+  "name": "The Oaks",
+  "rockType": "Limestone",
+  "routesLength": "10-33m",
+  "routesTypes": Array [
+    "Sport",
+    "MultiPitch",
+  ],
+  "season": "All year",
+ */

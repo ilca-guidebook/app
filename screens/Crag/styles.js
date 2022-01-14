@@ -46,10 +46,6 @@ export const HowToGetThereHeaderRight = styled.View`
     align-items: flex-end;
 `;
 
-export const HowToGetThereContent = styled.View`
-    margin: 16px 0;
-`;
-
 export const HowtoGetThereHeaderTxt = styled(ILCAText)`
     color: #132b3e;
     font-size: 20px;
@@ -90,5 +86,14 @@ export const ImageContainer = styled.View`
 `;
 
 export const CragFeatureWrapper = styled.View`
-    margin-bottom: ${(props) => props.isLast ? '0' : '4px'};
+    margin-bottom: ${(props) => props.isLast ? '0' : '12px'};
+`;
+
+export const CragFeaturesText = styled(ILCAText)`
+    font-family: montserrat_400;
+    font-size: 16px;
+`;
+
+export const CragFeatureName = styled(CragFeaturesText)`
+    font-family: montserrat_500;
 `;
