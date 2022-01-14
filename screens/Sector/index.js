@@ -1,23 +1,30 @@
 import React, { useState } from 'react';
 import { Dimensions, FlatList } from 'react-native';
+import { observer } from 'mobx-react';
+import Modal from 'react-native-modal';
 import { ReactNativeZoomableView } from '@openspacelabs/react-native-zoomable-view';
 
+import cragStore from '../../stores/cragStore';
 import Icon from '../../shared/components/Icon';
 import TitleHeader from '../../shared/components/TitleHeader';
 import ClimbingRoute from './ClimbingRoute';
 import AutoDimensionImage from '../../shared/components/AutoDimensionImage';
 import Touchable from '../../shared/components/Touchable';
+import SectorsDialog from './SectorsDialog';
 
 import { coverImgUri } from './assets/coverImg';
 
 import { SectorContainer, CoverPhotoContainer, TitleWrapper, Title } from './styles';
 
-const Sector = ({ route, navigation }) => {
+const Sector = ({ navigation }) => {
+    const [isSelectSectorVisible, setIsSelectSectorVisible] = useState(false);
     const [selectedRoute, setSelectedRoute] = useState(null);
     const [imageDimensions, setImageDimensions] = useState({});
 
-    const { sector } = route.params;
-    const routes = [...sector.climbingRoutes, ...sector.boulderProblems];
+    const { currentSector, setSelectedSectorId } = cragStore;
+
+    const { climbingRoutes, boulderProblems, name: sectorTitle } = currentSector;
+    const routes = [...climbingRoutes, ...boulderProblems];
 
     const onRouteClick = (routeIndex) => {
         if (selectedRoute === routeIndex) {
@@ -30,9 +37,9 @@ const Sector = ({ route, navigation }) => {
     return (
         <>
             <TitleHeader navigation={navigation}>
-                <Touchable onPress={() => null}>
+                <Touchable onPress={() => setIsSelectSectorVisible(true)}>
                     <TitleWrapper>
-                        <Title>{sector.name}</Title>
+                        <Title>{sectorTitle}</Title>
                         <Icon name="bottom_arrow_fill" size={18} color="#f2f2f2" />
                     </TitleWrapper>
                 </Touchable>
@@ -62,8 +69,22 @@ const Sector = ({ route, navigation }) => {
                     keyExtractor={({ id }) => id}
                 />
             </SectorContainer>
+            <Modal
+                style={{ padding: 0, margin: 0, justifyContent: 'flex-end' }}
+                useNativeDriver
+                hideModalContentWhileAnimating
+                onBackButtonPress={() => setIsSelectSectorVisible(false)}
+                onBackdropPress={() => setIsSelectSectorVisible(false)}
+                isVisible={isSelectSectorVisible}>
+                <SectorsDialog
+                    onSectorClick={(id) => {
+                        setIsSelectSectorVisible(false);
+                        setSelectedSectorId(id);
+                    }}
+                />
+            </Modal>
         </>
     );
 };
 
-export default Sector;
+export default observer(Sector);

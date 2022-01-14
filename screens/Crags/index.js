@@ -13,18 +13,16 @@ import { Container } from '../styles/styles';
 
 const Crags = (props) => {
     const { navigation } = props;
-    const { crags } = cragStore;
+    const { cragsByLocation } = cragStore;
 
     const [searchValue, setSearchValue] = useState('');
 
     return (
         <Container>
-            {(globalStore.hasUpdateAvailable) && (
-                <NewVersionBanner />
-            )}
+            {globalStore.hasUpdateAvailable && <NewVersionBanner />}
             <SearchBar searchValue={searchValue} onSearch={setSearchValue} />
             <FlatList
-                data={crags}
+                data={cragsByLocation}
                 renderItem={({ item }) => (
                     <LocationSection searchValue={searchValue} navigation={navigation} {...item} />
                 )}

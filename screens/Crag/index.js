@@ -1,6 +1,8 @@
 import React, { useRef } from 'react';
 import { TouchableWithoutFeedback, Image, Linking } from 'react-native';
+import { observer } from 'mobx-react';
 
+import cragStore from '../../stores/cragStore';
 import Touchable from '../../shared/components/Touchable';
 import { ROUTE_TYPES, ROUTE_TYPE_ICONS_MAP } from '../../lib/enums/routeTypes';
 import { sectorGradesDetailed } from '../../lib/utils/sectorHelpers';
@@ -10,6 +12,9 @@ import AutoDimensionImage from '../../shared/components/AutoDimensionImage';
 import RoutesChart from './RoutesChart';
 import ScrollView from '../../shared/components/ScrollView';
 import { getFeatureTitleByKey } from './utils';
+
+import TitleHeader from '../../shared/components/TitleHeader';
+import ImageGallery from '../../shared/components/ImageGallery';
 
 import { Container } from '../styles/styles';
 import {
@@ -29,12 +34,10 @@ import {
     CragFeaturesText,
     CragFeatureName,
 } from './styles';
-import TitleHeader from '../../shared/components/TitleHeader';
 import navigationIcon from '../../assets/images/navigation/navigation.png';
-import ImageGallery from '../../shared/components/ImageGallery';
 
-const Crag = ({ navigation, route }) => {
-    const { crag = {} } = route.params;
+const Crag = ({ navigation }) => {
+    const crag = cragStore.currentCrag;
     const { sectors, name, location, cragFeatures } = crag;
 
     const galleryRef = useRef(null);
@@ -61,20 +64,25 @@ const Crag = ({ navigation, route }) => {
                         gradesCount={sectorGradesDetailed(sectors, ROUTE_TYPES.Boulder)}
                     />
 
-                    <RoutesBtn onPress={() => navigation.push('Sector', { sector: sectors[0] })}>
+                    <RoutesBtn
+                        onPress={() => {
+                            cragStore.setSelectedSectorId(sectors[0].id);
+                            navigation.navigate('Sector');
+                        }}>
                         <RoutesBtnTxt>Routes</RoutesBtnTxt>
                     </RoutesBtn>
 
-                    <TouchableWithoutFeedback onPress={() => {
-                        if (location?.wazeLink) {
-                            return Linking.openURL(location.wazeLink);
-                        }
-                        
-                        if (location?.lat) {
-                            const wazeLink = `https://waze.com/ul?ll=${location.lat},${location?.lon}&navigate=yes`;
-                            return Linking.openURL(wazeLink);
-                        }
-                    }}>
+                    <TouchableWithoutFeedback
+                        onPress={() => {
+                            if (location?.wazeLink) {
+                                return Linking.openURL(location.wazeLink);
+                            }
+
+                            if (location?.lat) {
+                                const wazeLink = `https://waze.com/ul?ll=${location.lat},${location?.lon}&navigate=yes`;
+                                return Linking.openURL(wazeLink);
+                            }
+                        }}>
                         <HowToGetThereSection>
                             <HowtoGetThereHeader>
                                 <Image source={navigationIcon} />
@@ -96,7 +104,7 @@ const Crag = ({ navigation, route }) => {
                                             <CragFeatureName>{getFeatureTitleByKey(key)}:</CragFeatureName> {value}
                                         </CragFeaturesText>
                                     </CragFeatureWrapper>
-                                )
+                                );
                             })}
                         </DetailsSection>
                     )}
@@ -106,9 +114,7 @@ const Crag = ({ navigation, route }) => {
                         <PhotosContainer>
                             {imageUris.map((imageUri, i) => (
                                 <ImageContainer key={i}>
-                                    <Touchable
-                                        activeOpacity={1}
-                                        onPress={() => galleryRef.current.open(imageUris, i)}>
+                                    <Touchable activeOpacity={1} onPress={() => galleryRef.current.open(imageUris, i)}>
                                         <AutoDimensionImage source={{ uri: imageUri }} />
                                     </Touchable>
                                 </ImageContainer>
@@ -122,4 +128,4 @@ const Crag = ({ navigation, route }) => {
     );
 };
 
-export default Crag;
+export default observer(Crag);

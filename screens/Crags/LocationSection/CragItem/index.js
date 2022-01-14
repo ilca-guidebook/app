@@ -2,10 +2,12 @@ import React, { useRef, useState, useEffect } from 'react';
 import { TouchableWithoutFeedback } from 'react-native-gesture-handler';
 import * as Animatable from 'react-native-animatable';
 import { LinearGradient } from 'expo-linear-gradient';
+import { observer } from 'mobx-react';
+
+import cragStore from '../../../../stores/cragStore';
 
 import Icon from '../../../../shared/components/Icon';
 import { ROUTE_TYPE_ICONS_MAP } from '../../../../lib/enums/routeTypes';
-
 import GradesTable from '../../../../shared/components/GradesTable';
 import { Container, Title, IconsContainer, styles } from './styles';
 import { sectorGrades } from '../../../../lib/utils/sectorHelpers';
@@ -48,7 +50,11 @@ const CragItem = (props) => {
     return (
         <Animatable.View ref={animateRef}>
             {isVisible && (
-                <TouchableWithoutFeedback onPress={() => navigation.push('Crag', { crag })}>
+                <TouchableWithoutFeedback
+                    onPress={() => {
+                        cragStore.setSelectedCragId(crag.id);
+                        navigation.navigate('Crag');
+                    }}>
                     <Container isLast={isLast}>
                         <Title>{name}</Title>
                         <GradesTable gradesCount={gradesCount} />
@@ -78,4 +84,4 @@ const CragItem = (props) => {
     );
 };
 
-export default CragItem;
+export default observer(CragItem);

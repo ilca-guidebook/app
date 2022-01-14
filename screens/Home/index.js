@@ -10,7 +10,7 @@ const Home = ({ navigation }) => {
     const crags = cragStore.crags.flatMap((area) => area.crags);
 
     const onClick = (item) => {
-        navigation.push('Crag', { crag: item });
+        navigation.navigate('Crag', { crag: item });
     };
 
     return (
@@ -20,14 +20,11 @@ const Home = ({ navigation }) => {
                 const { lat, lon } = location;
 
                 return (
-                    <Marker
-                        key={`marker-${index}`}
-                        coordinate={{ latitude: lat, longitude: lon }}>
+                    <Marker key={`marker-${index}`} coordinate={{ latitude: lat, longitude: lon }}>
                         <Callout onPress={() => onClick(item)}>
                             <ILCAText fontSize={20}>{name}</ILCAText>
                         </Callout>
                     </Marker>
-
                 );
             })}
         </MapView>
