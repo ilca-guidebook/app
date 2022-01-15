@@ -1,5 +1,5 @@
 import React from 'react';
-import { Image, View } from 'react-native';
+import { View } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Collapsible from 'react-native-collapsible';
 
@@ -13,14 +13,17 @@ import {
     Height,
     Grade,
     StarsContainer,
-    BoltsContainer,
     BoltsCounter,
+    RouteDescriptionCollapse,
+    RouteDescriptionExtraData,
     styles,
 } from './styles';
-import quickdrawIcon from '../../../assets/images/quickdraws/Quickdraw.png';
 
 const ClimbingRoute = ({ routeData, index, isLast, isSelected, onClick }) => {
     const { name, description, stars, height, grade, bolts } = routeData;
+
+    const hasHeightOrBolts = height || bolts;
+    const hasCollapsibleDescription = hasHeightOrBolts || description;
 
     return (
         <>
@@ -28,28 +31,26 @@ const ClimbingRoute = ({ routeData, index, isLast, isSelected, onClick }) => {
                 <View>
                     <RouteContainer>
                         <RouteName>{`${index}. ${name}`}</RouteName>
+                        <Grade>{grade}</Grade>
                         <StarsContainer>
                             <Stars>
-                                {!!stars && (
+                                {!!stars &&
                                     Array.from(Array(stars)).map((item, i) => (
                                         <Icon key={`star-${i}`} name="star" size={24} color="#e1d3b6" />
-                                    ))
-                                )}
+                                    ))}
                             </Stars>
                         </StarsContainer>
-                        <Height>{height ? `${height}m` : ''}</Height>
-                        <Grade>{grade}</Grade>
-                        <BoltsContainer>
-                            {!!bolts && (
-                                <>
-                                    <Image source={quickdrawIcon} />
-                                    <BoltsCounter>{bolts}</BoltsCounter>
-                                </>
-                            )}
-                        </BoltsContainer>
                     </RouteContainer>
-                    <Collapsible collapsed={!isSelected || !description} easing="easeInCubic">
-                        <RouteDescription>{description}</RouteDescription>
+                    <Collapsible collapsed={!isSelected || !hasCollapsibleDescription} easing="easeInCubic">
+                        <RouteDescriptionCollapse>
+                            {!!description && (
+                                <RouteDescription hasHeightOrBolts={hasHeightOrBolts}>{description}</RouteDescription>
+                            )}
+                            <RouteDescriptionExtraData>
+                                {!!height && <Height>Height: {height}m</Height>}
+                                {!!bolts && <BoltsCounter>Bolts: {bolts}</BoltsCounter>}
+                            </RouteDescriptionExtraData>
+                        </RouteDescriptionCollapse>
                     </Collapsible>
                 </View>
             </Touchable>

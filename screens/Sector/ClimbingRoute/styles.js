@@ -8,16 +8,41 @@ export const RouteContainer = styled.View`
     padding: 16px;
 `;
 
-export const RouteDescription = styled(ILCAText)`
-    font-size: 16px;
+export const RouteDescriptionCollapse = styled.View`
     padding: 0 16px;
     margin-bottom: 16px;
+`;
+
+export const RouteDescription = styled(ILCAText)`
+    font-size: 16px;
+    margin-bottom: ${(props) => (props.hasHeightOrBolts ? 16 : 0)}px;
+`;
+
+export const RouteDescriptionExtraData = styled.View`
+    flex-direction: row;
+`;
+
+export const Height = styled(ILCAText)`
+    font-size: 14px;
+    color: #315260;
+    margin-right: 20px;
+`;
+
+export const BoltsCounter = styled(ILCAText)`
+    font-size: 14px;
+    color: #315260;
 `;
 
 export const RouteName = styled(ILCAText)`
     font-size: 16px;
     color: #132b3e;
     flex: 1;
+`;
+
+export const Grade = styled(ILCAText)`
+    font-size: 16px;
+    color: #315260;
+    width: 60px;
 `;
 
 export const StarsContainer = styled.View`
@@ -30,31 +55,6 @@ export const Stars = styled.View`
     color: #e1d3b6;
     width: 80px;
     margin-left: 10px;
-`;
-
-export const Height = styled(ILCAText)`
-    font-size: 14px;
-    color: #315260;
-    width: 60px;
-`;
-
-export const Grade = styled(ILCAText)`
-    font-size: 16px;
-    color: #315260;
-    width: 40px;
-`;
-
-export const BoltsContainer = styled.View`
-    width: 50px;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-    margin-left: 24px;
-`;
-
-export const BoltsCounter = styled(ILCAText)`
-    font-size: 14px;
-    color: #315260;
 `;
 
 export const styles = StyleSheet.create({
