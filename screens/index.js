@@ -43,8 +43,6 @@ const Screens = () => {
 
                 setIsFetchingData(false);
             } catch (e) {
-                console.log('nitzanDev e', e);
-
                 clearToken();
                 setIsFetchingData(false);
             }
@@ -55,13 +53,7 @@ const Screens = () => {
 
     if (shouldShowLoader) {
         if (loaderAnimationStatus === 'done') {
-            return (
-                <LottieView
-                    source={appLoadingAnimation2}
-                    autoPlay
-                    loop
-                />
-            );
+            return <LottieView source={appLoadingAnimation2} autoPlay loop />;
         }
 
         return (
@@ -78,13 +70,10 @@ const Screens = () => {
         return (
             <NavigationContainer>
                 <Stack.Navigator>
-                    <Stack.Screen
-                        options={{ headerShown: false }}
-                        name="SignIn"
-                        component={SignIn} />
+                    <Stack.Screen options={{ headerShown: false }} name="SignIn" component={SignIn} />
                 </Stack.Navigator>
             </NavigationContainer>
-        )
+        );
     }
 
     return (
@@ -105,14 +94,13 @@ const Screens = () => {
                             // You can return any component that you like here!
                             return <Icon name={iconName} size={20} color={color} />;
                         },
-                    })}
-                >
+                    })}>
                     <Tab.Screen name="List" component={CragsStackNavigator} options={navigatorOptions} />
                     <Tab.Screen name="Map" component={HomeStackNavigator} options={navigatorOptions} />
                 </Tab.Navigator>
             </NavigationContainer>
         </>
     );
-}
+};
 
 export default observer(Screens);

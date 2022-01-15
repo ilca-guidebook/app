@@ -62,4 +62,9 @@ export const styles = StyleSheet.create({
         height: 6,
         width: '100%',
     },
+    animatedBackground: (isSelected, isLast) => ({
+        backgroundColor: isSelected ? 'rgba(70, 134, 159, 0.1)' : 'transparent',
+        borderBottomWidth: isLast ? 0 : 1,
+        borderBottomColor: 'rgba(0, 0, 0, 0.05)',
+    }),
 });

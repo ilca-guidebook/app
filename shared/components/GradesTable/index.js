@@ -10,8 +10,6 @@ const GradesTable = (props) => {
     const { gradesCount, gradeIndicatorsToShow = {}, style, wide = false } = props;
     const highestGradeCount = maxGradeCount(gradesCount);
 
-    console.log('nitzanDev gradesCount', gradesCount);
-
     const width = wide ? 320 : 160;
     return (
         <Container style={{ width, ...style }}>

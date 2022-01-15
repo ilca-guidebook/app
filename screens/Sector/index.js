@@ -47,7 +47,7 @@ const Sector = ({ navigation }) => {
                     }}>
                     <TitleWrapper>
                         <Title>{sectorTitle}</Title>
-                        {!isSingleSectorInCrag && <Icon name="bottom_arrow_fill" size={18} color="#f2f2f2" />}
+                        {!isSingleSectorInCrag && <Icon name="bottom_arrow_fill" size={12} color="#f2f2f2" />}
                     </TitleWrapper>
                 </Touchable>
             </TitleHeader>

@@ -26,13 +26,12 @@ const SignIn = () => {
             setToken(token);
 
             await cragStore.fetchCrags();
-            
+
             userStore.setUser(user);
         } catch (e) {
-            console.log('nitzanDev e', e);
             setIsLoading(false);
         }
-    }
+    };
 
     return (
         <Container>
