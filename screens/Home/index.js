@@ -7,9 +7,9 @@ import cragStore from '../../stores/cragStore';
 import { styles } from './styles';
 
 const Home = ({ navigation }) => {
-    const crags = cragStore.crags.flatMap((area) => area.crags);
+    const crags = cragStore.crags.filter(({ location }) => location);
 
-    const onClick = (item) => {
+    const onCalloutPress = (item) => {
         navigation.navigate('Crag', { crag: item });
     };
 
@@ -21,7 +21,7 @@ const Home = ({ navigation }) => {
 
                 return (
                     <Marker key={`marker-${index}`} coordinate={{ latitude: lat, longitude: lon }}>
-                        <Callout onPress={() => onClick(item)}>
+                        <Callout onPress={() => onCalloutPress(item)}>
                             <ILCAText fontSize={20}>{name}</ILCAText>
                         </Callout>
                     </Marker>
