@@ -11,6 +11,7 @@ export const CoverPhotoContainer = styled.View`
     box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.25);
     elevation: 6;
     width: 100%;
+    height: 250px;
 `;
 
 export const TitleWrapper = styled.View`

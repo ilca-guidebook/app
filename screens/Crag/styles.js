@@ -2,9 +2,21 @@ import styled from 'styled-components/native';
 import ILCAText from '../../shared/styled/Texts';
 
 export const CoverPhotoContainer = styled.View`
+    position: relative;
     margin-bottom: 30px;
     box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.25);
     elevation: 6;
+    height: 250px;
+    justify-content: center;
+`;
+
+export const CoverImageLoaderWrapper = styled.View`
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
 `;
 
 export const RoutesBtn = styled.TouchableOpacity`
@@ -86,7 +98,7 @@ export const ImageContainer = styled.View`
 `;
 
 export const CragFeatureWrapper = styled.View`
-    margin-bottom: ${(props) => props.isLast ? '0' : '12px'};
+    margin-bottom: ${(props) => (props.isLast ? '0' : '12px')};
 `;
 
 export const CragFeaturesText = styled(ILCAText)`

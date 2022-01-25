@@ -1,5 +1,5 @@
-import React, { useRef } from 'react';
-import { TouchableWithoutFeedback, Image, Linking } from 'react-native';
+import React, { useMemo, useRef, useState } from 'react';
+import { TouchableWithoutFeedback, Image, Linking, ActivityIndicator } from 'react-native';
 import { observer } from 'mobx-react';
 
 import cragStore from '../../stores/cragStore';
@@ -33,12 +33,26 @@ import {
     CragFeatureWrapper,
     CragFeaturesText,
     CragFeatureName,
+    CoverImageLoaderWrapper,
 } from './styles';
 import navigationIcon from '../../assets/images/navigation/navigation.png';
 
 const Crag = ({ navigation }) => {
     const crag = cragStore.currentCrag;
-    const { sectors, name, location, cragFeatures } = crag;
+    const { sectors, name, location, cragFeatures, coverImage, galleryImages } = crag;
+
+    const [isCoverImageLoading, setIsCoverImageLoading] = useState(true);
+
+    const gallery = useMemo(() => {
+        if (!galleryImages?.length) {
+            return null;
+        }
+
+        return {
+            thumbnails: galleryImages.map(({ thumbnail }) => thumbnail),
+            full: galleryImages.map(({ fullSize }) => fullSize),
+        };
+    }, [galleryImages]);
 
     const galleryRef = useRef(null);
 
@@ -47,8 +61,16 @@ const Crag = ({ navigation }) => {
             <TitleHeader title={name} navigation={navigation} />
             <ScrollView>
                 <Container>
-                    <CoverPhotoContainer>
-                        <AutoDimensionImage source={{ uri: coverImgUri }} />
+                    <CoverPhotoContainer isLoading={isCoverImageLoading}>
+                        {isCoverImageLoading && (
+                            <CoverImageLoaderWrapper>
+                                <ActivityIndicator size="large" />
+                            </CoverImageLoaderWrapper>
+                        )}
+                        <AutoDimensionImage
+                            onLoad={() => setIsCoverImageLoading(false)}
+                            source={coverImage || { uri: coverImgUri }}
+                        />
                     </CoverPhotoContainer>
 
                     <RoutesChart
@@ -112,6 +134,16 @@ const Crag = ({ navigation }) => {
                     <PhotosSection>
                         <PhotosTxt>Photos</PhotosTxt>
                         <PhotosContainer>
+                            {!!gallery &&
+                                galleryImages.map(({ thumbnail }, i) => (
+                                    <ImageContainer key={i}>
+                                        <Touchable
+                                            activeOpacity={1}
+                                            onPress={() => galleryRef.current.open(gallery.full, i)}>
+                                            <AutoDimensionImage source={thumbnail} />
+                                        </Touchable>
+                                    </ImageContainer>
+                                ))}
                             {imageUris.map((imageUri, i) => (
                                 <ImageContainer key={i}>
                                     <Touchable activeOpacity={1} onPress={() => galleryRef.current.open(imageUris, i)}>

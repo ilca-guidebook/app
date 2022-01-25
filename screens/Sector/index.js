@@ -21,7 +21,7 @@ const Sector = ({ navigation }) => {
     const [isSelectSectorVisible, setIsSelectSectorVisible] = useState(false);
     const [selectedRoute, setSelectedRoute] = useState(null);
     const [imageDimensions, setImageDimensions] = useState({});
-    const [didImageLoad, setDidImageLoad] = useState(false);
+    const [isImageLoading, setIsImageLoading] = useState(true);
 
     const { currentSector, setSelectedSectorId, cragSectors } = cragStore;
 
@@ -54,15 +54,15 @@ const Sector = ({ navigation }) => {
                 </Touchable>
             </TitleHeader>
             <SectorContainer>
-                <CoverPhotoContainer style={imageDimensions}>
+                <CoverPhotoContainer>
                     <ReactNativeZoomableView maxZoom={2} minZoom={1} zoomStep={0.2} initialZoom={1} bindToBorders>
                         <AutoDimensionImage
-                            onLoad={() => setDidImageLoad(true)}
+                            onLoad={() => setIsImageLoading(false)}
                             onDimensionsCalculated={setImageDimensions}
                             width={Dimensions.get('window').width}
                             source={sectorImage || { uri: coverImgUri }}
                         />
-                        {!!routesData.length && didImageLoad && (
+                        {!!routesData.length && !isImageLoading && (
                             <RoutesDataRenderer
                                 lines={routesData}
                                 imageDimensions={imageDimensions}
