@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Dimensions, FlatList } from 'react-native';
+import { Dimensions, FlatList, ActivityIndicator } from 'react-native';
 import { observer } from 'mobx-react';
 import Modal from 'react-native-modal';
 import { ReactNativeZoomableView } from '@openspacelabs/react-native-zoomable-view';
@@ -15,8 +15,9 @@ import RoutesDataRenderer from './RoutesDataRenderer';
 
 import { coverImgUri } from './assets/coverImg';
 
-import { SectorContainer, CoverPhotoContainer, TitleWrapper, Title } from './styles';
+import { SectorContainer, CoverPhotoContainer, TitleWrapper, Title, ImageLoaderWrapper } from './styles';
 
+// TODO: Change image height to 250px
 const Sector = ({ navigation }) => {
     const [isSelectSectorVisible, setIsSelectSectorVisible] = useState(false);
     const [selectedRoute, setSelectedRoute] = useState(null);
@@ -56,6 +57,11 @@ const Sector = ({ navigation }) => {
             <SectorContainer>
                 <CoverPhotoContainer>
                     <ReactNativeZoomableView maxZoom={2} minZoom={1} zoomStep={0.2} initialZoom={1} bindToBorders>
+                        {isImageLoading && (
+                            <ImageLoaderWrapper>
+                                <ActivityIndicator size="large" />
+                            </ImageLoaderWrapper>
+                        )}
                         <AutoDimensionImage
                             onLoad={() => setIsImageLoading(false)}
                             onDimensionsCalculated={setImageDimensions}
