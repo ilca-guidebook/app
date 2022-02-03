@@ -5,5 +5,7 @@ export default styled.TextInput`
     border: 1px solid #bdbdbd;
     width: 100%;
     padding: 8px;
-    background-color: #F2F2F2;
+    background-color: #f2f2f2;
+    font-family: 'Abel_400Regular';
+    font-size: ${(props) => `${props.fontSize || 16}px`};
 `;

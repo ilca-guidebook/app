@@ -25,17 +25,23 @@ const App = () => {
 
     useEffect(() => {
         const initApp = async () => {
-            const { manifest: { version } = {} } = Constants;
-            const token = await AsyncStorage.getItem('token');
+            try {
+                const { manifest: { version } = {} } = Constants;
+                const token = await AsyncStorage.getItem('token');
 
-            if (token) {
+                if (!token) {
+                    return setIsGettingToken(false);
+                }
+
                 setToken(token);
+
+                const { needUpdate, updateUrl } = await checkIfHasNewVersion(version);
+                globalStore.setHasUpdateAvailable(needUpdate);
+                globalStore.setUpdateUrl(updateUrl);
+            } catch (e) {
+                console.log('nitzanDev e', e);
             }
-            
-            const { needUpdate, updateUrl } = await checkIfHasNewVersion(version);
-            globalStore.setHasUpdateAvailable(needUpdate);
-            globalStore.setUpdateUrl(updateUrl);
-            
+
             setIsGettingToken(false);
         };
 
@@ -45,9 +51,9 @@ const App = () => {
     // eslint-disable-next-line prefer-const
     let [fontsLoaded] = useFonts({
         Abel_400Regular,
-        'montserrat_400': Montserrat_400Regular,
-        'montserrat_500': Montserrat_500Medium,
-        'montserrat_700': Montserrat_700Bold,
+        montserrat_400: Montserrat_400Regular,
+        montserrat_500: Montserrat_500Medium,
+        montserrat_700: Montserrat_700Bold,
         IcoMoon,
     });
 
@@ -62,6 +68,6 @@ const App = () => {
             <StatusBar style="auto" />
         </>
     );
-}
+};
 
 export default observer(App);
