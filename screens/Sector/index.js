@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Dimensions, FlatList, ActivityIndicator } from 'react-native';
 import { observer } from 'mobx-react';
 import Modal from 'react-native-modal';
@@ -17,7 +17,6 @@ import { coverImgUri } from './assets/coverImg';
 
 import { SectorContainer, CoverPhotoContainer, TitleWrapper, Title, ImageLoaderWrapper } from './styles';
 
-// TODO: Change image height to 250px
 const Sector = ({ navigation }) => {
     const [isSelectSectorVisible, setIsSelectSectorVisible] = useState(false);
     const [selectedRoute, setSelectedRoute] = useState(null);
@@ -37,6 +36,10 @@ const Sector = ({ navigation }) => {
         return setSelectedRoute(routeIndex);
     };
 
+    useEffect(() => {
+        setIsImageLoading(true);
+    }, [sectorImage]);
+
     const isSingleSectorInCrag = cragSectors.length === 1;
 
     return (
@@ -55,7 +58,7 @@ const Sector = ({ navigation }) => {
                 </Touchable>
             </TitleHeader>
             <SectorContainer>
-                <CoverPhotoContainer>
+                <CoverPhotoContainer style={imageDimensions}>
                     <ReactNativeZoomableView maxZoom={2} minZoom={1} zoomStep={0.2} initialZoom={1} bindToBorders>
                         {isImageLoading && (
                             <ImageLoaderWrapper>
@@ -63,6 +66,7 @@ const Sector = ({ navigation }) => {
                             </ImageLoaderWrapper>
                         )}
                         <AutoDimensionImage
+                            key={sectorImage}
                             onLoad={() => setIsImageLoading(false)}
                             onDimensionsCalculated={setImageDimensions}
                             width={Dimensions.get('window').width}

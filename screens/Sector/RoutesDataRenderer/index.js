@@ -6,6 +6,7 @@ const DEFAULT_LINE_COLOR = '#6247cb';
 const RoutesDataRenderer = ({ lines, imageDimensions, selectedRoute }) => {
     return (
         <Svg
+            viewBox={`0 0 ${imageDimensions.width} ${imageDimensions.height}`}
             style={{
                 position: 'absolute',
                 zIndex: 2,
