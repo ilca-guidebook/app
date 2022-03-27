@@ -12,6 +12,7 @@ import AutoDimensionImage from '../../shared/components/AutoDimensionImage';
 import Touchable from '../../shared/components/Touchable';
 import SectorsDialog from './SectorsDialog';
 import RoutesDataRenderer from './RoutesDataRenderer';
+import { orderRoutesData } from '../../lib/utils/sectorHelpers';
 
 import { coverImgUri } from './assets/coverImg';
 
@@ -27,6 +28,7 @@ const Sector = ({ navigation }) => {
 
   const { climbingRoutes, boulderProblems, name: sectorTitle, sectorImage, routesData = [] } = currentSector;
   const routes = [...climbingRoutes, ...boulderProblems];
+  const sortedRoutesData = orderRoutesData(routesData, routes);
 
   const onRouteClick = (routeIndex) => {
     if (selectedRoute === routeIndex) {
@@ -72,8 +74,12 @@ const Sector = ({ navigation }) => {
               width={Dimensions.get('window').width}
               source={sectorImage || { uri: coverImgUri }}
             />
-            {!!routesData.length && !isImageLoading && (
-              <RoutesDataRenderer lines={routesData} imageDimensions={imageDimensions} selectedRoute={selectedRoute} />
+            {!!sortedRoutesData.length && !isImageLoading && (
+              <RoutesDataRenderer
+                lines={sortedRoutesData}
+                imageDimensions={imageDimensions}
+                selectedRoute={selectedRoute}
+              />
             )}
           </ReactNativeZoomableView>
         </CoverPhotoContainer>
