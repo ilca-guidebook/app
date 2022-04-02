@@ -12,30 +12,39 @@ import AutoDimensionImage from '../../shared/components/AutoDimensionImage';
 import Touchable from '../../shared/components/Touchable';
 import SectorsDialog from './SectorsDialog';
 import RoutesDataRenderer from './RoutesDataRenderer';
-import { orderRoutesData } from '../../lib/utils/sectorHelpers';
+import { sortRoutesByDrawnLines } from '../../lib/utils/sectorHelpers';
 
 import { coverImgUri } from './assets/coverImg';
 
 import { SectorContainer, CoverPhotoContainer, TitleWrapper, Title, ImageLoaderWrapper } from './styles';
 
 const Sector = ({ navigation }) => {
-  const [isSelectSectorVisible, setIsSelectSectorVisible] = useState(false);
-  const [selectedRoute, setSelectedRoute] = useState(null);
-  const [imageDimensions, setImageDimensions] = useState({});
-  const [isImageLoading, setIsImageLoading] = useState(true);
-
   const { currentSector, setSelectedSectorId, cragSectors } = cragStore;
 
-  const { climbingRoutes, boulderProblems, name: sectorTitle, sectorImage, routesData = [] } = currentSector;
-  const routes = [...climbingRoutes, ...boulderProblems];
-  const sortedRoutesData = orderRoutesData(routesData, routes);
+  const {
+    climbingRoutes,
+    boulderProblems,
+    name: sectorTitle,
+    sectorImage,
+    routesData: routesLines = [],
+  } = currentSector;
 
-  const onRouteClick = (routeIndex) => {
-    if (selectedRoute === routeIndex) {
-      return setSelectedRoute(null);
+  const [isSelectSectorVisible, setIsSelectSectorVisible] = useState(false);
+  const [selectedRouteName, setSelectedRouteName] = useState(null);
+  const [imageDimensions, setImageDimensions] = useState({});
+  const [isImageLoading, setIsImageLoading] = useState(true);
+  const [sortedRoutes, setSortedRoutes] = useState([]);
+
+  useEffect(() => {
+    setSortedRoutes(sortRoutesByDrawnLines(routesLines, [...climbingRoutes, ...boulderProblems]));
+  }, [routesLines]);
+
+  const onRouteClick = (routeName) => {
+    if (selectedRouteName === routeName) {
+      return setSelectedRouteName(null);
     }
 
-    return setSelectedRoute(routeIndex);
+    return setSelectedRouteName(routeName);
   };
 
   useEffect(() => {
@@ -74,23 +83,23 @@ const Sector = ({ navigation }) => {
               width={Dimensions.get('window').width}
               source={sectorImage || { uri: coverImgUri }}
             />
-            {!!sortedRoutesData.length && !isImageLoading && (
+            {!!routesLines.length && !isImageLoading && (
               <RoutesDataRenderer
-                lines={sortedRoutesData}
+                lines={routesLines}
                 imageDimensions={imageDimensions}
-                selectedRoute={selectedRoute}
+                selectedRouteName={selectedRouteName}
               />
             )}
           </ReactNativeZoomableView>
         </CoverPhotoContainer>
 
         <FlatList
-          data={routes}
+          data={sortedRoutes}
           renderItem={({ item, index }) => (
             <ClimbingRoute
-              onClick={() => onRouteClick(index)}
-              isSelected={index === selectedRoute}
-              isLast={index === routes.length - 1}
+              onClick={() => onRouteClick(item.name)}
+              isSelected={item.name === selectedRouteName}
+              isLast={index === sortedRoutes.length - 1}
               routeData={item}
               index={index + 1}
             />
@@ -108,7 +117,7 @@ const Sector = ({ navigation }) => {
         <SectorsDialog
           onSectorClick={(id) => {
             setIsSelectSectorVisible(false);
-            setSelectedRoute(null);
+            setSelectedRouteName(null);
             setSelectedSectorId(id);
           }}
         />
