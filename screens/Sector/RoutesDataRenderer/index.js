@@ -18,7 +18,9 @@ const RoutesDataRenderer = ({ lines, imageDimensions, selectedRouteName }) => {
           ''
         );
         const lineColor =
-          selectedRouteName.toLowerCase() === lineName.toLowerCase() ? SELECTED_LINE_COLOR : DEFAULT_LINE_COLOR;
+          selectedRouteName && selectedRouteName.toLowerCase() === lineName.toLowerCase()
+            ? SELECTED_LINE_COLOR
+            : DEFAULT_LINE_COLOR;
 
         return (
           <Polyline key={lineId} points={linePoints} style={{ stroke: lineColor, fill: 'none', strokeWidth: 2 }} />
