@@ -1,6 +1,6 @@
 {
   "extends": ["airbnb", "prettier"],
-  "parser": "babel-eslint",
+  "parser": "@babel/eslint-parser",
   "plugins": ["react", "react-native", "jsx-a11y", "import", "prettier"],
   "settings": {
     "import/resolver": {

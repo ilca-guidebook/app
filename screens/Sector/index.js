@@ -88,6 +88,7 @@ const Sector = ({ navigation }) => {
                 lines={routesLines}
                 imageDimensions={imageDimensions}
                 selectedRouteName={selectedRouteName}
+                onLineClick={(lineName) => onRouteClick(lineName)}
               />
             )}
           </ReactNativeZoomableView>
