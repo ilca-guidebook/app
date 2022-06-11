@@ -18,146 +18,139 @@ import ImageGallery from '../../shared/components/ImageGallery';
 
 import { Container } from '../styles/styles';
 import {
-    RoutesBtn,
-    ImageContainer,
-    PhotosContainer,
-    CoverPhotoContainer,
-    RoutesBtnTxt,
-    DetailsSection,
-    HowtoGetThereHeader,
-    HowtoGetThereHeaderTxt,
-    PhotosSection,
-    PhotosTxt,
-    HowToGetThereSection,
-    HowToGetThereHeaderRight,
-    CragFeatureWrapper,
-    CragFeaturesText,
-    CragFeatureName,
-    CoverImageLoaderWrapper,
+  RoutesBtn,
+  ImageContainer,
+  PhotosContainer,
+  CoverPhotoContainer,
+  RoutesBtnTxt,
+  DetailsSection,
+  HowtoGetThereHeader,
+  HowtoGetThereHeaderTxt,
+  PhotosSection,
+  PhotosTxt,
+  HowToGetThereSection,
+  HowToGetThereHeaderRight,
+  CragFeatureWrapper,
+  CragFeaturesText,
+  CragFeatureName,
+  CoverImageLoaderWrapper,
 } from './styles';
 import navigationIcon from '../../assets/images/navigation/navigation.png';
 
 const Crag = ({ navigation }) => {
-    const crag = cragStore.currentCrag;
-    const { sectors, name, location, cragFeatures, coverImage, galleryImages } = crag;
+  const crag = cragStore.currentCrag;
+  const { sectors, name, location, cragFeatures, coverImage, galleryImages } = crag;
 
-    const [isCoverImageLoading, setIsCoverImageLoading] = useState(true);
+  const [isCoverImageLoading, setIsCoverImageLoading] = useState(true);
 
-    const gallery = useMemo(() => {
-        if (!galleryImages?.length) {
-            return null;
-        }
+  const gallery = useMemo(() => {
+    if (!galleryImages?.length) {
+      return null;
+    }
 
-        return {
-            thumbnails: galleryImages.map(({ thumbnail }) => thumbnail),
-            full: galleryImages.map(({ fullSize }) => fullSize),
-        };
-    }, [galleryImages]);
+    return {
+      thumbnails: galleryImages.map(({ thumbnail }) => thumbnail),
+      full: galleryImages.map(({ fullSize }) => fullSize),
+    };
+  }, [galleryImages]);
 
-    const galleryRef = useRef(null);
+  const galleryRef = useRef(null);
 
-    return (
-        <>
-            <TitleHeader title={name} navigation={navigation} />
-            <ScrollView>
-                <Container>
-                    <CoverPhotoContainer isLoading={isCoverImageLoading}>
-                        {isCoverImageLoading && (
-                            <CoverImageLoaderWrapper>
-                                <ActivityIndicator size="large" />
-                            </CoverImageLoaderWrapper>
-                        )}
-                        <AutoDimensionImage
-                            onLoad={() => setIsCoverImageLoading(false)}
-                            source={coverImage || { uri: coverImgUri }}
-                        />
-                    </CoverPhotoContainer>
+  return (
+    <>
+      <TitleHeader title={name} navigation={navigation} />
+      <ScrollView>
+        <Container>
+          <CoverPhotoContainer isLoading={isCoverImageLoading}>
+            {isCoverImageLoading && (
+              <CoverImageLoaderWrapper>
+                <ActivityIndicator size="large" />
+              </CoverImageLoaderWrapper>
+            )}
+            <AutoDimensionImage
+              onLoad={() => setIsCoverImageLoading(false)}
+              source={coverImage || { uri: coverImgUri }}
+            />
+          </CoverPhotoContainer>
 
-                    <RoutesChart
-                        icon={ROUTE_TYPE_ICONS_MAP.Sport}
-                        gradesCount={sectorGradesDetailed(sectors, ROUTE_TYPES.Sport)}
-                    />
-                    <RoutesChart
-                        icon={ROUTE_TYPE_ICONS_MAP.Trad}
-                        gradesCount={sectorGradesDetailed(sectors, ROUTE_TYPES.Trad)}
-                    />
-                    <RoutesChart
-                        icon={ROUTE_TYPE_ICONS_MAP.Boulder}
-                        gradesCount={sectorGradesDetailed(sectors, ROUTE_TYPES.Boulder)}
-                    />
+          <RoutesChart
+            icon={ROUTE_TYPE_ICONS_MAP.Sport}
+            gradesCount={sectorGradesDetailed(sectors, ROUTE_TYPES.Sport)}
+          />
+          <RoutesChart icon={ROUTE_TYPE_ICONS_MAP.Trad} gradesCount={sectorGradesDetailed(sectors, ROUTE_TYPES.Trad)} />
+          <RoutesChart
+            icon={ROUTE_TYPE_ICONS_MAP.Boulder}
+            gradesCount={sectorGradesDetailed(sectors, ROUTE_TYPES.Boulder)}
+          />
 
-                    <RoutesBtn
-                        onPress={() => {
-                            cragStore.setSelectedSectorId(sectors[0].id);
-                            navigation.navigate('Sector');
-                        }}>
-                        <RoutesBtnTxt>Routes</RoutesBtnTxt>
-                    </RoutesBtn>
+          <RoutesBtn
+            onPress={() => {
+              cragStore.setSelectedSectorId(sectors[0].id);
+              navigation.navigate('Sector');
+            }}>
+            <RoutesBtnTxt>Routes</RoutesBtnTxt>
+          </RoutesBtn>
 
-                    <TouchableWithoutFeedback
-                        onPress={() => {
-                            if (location?.wazeLink) {
-                                return Linking.openURL(location.wazeLink);
-                            }
+          <TouchableWithoutFeedback
+            onPress={() => {
+              if (location?.wazeLink) {
+                return Linking.openURL(location.wazeLink);
+              }
 
-                            if (location?.lat) {
-                                const wazeLink = `https://waze.com/ul?ll=${location.lat},${location?.lon}&navigate=yes`;
-                                return Linking.openURL(wazeLink);
-                            }
-                        }}>
-                        <HowToGetThereSection>
-                            <HowtoGetThereHeader>
-                                <Image source={navigationIcon} />
-                                <HowToGetThereHeaderRight>
-                                    <HowtoGetThereHeaderTxt>How to get there</HowtoGetThereHeaderTxt>
-                                </HowToGetThereHeaderRight>
-                            </HowtoGetThereHeader>
-                        </HowToGetThereSection>
-                    </TouchableWithoutFeedback>
+              if (location?.lat) {
+                const wazeLink = `https://waze.com/ul?ll=${location.lat},${location?.lon}&navigate=yes`;
+                return Linking.openURL(wazeLink);
+              }
+            }}>
+            <HowToGetThereSection>
+              <HowtoGetThereHeader>
+                <Image source={navigationIcon} />
+                <HowToGetThereHeaderRight>
+                  <HowtoGetThereHeaderTxt>How to get there</HowtoGetThereHeaderTxt>
+                </HowToGetThereHeaderRight>
+              </HowtoGetThereHeader>
+            </HowToGetThereSection>
+          </TouchableWithoutFeedback>
 
-                    {cragFeatures && (
-                        <DetailsSection>
-                            {Object.entries(cragFeatures).map(([key, value], index) => {
-                                return (
-                                    <CragFeatureWrapper
-                                        key={`feature-${key}`}
-                                        isLast={index === Object.entries(cragFeatures).length - 1}>
-                                        <CragFeaturesText>
-                                            <CragFeatureName>{getFeatureTitleByKey(key)}:</CragFeatureName> {value}
-                                        </CragFeaturesText>
-                                    </CragFeatureWrapper>
-                                );
-                            })}
-                        </DetailsSection>
-                    )}
+          {cragFeatures && (
+            <DetailsSection>
+              {Object.entries(cragFeatures).map(([key, value], index) => {
+                return (
+                  <CragFeatureWrapper key={`feature-${key}`} isLast={index === Object.entries(cragFeatures).length - 1}>
+                    <CragFeaturesText>
+                      <CragFeatureName>{getFeatureTitleByKey(key)}:</CragFeatureName> {value}
+                    </CragFeaturesText>
+                  </CragFeatureWrapper>
+                );
+              })}
+            </DetailsSection>
+          )}
 
-                    <PhotosSection>
-                        <PhotosTxt>Photos</PhotosTxt>
-                        <PhotosContainer>
-                            {!!gallery &&
-                                galleryImages.map(({ thumbnail }, i) => (
-                                    <ImageContainer key={i}>
-                                        <Touchable
-                                            activeOpacity={1}
-                                            onPress={() => galleryRef.current.open(gallery.full, i)}>
-                                            <AutoDimensionImage source={thumbnail} />
-                                        </Touchable>
-                                    </ImageContainer>
-                                ))}
-                            {imageUris.map((imageUri, i) => (
-                                <ImageContainer key={i}>
-                                    <Touchable activeOpacity={1} onPress={() => galleryRef.current.open(imageUris, i)}>
-                                        <AutoDimensionImage source={{ uri: imageUri }} />
-                                    </Touchable>
-                                </ImageContainer>
-                            ))}
-                        </PhotosContainer>
-                    </PhotosSection>
-                </Container>
-            </ScrollView>
-            <ImageGallery ref={galleryRef} />
-        </>
-    );
+          <PhotosSection>
+            <PhotosTxt>Photos</PhotosTxt>
+            <PhotosContainer>
+              {!!gallery &&
+                galleryImages.map(({ thumbnail }, i) => (
+                  <ImageContainer key={i}>
+                    <Touchable activeOpacity={1} onPress={() => galleryRef.current.open(gallery.full, i)}>
+                      <AutoDimensionImage source={thumbnail} />
+                    </Touchable>
+                  </ImageContainer>
+                ))}
+              {imageUris.map((imageUri, i) => (
+                <ImageContainer key={i}>
+                  <Touchable activeOpacity={1} onPress={() => galleryRef.current.open(imageUris, i)}>
+                    <AutoDimensionImage source={{ uri: imageUri }} />
+                  </Touchable>
+                </ImageContainer>
+              ))}
+            </PhotosContainer>
+          </PhotosSection>
+        </Container>
+      </ScrollView>
+      <ImageGallery ref={galleryRef} />
+    </>
+  );
 };
 
 export default observer(Crag);

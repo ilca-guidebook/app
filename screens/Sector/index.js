@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Dimensions, FlatList, ActivityIndicator } from 'react-native';
+import { FlatList, ActivityIndicator } from 'react-native';
 import { observer } from 'mobx-react';
 import Modal from 'react-native-modal';
 import { ReactNativeZoomableView } from '@openspacelabs/react-native-zoomable-view';
@@ -70,7 +70,7 @@ const Sector = ({ navigation }) => {
       </TitleHeader>
       <SectorContainer>
         <CoverPhotoContainer style={imageDimensions}>
-          <ReactNativeZoomableView maxZoom={2} minZoom={1} zoomStep={0.2} initialZoom={1} bindToBorders>
+          <ReactNativeZoomableView maxZoom={3} minZoom={1} zoomStep={0.2} initialZoom={1}>
             {isImageLoading && (
               <ImageLoaderWrapper>
                 <ActivityIndicator size="large" />
@@ -80,7 +80,6 @@ const Sector = ({ navigation }) => {
               key={sectorImage}
               onLoad={() => setIsImageLoading(false)}
               onDimensionsCalculated={setImageDimensions}
-              width={Dimensions.get('window').width}
               source={sectorImage || { uri: coverImgUri }}
             />
             {!!routesLines.length && !isImageLoading && (
