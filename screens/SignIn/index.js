@@ -32,12 +32,14 @@ const SignIn = () => {
 
     try {
       const { user, token } = await loginUser({ idNumber, dateOfBirth });
+
       setToken(token);
 
       await cragStore.fetchCrags();
 
       userStore.setUser(user);
     } catch (e) {
+      console.log('nitzanDev e', e);
       setIsLoading(false);
     }
   };

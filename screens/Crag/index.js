@@ -1,6 +1,8 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { TouchableWithoutFeedback, Image, Linking, ActivityIndicator } from 'react-native';
 import { observer } from 'mobx-react';
+import * as Animatable from 'react-native-animatable';
+import Collapsible from 'react-native-collapsible';
 
 import cragStore from '../../stores/cragStore';
 import Touchable from '../../shared/components/Touchable';
@@ -13,8 +15,16 @@ import RoutesChart from './RoutesChart';
 import ScrollView from '../../shared/components/ScrollView';
 import { getFeatureTitleByKey } from './utils';
 
+import ILCAText from '../../shared/styled/Texts';
 import TitleHeader from '../../shared/components/TitleHeader';
 import ImageGallery from '../../shared/components/ImageGallery';
+import Icon from '../../shared/components/Icon';
+
+import {
+  DEFAULT_ANIMATION_TIMEOUT,
+  CLOSE_ARROW_ANIMATION,
+  OPEN_ARROW_ANIMATION,
+} from '../../lib/utils/animationHelpers';
 
 import { Container } from '../styles/styles';
 import {
@@ -25,7 +35,6 @@ import {
   RoutesBtnTxt,
   DetailsSection,
   HowtoGetThereHeader,
-  HowtoGetThereHeaderTxt,
   PhotosSection,
   PhotosTxt,
   HowToGetThereSection,
@@ -34,12 +43,14 @@ import {
   CragFeaturesText,
   CragFeatureName,
   CoverImageLoaderWrapper,
+  ApproachTxt,
+  HowToGetThereContent,
 } from './styles';
 import navigationIcon from '../../assets/images/navigation/navigation.png';
 
 const Crag = ({ navigation }) => {
   const crag = cragStore.currentCrag;
-  const { sectors, name, location, cragFeatures, coverImage, galleryImages } = crag;
+  const { sectors, name, location, approach, cragFeatures, coverImage, galleryImages } = crag;
 
   const [isCoverImageLoading, setIsCoverImageLoading] = useState(true);
 
@@ -54,7 +65,20 @@ const Crag = ({ navigation }) => {
     };
   }, [galleryImages]);
 
+  const [isApproachVisible, setIsApproachVisible] = useState(false);
+  const animateRef = useRef(null);
   const galleryRef = useRef(null);
+
+  const toggleDetailsVisibility = () => {
+    if (approach) {
+      if (isApproachVisible) {
+        animateRef.current.animate(CLOSE_ARROW_ANIMATION, DEFAULT_ANIMATION_TIMEOUT);
+      } else {
+        animateRef.current.animate(OPEN_ARROW_ANIMATION, DEFAULT_ANIMATION_TIMEOUT);
+      }
+      setIsApproachVisible((prevState) => !prevState);
+    }
+  };
 
   return (
     <>
@@ -91,26 +115,38 @@ const Crag = ({ navigation }) => {
             <RoutesBtnTxt>Routes</RoutesBtnTxt>
           </RoutesBtn>
 
-          <TouchableWithoutFeedback
-            onPress={() => {
-              if (location?.wazeLink) {
-                return Linking.openURL(location.wazeLink);
-              }
+          <HowToGetThereSection>
+            <HowtoGetThereHeader>
+              <Touchable
+                onPress={() => {
+                  if (location?.wazeLink) {
+                    return Linking.openURL(location.wazeLink);
+                  }
 
-              if (location?.lat) {
-                const wazeLink = `https://waze.com/ul?ll=${location.lat},${location?.lon}&navigate=yes`;
-                return Linking.openURL(wazeLink);
-              }
-            }}>
-            <HowToGetThereSection>
-              <HowtoGetThereHeader>
+                  if (location?.lat) {
+                    const wazeLink = `https://waze.com/ul?ll=${location.lat},${location?.lon}&navigate=yes`;
+                    return Linking.openURL(wazeLink);
+                  }
+                }}>
                 <Image source={navigationIcon} />
-                <HowToGetThereHeaderRight>
-                  <HowtoGetThereHeaderTxt>How to get there</HowtoGetThereHeaderTxt>
-                </HowToGetThereHeaderRight>
-              </HowtoGetThereHeader>
-            </HowToGetThereSection>
-          </TouchableWithoutFeedback>
+              </Touchable>
+              {!!approach && (
+                <Touchable onPress={toggleDetailsVisibility}>
+                  <HowToGetThereHeaderRight>
+                    <ApproachTxt>Approach</ApproachTxt>
+                    <Animatable.View style={{ transform: [{ rotate: '-180deg' }] }} ref={animateRef}>
+                      <Icon name="down_arrow" size={20} color="#9AC4C2" />
+                    </Animatable.View>
+                  </HowToGetThereHeaderRight>
+                </Touchable>
+              )}
+            </HowtoGetThereHeader>
+            <Collapsible collapsed={!isApproachVisible} easing="easeInCubic">
+              <HowToGetThereContent>
+                <ILCAText>{approach}</ILCAText>
+              </HowToGetThereContent>
+            </Collapsible>
+          </HowToGetThereSection>
 
           {cragFeatures && (
             <DetailsSection>
