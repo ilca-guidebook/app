@@ -17,7 +17,11 @@
       "**/*"
     ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "guidebook.apk",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "This app uses location to guide you to the different crags."
+      }
     },
     "web": {
       "favicon": "./assets/favicon.png"
