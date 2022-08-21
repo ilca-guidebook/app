@@ -18,17 +18,17 @@
     ],
     "ios": {
       "supportsTablet": false,
-      "bundleIdentifier": "guidebook.apk",
+      "bundleIdentifier": "ilcaguidebook.apk",
       "infoPlist": {
         "NSLocationWhenInUseUsageDescription": "This app uses location to guide you to the different crags."
       },
-      "buildNumber": "3"
+      "buildNumber": "4"
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "android": {
-      "package": "guidebook.apk"
+      "package": "ilcaguidebook.apk"
     }
   }
 }
