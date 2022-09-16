@@ -8,7 +8,7 @@ import { Container } from './styles';
 
 const GRADE_INDICATORS_TO_SHOW = {
     4: true,
-    '5a': true,
+    '5': true,
     '6a': true,
     '7a': true,
     '8a': true,

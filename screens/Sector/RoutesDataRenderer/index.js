@@ -4,6 +4,10 @@ import { Svg, Polyline } from 'react-native-svg';
 const SELECTED_LINE_COLOR = '#1ad34b';
 const DEFAULT_LINE_COLOR = '#6247cb';
 const RoutesDataRenderer = ({ lines, imageDimensions, selectedRouteName, onLineClick }) => {
+  if (!imageDimensions.width || !imageDimensions.height) {
+    return null;
+  }
+
   return (
     <Svg
       viewBox={`0 0 ${imageDimensions.width} ${imageDimensions.height}`}

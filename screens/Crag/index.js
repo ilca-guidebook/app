@@ -162,26 +162,21 @@ const Crag = ({ navigation }) => {
             </DetailsSection>
           )}
 
-          <PhotosSection>
-            <PhotosTxt>Photos</PhotosTxt>
-            <PhotosContainer>
-              {!!gallery &&
-                galleryImages.map(({ thumbnail }, i) => (
-                  <ImageContainer key={i}>
-                    <Touchable activeOpacity={1} onPress={() => galleryRef.current.open(gallery.full, i)}>
-                      <AutoDimensionImage source={thumbnail} />
-                    </Touchable>
-                  </ImageContainer>
-                ))}
-              {imageUris.map((imageUri, i) => (
-                <ImageContainer key={i}>
-                  <Touchable activeOpacity={1} onPress={() => galleryRef.current.open(imageUris, i)}>
-                    <AutoDimensionImage source={{ uri: imageUri }} />
-                  </Touchable>
-                </ImageContainer>
-              ))}
-            </PhotosContainer>
-          </PhotosSection>
+          {!!gallery &&
+            <PhotosSection>
+              <PhotosTxt>Photos</PhotosTxt>
+              <PhotosContainer>
+                {
+                  galleryImages.map(({ thumbnail }, i) => (
+                    <ImageContainer key={i}>
+                      <Touchable activeOpacity={1} onPress={() => galleryRef.current.open(gallery.full, i)}>
+                        <AutoDimensionImage source={thumbnail} />
+                      </Touchable>
+                    </ImageContainer>
+                  ))}
+              </PhotosContainer>
+            </PhotosSection>
+          }
         </Container>
       </ScrollView>
       <ImageGallery ref={galleryRef} />
