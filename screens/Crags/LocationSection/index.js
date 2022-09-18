@@ -5,25 +5,20 @@ import CragItem from './CragItem';
 import { LocationTitle } from './styles';
 
 const LocationSection = (props) => {
-    const { location, crags, navigation, searchValue } = props;
+  const { location, crags, navigation, searchValue } = props;
 
-    return (
-        <>
-            <LocationTitle>{location}</LocationTitle>
-            <FlatList
-                data={crags}
-                renderItem={({ item, index }) => (
-                    <CragItem
-                        crag={item}
-                        navigation={navigation}
-                        searchValue={searchValue}
-                        isLast={index === crags.length - 1}
-                    />
-                )}
-                keyExtractor={(item) => item.id}
-            />
-        </>
-    );
+  return (
+    <>
+      <LocationTitle>{location}</LocationTitle>
+      <FlatList
+        data={crags}
+        renderItem={({ item, index }) => (
+          <CragItem crag={item} navigation={navigation} searchValue={searchValue} isLast={index === crags.length - 1} />
+        )}
+        keyExtractor={(item) => item.id}
+      />
+    </>
+  );
 };
 
 export default LocationSection;

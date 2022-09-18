@@ -7,27 +7,27 @@ import { maxGradeCount, gradeColor } from '../../../lib/utils/sectorHelpers';
 const MAX_INDICATOR_HEIGHT = 48;
 
 const GradesTable = (props) => {
-    const { gradesCount, gradeIndicatorsToShow = {}, style, wide = false } = props;
-    const highestGradeCount = maxGradeCount(gradesCount);
+  const { gradesCount, gradeIndicatorsToShow = {}, style, wide = false } = props;
+  const highestGradeCount = maxGradeCount(gradesCount);
 
-    const width = wide ? 320 : 160;
-    return (
-        <Container style={{ width, ...style }}>
-            {Object.entries(gradesCount).map(([grade, value], index) => {
-                const indicatorHeight = (value / highestGradeCount) * MAX_INDICATOR_HEIGHT;
+  const width = wide ? 320 : 160;
+  return (
+    <Container style={{ width, ...style }}>
+      {Object.entries(gradesCount).map(([grade, value], index) => {
+        const indicatorHeight = (value / highestGradeCount) * MAX_INDICATOR_HEIGHT;
 
-                return (
-                    <GradeContainer key={`${grade}-${value}`}>
-                        <GradeCount>{value}</GradeCount>
-                        <AnimatedIndicator delay={150 * index} height={indicatorHeight + 1}>
-                            <GradeIndicator color={gradeColor(grade)} />
-                            {gradeIndicatorsToShow[grade] && <GradeCategory>{grade}</GradeCategory>}
-                        </AnimatedIndicator>
-                    </GradeContainer>
-                );
-            })}
-        </Container>
-    );
+        return (
+          <GradeContainer key={`${grade}-${value}`}>
+            <GradeCount>{value}</GradeCount>
+            <AnimatedIndicator delay={150 * index} height={indicatorHeight + 1}>
+              <GradeIndicator color={gradeColor(grade)} />
+              {gradeIndicatorsToShow[grade] && <GradeCategory>{grade}</GradeCategory>}
+            </AnimatedIndicator>
+          </GradeContainer>
+        );
+      })}
+    </Container>
+  );
 };
 
 export default GradesTable;

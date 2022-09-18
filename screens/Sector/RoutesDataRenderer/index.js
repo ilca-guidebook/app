@@ -15,7 +15,8 @@ const RoutesDataRenderer = ({ lines, imageDimensions, selectedRouteName, onLineC
         position: 'absolute',
         zIndex: 2,
         ...imageDimensions,
-      }}>
+      }}
+    >
       {[...lines]
         .sort(({ name: routeName }) =>
           selectedRouteName && selectedRouteName.toLowerCase() === routeName.toLowerCase() ? 1 : -1

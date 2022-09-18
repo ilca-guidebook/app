@@ -61,7 +61,8 @@ const Sector = ({ navigation }) => {
             if (!isSingleSectorInCrag) {
               setIsSelectSectorVisible(true);
             }
-          }}>
+          }}
+        >
           <TitleWrapper>
             <Title>{sectorTitle}</Title>
             {!isSingleSectorInCrag && <Icon name="bottom_arrow_fill" size={12} color="#f2f2f2" />}
@@ -113,7 +114,8 @@ const Sector = ({ navigation }) => {
         hideModalContentWhileAnimating
         onBackButtonPress={() => setIsSelectSectorVisible(false)}
         onBackdropPress={() => setIsSelectSectorVisible(false)}
-        isVisible={isSelectSectorVisible}>
+        isVisible={isSelectSectorVisible}
+      >
         <SectorsDialog
           onSectorClick={(id) => {
             setIsSelectSectorVisible(false);

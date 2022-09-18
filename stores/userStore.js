@@ -1,15 +1,15 @@
 import { makeAutoObservable } from 'mobx';
 
 class ObservableUserStore {
-    user = {};
+  user = {};
 
-    constructor() {
-        makeAutoObservable(this);
-    }
+  constructor() {
+    makeAutoObservable(this);
+  }
 
-    setUser = (data) => {
-        this.user = data;
-    };
+  setUser = (data) => {
+    this.user = data;
+  };
 }
 
 const userStore = new ObservableUserStore();

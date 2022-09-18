@@ -1,21 +1,21 @@
 import { makeAutoObservable } from 'mobx';
 
 class ObservableGlobalStore {
-    hasUpdateAvailable = false;
+  hasUpdateAvailable = false;
 
-    updateUrl = null;
+  updateUrl = null;
 
-    constructor() {
-        makeAutoObservable(this);
-    }
+  constructor() {
+    makeAutoObservable(this);
+  }
 
-    setHasUpdateAvailable = (newValue) => {
-        this.hasUpdateAvailable = newValue;
-    };
-    
-    setUpdateUrl = (url) => {
-        this.updateUrl = url;
-    };
+  setHasUpdateAvailable = (newValue) => {
+    this.hasUpdateAvailable = newValue;
+  };
+
+  setUpdateUrl = (url) => {
+    this.updateUrl = url;
+  };
 }
 
 const globalStore = new ObservableGlobalStore();

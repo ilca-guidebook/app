@@ -1,5 +1,12 @@
 import styled from 'styled-components/native';
+import { StyleSheet } from 'react-native';
 import ILCAText from '../../shared/styled/Texts';
+
+export const Container = styled.View`
+  width: 100%;
+  backgroundcolor: #f2f2f2;
+  flex: 1;
+`;
 
 export const CoverPhotoContainer = styled.View`
   position: relative;

@@ -21,53 +21,53 @@ I18nManager.forceRTL(false);
 I18nManager.allowRTL(false);
 
 const App = () => {
-    const [isGettingToken, setIsGettingToken] = useState(true);
+  const [isGettingToken, setIsGettingToken] = useState(true);
 
-    useEffect(() => {
-        const initApp = async () => {
-            try {
-                const { manifest: { version } = {} } = Constants;
-                const token = await AsyncStorage.getItem('token');
+  useEffect(() => {
+    const initApp = async () => {
+      try {
+        const { manifest: { version } = {} } = Constants;
+        const token = await AsyncStorage.getItem('token');
 
-                if (!token) {
-                    return setIsGettingToken(false);
-                }
+        if (!token) {
+          return setIsGettingToken(false);
+        }
 
-                setToken(token);
+        setToken(token);
 
-                const { needUpdate, updateUrl } = await checkIfHasNewVersion(version);
-                globalStore.setHasUpdateAvailable(needUpdate);
-                globalStore.setUpdateUrl(updateUrl);
-            } catch (e) {
-                console.log('nitzanDev e', e);
-            }
+        const { needUpdate, updateUrl } = await checkIfHasNewVersion(version);
+        globalStore.setHasUpdateAvailable(needUpdate);
+        globalStore.setUpdateUrl(updateUrl);
+      } catch (e) {
+        console.log('nitzanDev e', e);
+      }
 
-            setIsGettingToken(false);
-        };
+      setIsGettingToken(false);
+    };
 
-        initApp();
-    }, []);
+    initApp();
+  }, []);
 
-    // eslint-disable-next-line prefer-const
-    let [fontsLoaded] = useFonts({
-        Abel_400Regular,
-        montserrat_400: Montserrat_400Regular,
-        montserrat_500: Montserrat_500Medium,
-        montserrat_700: Montserrat_700Bold,
-        IcoMoon,
-    });
+  // eslint-disable-next-line prefer-const
+  let [fontsLoaded] = useFonts({
+    Abel_400Regular,
+    montserrat_400: Montserrat_400Regular,
+    montserrat_500: Montserrat_500Medium,
+    montserrat_700: Montserrat_700Bold,
+    IcoMoon,
+  });
 
-    if (!fontsLoaded || isGettingToken) {
-        return null;
-    }
+  if (!fontsLoaded || isGettingToken) {
+    return null;
+  }
 
-    return (
-        <>
-            <Screens />
-            {/* eslint-disable-next-line react/style-prop-object */}
-            <StatusBar style="auto" />
-        </>
-    );
+  return (
+    <>
+      <Screens />
+      {/* eslint-disable-next-line react/style-prop-object */}
+      <StatusBar style="auto" />
+    </>
+  );
 };
 
 export default observer(App);

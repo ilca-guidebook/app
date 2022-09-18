@@ -3,64 +3,64 @@ import { makeAutoObservable } from 'mobx';
 import { getCrags } from '../lib/api/crags';
 
 class ObservableCragStore {
-    crags = [];
+  crags = [];
 
-    selectedCragId = null;
+  selectedCragId = null;
 
-    selectedSectorId = null;
+  selectedSectorId = null;
 
-    constructor() {
-        makeAutoObservable(this);
-    }
+  constructor() {
+    makeAutoObservable(this);
+  }
 
-    setCrags = (data) => {
-        this.crags = data;
-    };
+  setCrags = (data) => {
+    this.crags = data;
+  };
 
-    setSelectedCragId = (id) => {
-        this.selectedCragId = id;
-    };
+  setSelectedCragId = (id) => {
+    this.selectedCragId = id;
+  };
 
-    setSelectedSectorId = (id) => {
-        this.selectedSectorId = id;
-    };
+  setSelectedSectorId = (id) => {
+    this.selectedSectorId = id;
+  };
 
-    get currentCrag() {
-        return this.crags.find(({ id }) => id === this.selectedCragId);
-    }
+  get currentCrag() {
+    return this.crags.find(({ id }) => id === this.selectedCragId);
+  }
 
-    get cragSectors() {
-        return this.currentCrag.sectors;
-    }
+  get cragSectors() {
+    return this.currentCrag.sectors;
+  }
 
-    get currentSector() {
-        return this.currentCrag.sectors.find(({ id }) => id === this.selectedSectorId);
-    }
+  get currentSector() {
+    return this.currentCrag.sectors.find(({ id }) => id === this.selectedSectorId);
+  }
 
-    get cragsByLocation() {
-        const locations = {};
+  get cragsByLocation() {
+    const locations = {};
 
-        this.crags.forEach((crag) => {
-            if (locations[crag.area]) {
-                locations[crag.area].push(crag);
-            } else {
-                locations[crag.area] = [crag];
-            }
-        });
+    this.crags.forEach((crag) => {
+      if (locations[crag.area]) {
+        locations[crag.area].push(crag);
+      } else {
+        locations[crag.area] = [crag];
+      }
+    });
 
-        const crags = Object.entries(locations).map(([location, cragsList]) => ({
-            location,
-            crags: cragsList,
-        }));
+    const crags = Object.entries(locations).map(([location, cragsList]) => ({
+      location,
+      crags: cragsList,
+    }));
 
-        return crags;
-    }
+    return crags;
+  }
 
-    fetchCrags = async () => {
-        const data = await getCrags();
+  fetchCrags = async () => {
+    const data = await getCrags();
 
-        this.setCrags(data);
-    };
+    this.setCrags(data);
+  };
 }
 
 const cragStore = new ObservableCragStore();
