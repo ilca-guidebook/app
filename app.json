@@ -2,7 +2,7 @@
   "expo": {
     "name": "ILCA Guidebook",
     "slug": "climbing-fe",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "splash": {
@@ -20,14 +20,14 @@
       "infoPlist": {
         "NSLocationWhenInUseUsageDescription": "This app uses location to guide you to the different crags."
       },
-      "buildNumber": "5"
+      "buildNumber": "6"
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "android": {
       "package": "guidebook.apk",
-      "versionCode": 5
+      "versionCode": 6
     }
   }
 }
