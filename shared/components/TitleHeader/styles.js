@@ -10,6 +10,7 @@ export const styles = StyleSheet.create({
     shadowOpacity: 0.25,
     elevation: 6,
     zIndex: 1,
+    paddingBottom: 4,
   },
 });
 

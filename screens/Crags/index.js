@@ -10,7 +10,7 @@ import LocationSection from './LocationSection';
 import { ScreenTitleWrapper, ScreenTitle } from '../../shared/styled/ScreenTitle';
 import NewVersionBanner from './NewVersionBanner';
 
-import { styles } from './styles';
+import { Container } from './styles';
 
 const Crags = (props) => {
   const { navigation } = props;
@@ -19,7 +19,7 @@ const Crags = (props) => {
   const [searchValue, setSearchValue] = useState('');
 
   return (
-    <SafeAreaView style={styles.safeAreaContainer}>
+    <Container>
       {globalStore.hasUpdateAvailable && <NewVersionBanner />}
       <SearchBar searchValue={searchValue} onSearch={setSearchValue} />
       <FlatList
@@ -32,7 +32,7 @@ const Crags = (props) => {
       <ScreenTitleWrapper>
         <ScreenTitle>Choose your crag</ScreenTitle>
       </ScreenTitleWrapper>
-    </SafeAreaView>
+    </Container>
   );
 };
 

@@ -31,7 +31,7 @@ const Sector = ({ navigation }) => {
 
   const [isSelectSectorVisible, setIsSelectSectorVisible] = useState(false);
   const [selectedRouteName, setSelectedRouteName] = useState(null);
-  const [imageDimensions, setImageDimensions] = useState({});
+  const [imageDimensions, setImageDimensions] = useState({ width: '100%', height: 100 });
   const [isImageLoading, setIsImageLoading] = useState(true);
   const [sortedRoutes, setSortedRoutes] = useState([]);
 
@@ -61,8 +61,7 @@ const Sector = ({ navigation }) => {
             if (!isSingleSectorInCrag) {
               setIsSelectSectorVisible(true);
             }
-          }}
-        >
+          }}>
           <TitleWrapper>
             <Title>{sectorTitle}</Title>
             {!isSingleSectorInCrag && <Icon name="bottom_arrow_fill" size={12} color="#f2f2f2" />}
@@ -114,8 +113,7 @@ const Sector = ({ navigation }) => {
         hideModalContentWhileAnimating
         onBackButtonPress={() => setIsSelectSectorVisible(false)}
         onBackdropPress={() => setIsSelectSectorVisible(false)}
-        isVisible={isSelectSectorVisible}
-      >
+        isVisible={isSelectSectorVisible}>
         <SectorsDialog
           onSectorClick={(id) => {
             setIsSelectSectorVisible(false);

@@ -46,7 +46,6 @@ import {
   Container,
 } from './styles';
 import navigationIcon from '../../assets/images/navigation/navigation.png';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
 const Crag = ({ navigation }) => {
   const crag = cragStore.currentCrag;

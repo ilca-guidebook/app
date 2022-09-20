@@ -1,3 +1,4 @@
+import { StyleSheet } from 'react-native';
 import styled from 'styled-components/native';
 
 export const Container = styled.View`
@@ -18,3 +19,14 @@ export const Input = styled.TextInput`
 export const IconWrapper = styled.View`
   margin-right: 8px;
 `;
+
+export const styles = StyleSheet.create({
+  safeAreaContainer: {
+    // flexDirection: 'row',
+    // alignItems: 'center',
+    // justifyContent: 'center',
+    // paddingHorizontal: '70px',
+    // paddingVertical: '16px',
+    // width: '100%',
+  },
+});
