@@ -1,16 +1,16 @@
 export const getFeatureTitleByKey = (key) => {
-    switch (key) {
-        case 'rockType':
-            return 'Rock';
-        case 'routesLength':
-            return 'Routes Length';
-        case 'season':
-            return 'Season';
-        case 'shade':
-            return 'Shade';
-        case 'cellularCoverage':
-            return 'Cellular Coverage';
-        default:
-            return null;
-    }
-}
+  switch (key) {
+    case 'rockType':
+      return 'Rock';
+    case 'routesLength':
+      return 'Routes Length';
+    case 'season':
+      return 'Season';
+    case 'shade':
+      return 'Shade';
+    case 'cellularCoverage':
+      return 'Cellular Coverage';
+    default:
+      return null;
+  }
+};

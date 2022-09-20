@@ -23,84 +23,85 @@ import appLoadingAnimation2 from '../assets/lottieAnimations/appLoader2.json';
 const Stack = createNativeStackNavigator();
 const Tab = createMaterialBottomTabNavigator();
 const Screens = () => {
-    const [isFetchingData, setIsFetchingData] = useState(true);
-    const [loaderAnimationStatus, setLoaderAnimationStatus] = useState('loading');
-    const [shouldShowLoader, setShouldShowLoader] = useState(true);
+  const [isFetchingData, setIsFetchingData] = useState(true);
+  const [loaderAnimationStatus, setLoaderAnimationStatus] = useState('loading');
+  const [shouldShowLoader, setShouldShowLoader] = useState(true);
 
-    useEffect(() => {
-        if (loaderAnimationStatus === 'done' && !isFetchingData) {
-            setShouldShowLoader(false);
-        }
-    }, [loaderAnimationStatus, isFetchingData]);
-
-    useEffect(() => {
-        const initData = async () => {
-            try {
-                const { user } = await getUser();
-                userStore.setUser(user);
-
-                await cragStore.fetchCrags();
-
-                setIsFetchingData(false);
-            } catch (e) {
-                clearToken();
-                setIsFetchingData(false);
-            }
-        };
-
-        initData();
-    }, []);
-
-    if (shouldShowLoader) {
-        if (loaderAnimationStatus === 'done') {
-            return <LottieView source={appLoadingAnimation2} autoPlay loop />;
-        }
-
-        return (
-            <LottieView
-                source={appLoadingAnimation}
-                autoPlay
-                loop={false}
-                onAnimationFinish={() => setLoaderAnimationStatus('done')}
-            />
-        );
+  useEffect(() => {
+    if (loaderAnimationStatus === 'done' && !isFetchingData) {
+      setShouldShowLoader(false);
     }
+  }, [loaderAnimationStatus, isFetchingData]);
 
-    if (!userStore.user.id) {
-        return (
-            <NavigationContainer>
-                <Stack.Navigator>
-                    <Stack.Screen options={{ headerShown: false }} name="SignIn" component={SignIn} />
-                </Stack.Navigator>
-            </NavigationContainer>
-        );
+  useEffect(() => {
+    const initData = async () => {
+      try {
+        const { user } = await getUser();
+        userStore.setUser(user);
+
+        await cragStore.fetchCrags();
+
+        setIsFetchingData(false);
+      } catch (e) {
+        clearToken();
+        setIsFetchingData(false);
+      }
+    };
+
+    initData();
+  }, []);
+
+  if (shouldShowLoader) {
+    if (loaderAnimationStatus === 'done') {
+      return <LottieView source={appLoadingAnimation2} autoPlay loop />;
     }
 
     return (
-        <>
-            <NavigationContainer>
-                <Tab.Navigator
-                    barStyle={{ backgroundColor: '#4386A0' }}
-                    screenOptions={({ route }) => ({
-                        tabBarIcon: ({ color }) => {
-                            let iconName;
-
-                            if (route.name === 'Map') {
-                                iconName = 'location';
-                            } else if (route.name === 'List') {
-                                iconName = 'list';
-                            }
-
-                            // You can return any component that you like here!
-                            return <Icon name={iconName} size={20} color={color} />;
-                        },
-                    })}>
-                    <Tab.Screen name="List" component={CragsStackNavigator} options={navigatorOptions} />
-                    <Tab.Screen name="Map" component={HomeStackNavigator} options={navigatorOptions} />
-                </Tab.Navigator>
-            </NavigationContainer>
-        </>
+      <LottieView
+        source={appLoadingAnimation}
+        autoPlay
+        loop={false}
+        onAnimationFinish={() => setLoaderAnimationStatus('done')}
+      />
     );
+  }
+
+  if (!userStore.user.id) {
+    return (
+      <NavigationContainer>
+        <Stack.Navigator>
+          <Stack.Screen options={{ headerShown: false }} name="SignIn" component={SignIn} />
+        </Stack.Navigator>
+      </NavigationContainer>
+    );
+  }
+
+  return (
+    <>
+      <NavigationContainer>
+        <Tab.Navigator
+          barStyle={{ backgroundColor: '#4386A0' }}
+          screenOptions={({ route }) => ({
+            tabBarIcon: ({ color }) => {
+              let iconName;
+
+              if (route.name === 'Map') {
+                iconName = 'location';
+              } else if (route.name === 'List') {
+                iconName = 'list';
+              }
+
+              // You can return any component that you like here!
+              return <Icon name={iconName} size={20} color={color} />;
+            },
+          })}
+        >
+          <Tab.Screen name="List" component={CragsStackNavigator} options={navigatorOptions} />
+          <Tab.Screen name="Map" component={HomeStackNavigator} options={navigatorOptions} />
+        </Tab.Navigator>
+      </NavigationContainer>
+    </>
+  );
 };
 
 export default observer(Screens);

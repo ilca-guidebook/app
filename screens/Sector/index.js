@@ -31,7 +31,7 @@ const Sector = ({ navigation }) => {
 
   const [isSelectSectorVisible, setIsSelectSectorVisible] = useState(false);
   const [selectedRouteName, setSelectedRouteName] = useState(null);
-  const [imageDimensions, setImageDimensions] = useState({});
+  const [imageDimensions, setImageDimensions] = useState({ width: '100%', height: 100 });
   const [isImageLoading, setIsImageLoading] = useState(true);
   const [sortedRoutes, setSortedRoutes] = useState([]);
 

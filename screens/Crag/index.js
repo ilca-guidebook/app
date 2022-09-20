@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { TouchableWithoutFeedback, Image, Linking, ActivityIndicator } from 'react-native';
+import { Image, Linking, ActivityIndicator } from 'react-native';
 import { observer } from 'mobx-react';
 import * as Animatable from 'react-native-animatable';
 import Collapsible from 'react-native-collapsible';
@@ -8,7 +8,6 @@ import cragStore from '../../stores/cragStore';
 import Touchable from '../../shared/components/Touchable';
 import { ROUTE_TYPES, ROUTE_TYPE_ICONS_MAP } from '../../lib/enums/routeTypes';
 import { sectorGradesDetailed } from '../../lib/utils/sectorHelpers';
-import { imageUris } from './assets/Images';
 import { coverImgUri } from './assets/coverImg';
 import AutoDimensionImage from '../../shared/components/AutoDimensionImage';
 import RoutesChart from './RoutesChart';
@@ -26,7 +25,6 @@ import {
   OPEN_ARROW_ANIMATION,
 } from '../../lib/utils/animationHelpers';
 
-import { Container } from '../styles/styles';
 import {
   RoutesBtn,
   ImageContainer,
@@ -45,6 +43,7 @@ import {
   CoverImageLoaderWrapper,
   ApproachTxt,
   HowToGetThereContent,
+  Container,
 } from './styles';
 import navigationIcon from '../../assets/images/navigation/navigation.png';
 
@@ -162,26 +161,20 @@ const Crag = ({ navigation }) => {
             </DetailsSection>
           )}
 
-          <PhotosSection>
-            <PhotosTxt>Photos</PhotosTxt>
-            <PhotosContainer>
-              {!!gallery &&
-                galleryImages.map(({ thumbnail }, i) => (
+          {!!gallery && (
+            <PhotosSection>
+              <PhotosTxt>Photos</PhotosTxt>
+              <PhotosContainer>
+                {galleryImages.map(({ thumbnail }, i) => (
                   <ImageContainer key={i}>
                     <Touchable activeOpacity={1} onPress={() => galleryRef.current.open(gallery.full, i)}>
                       <AutoDimensionImage source={thumbnail} />
                     </Touchable>
                   </ImageContainer>
                 ))}
-              {imageUris.map((imageUri, i) => (
-                <ImageContainer key={i}>
-                  <Touchable activeOpacity={1} onPress={() => galleryRef.current.open(imageUris, i)}>
-                    <AutoDimensionImage source={{ uri: imageUri }} />
-                  </Touchable>
-                </ImageContainer>
-              ))}
-            </PhotosContainer>
-          </PhotosSection>
+              </PhotosContainer>
+            </PhotosSection>
+          )}
         </Container>
       </ScrollView>
       <ImageGallery ref={galleryRef} />
