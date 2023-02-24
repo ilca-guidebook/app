@@ -1,5 +1,13 @@
 {
   "extends": "expo/tsconfig.base",
-  "compilerOptions": {},
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/shared/*": ["src/shared/*"],
+      "@/stores/*": ["src/stores/*"],
+      "@/screens/*": ["src/screens/*"],
+      "@/lib/*": ["lib/*"]
+    }
+  },
   "exclude": ["node_modules", "assets"]
 }

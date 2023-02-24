@@ -1,10 +1,10 @@
 import React from 'react';
 import { createStackNavigator } from '@react-navigation/stack';
 
-import Home from '../screens/Home';
-import Crags from '../screens/Crags';
-import Crag from '../screens/Crag';
-import Sector from '../screens/Sector';
+import Home from '../src/screens/Home';
+import Crags from '../src/screens/Crags';
+import Crag from '../src/screens/Crag';
+import Sector from '../src/screens/Sector';
 import navigatorOptions from './config';
 
 const Stack = createStackNavigator();

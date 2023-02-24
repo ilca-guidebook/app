@@ -7,15 +7,15 @@ import { observer } from 'mobx-react';
 import cragStore from '../../../../stores/cragStore';
 
 import Icon from '../../../../shared/components/Icon';
-import { ROUTE_TYPE_ICONS_MAP } from '../../../../lib/enums/routeTypes';
+import { ROUTE_TYPE_ICONS_MAP } from '../../../../../lib/enums/routeTypes';
 import GradesTable from '../../../../shared/components/GradesTable';
 import { Container, Title, IconsContainer, styles } from './styles';
-import { sectorGrades } from '../../../../lib/utils/sectorHelpers';
+import { sectorGrades } from '../../../../../lib/utils/sectorHelpers';
 import {
   DEFAULT_ANIMATION_TIMEOUT,
   SCALE_ANIMATION_SHOW,
   SCALE_ANIMATION_HIDE,
-} from '../../../../lib/utils/animationHelpers';
+} from '../../../../../lib/utils/animationHelpers';
 
 const CragItem = (props) => {
   const { searchValue, isLast, navigation, crag } = props;
@@ -54,8 +54,7 @@ const CragItem = (props) => {
           onPress={() => {
             cragStore.setSelectedCragId(crag.id);
             navigation.navigate('Crag');
-          }}
-        >
+          }}>
           <Container isLast={isLast}>
             <Title>{name}</Title>
             <GradesTable gradesCount={gradesCount} />

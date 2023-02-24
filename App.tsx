@@ -11,9 +11,9 @@ import { Montserrat_400Regular, Montserrat_500Medium, Montserrat_700Bold } from 
 
 import { checkIfHasNewVersion } from './lib/api/app';
 import { setToken } from './lib/server';
-import globalStore from './stores/globalStore';
+import globalStore from '@/stores/globalStore';
 
-import Screens from './screens';
+import Screens from './src/screens';
 
 import IcoMoon from './assets/icons/icomoon.ttf';
 

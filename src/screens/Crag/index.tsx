@@ -4,26 +4,22 @@ import { observer } from 'mobx-react';
 import * as Animatable from 'react-native-animatable';
 import Collapsible from 'react-native-collapsible';
 
-import cragStore from '../../stores/cragStore';
-import Touchable from '../../shared/components/Touchable';
-import { ROUTE_TYPES, ROUTE_TYPE_ICONS_MAP } from '../../lib/enums/routeTypes';
-import { sectorGradesDetailed } from '../../lib/utils/sectorHelpers';
+import cragStore from '@/stores/cragStore';
+import Touchable from '@/shared/components/Touchable';
+import { ROUTE_TYPES, ROUTE_TYPE_ICONS_MAP } from '@/lib/enums/routeTypes';
+import { sectorGradesDetailed } from '@/lib/utils/sectorHelpers';
 import { coverImgUri } from './assets/coverImg';
-import AutoDimensionImage from '../../shared/components/AutoDimensionImage';
+import AutoDimensionImage from '@/shared/components/AutoDimensionImage';
 import RoutesChart from './RoutesChart';
-import ScrollView from '../../shared/components/ScrollView';
+import ScrollView from '@/shared/components/ScrollView';
 import { getFeatureTitleByKey } from './utils';
 
-import ILCAText from '../../shared/styled/Texts';
-import TitleHeader from '../../shared/components/TitleHeader';
-import ImageGallery from '../../shared/components/ImageGallery';
-import Icon from '../../shared/components/Icon';
+import ILCAText from '@/shared/styled/Texts';
+import TitleHeader from '@/shared/components/TitleHeader';
+import ImageGallery from '@/shared/components/ImageGallery';
+import Icon from '@/shared/components/Icon';
 
-import {
-  DEFAULT_ANIMATION_TIMEOUT,
-  CLOSE_ARROW_ANIMATION,
-  OPEN_ARROW_ANIMATION,
-} from '../../lib/utils/animationHelpers';
+import { DEFAULT_ANIMATION_TIMEOUT, CLOSE_ARROW_ANIMATION, OPEN_ARROW_ANIMATION } from '@/lib/utils/animationHelpers';
 
 import {
   RoutesBtn,
@@ -45,7 +41,7 @@ import {
   HowToGetThereContent,
   Container,
 } from './styles';
-import navigationIcon from '../../assets/images/navigation/navigation.png';
+import navigationIcon from '../../../assets/images/navigation/navigation.png';
 
 const Crag = ({ navigation }) => {
   const crag = cragStore.currentCrag;
@@ -133,7 +129,7 @@ const Crag = ({ navigation }) => {
                 <Touchable onPress={toggleDetailsVisibility}>
                   <HowToGetThereHeaderRight>
                     <ApproachTxt>Approach</ApproachTxt>
-                    <Animatable.View style={{ transform: [{ rotate: '-180deg' }] }} ref={animateRef}>
+                    <Animatable.View style={{ transform: [{ rotate: '0deg' }] }} ref={animateRef}>
                       <Icon name="down_arrow" size={20} color="#9AC4C2" />
                     </Animatable.View>
                   </HowToGetThereHeaderRight>

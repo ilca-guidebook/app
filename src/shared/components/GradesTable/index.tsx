@@ -2,7 +2,7 @@ import React from 'react';
 
 import AnimatedIndicator from '../AnimatedIndicator';
 import { Container, GradeContainer, GradeCount, GradeIndicator, GradeCategory } from './styles';
-import { maxGradeCount, gradeColor } from '../../../lib/utils/sectorHelpers';
+import { maxGradeCount, gradeColor } from '@/lib/utils/sectorHelpers';
 
 const MAX_INDICATOR_HEIGHT = 48;
 

@@ -12,7 +12,7 @@ import AutoDimensionImage from '../../shared/components/AutoDimensionImage';
 import Touchable from '../../shared/components/Touchable';
 import SectorsDialog from './SectorsDialog';
 import RoutesDataRenderer from './RoutesDataRenderer';
-import { sortRoutesByDrawnLines } from '../../lib/utils/sectorHelpers';
+import { sortRoutesByDrawnLines } from '../../../lib/utils/sectorHelpers';
 
 import { coverImgUri } from './assets/coverImg';
 

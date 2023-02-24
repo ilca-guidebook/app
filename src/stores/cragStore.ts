@@ -1,6 +1,6 @@
 import { makeAutoObservable } from 'mobx';
 
-import { getCrags } from '../lib/api/crags';
+import { getCrags } from '@/lib/api/crags';
 
 class ObservableCragStore {
   crags = [];
