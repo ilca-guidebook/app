@@ -74,7 +74,7 @@ const SignIn = () => {
       </KeyboardAwareScrollView>
       {isDatePickerOpen && (
         <DateTimerPicker
-          display="spinner"
+          display={Platform.OS === 'ios' ? 'inline' : 'default'}
           value={dateOfBirth ? moment(dateOfBirth, DATE_OF_BIRTH_FORMAT).toDate() : new Date()}
           onChange={onDateChange}
           themeVariant="light"
