@@ -1,4 +1,4 @@
-let config = {};
+let config: { remoteUrl?: string; localUrl?: string } = {};
 
 try {
   // todo - make this environment specific
@@ -8,5 +8,5 @@ try {
 }
 
 export default {
-  serverUrl: config?.remoteUrl || 'https://ilca-server.herokuapp.com/',
+  serverUrl: config.remoteUrl || 'https://ilca-server.herokuapp.com/',
 };

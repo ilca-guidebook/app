@@ -116,3 +116,8 @@ export const CragFeaturesText = styled(ILCAText)`
 export const CragFeatureName = styled(CragFeaturesText)`
   font-family: montserrat_500;
 `;
+
+export const DownloadIcon = styled.View`
+  flex: 0.3;
+  align-items: flex-end;
+`;
