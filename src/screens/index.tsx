@@ -42,7 +42,7 @@ const Screens = () => {
         const { user } = await getUser();
         userStore.setUser(user);
 
-        await cragStore.fetchCrags();
+        await cragStore.init();
       } catch (e) {
         const { isInternetReachable } = await getNetworkStateAsync();
 

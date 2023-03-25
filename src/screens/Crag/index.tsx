@@ -1,5 +1,5 @@
 import React, { useMemo, useRef, useState } from 'react';
-import { Image, Linking, ActivityIndicator } from 'react-native';
+import { Image, Linking, ActivityIndicator, Alert } from 'react-native';
 import { observer } from 'mobx-react';
 import * as Animatable from 'react-native-animatable';
 import Collapsible from 'react-native-collapsible';
@@ -43,18 +43,17 @@ import {
   HowToGetThereContent,
   Container,
   DownloadIcon,
+  DeleteIcon,
 } from './styles';
 import navigationIcon from '../../../assets/images/navigation/navigation.png';
-
-const cragNameToStorageKey = (name: string) => name.toLowerCase().replace(/ /, '_');
+import globalStore from '@/stores/globalStore';
 
 const Crag = ({ navigation }) => {
   const crag = cragStore.currentCrag;
-  const { sectors, name, location, approach, cragFeatures, coverImage, galleryImages } = crag;
+  const { id, sectors, name, location, approach, cragFeatures, coverImage, galleryImages } = crag || {};
 
   const [isCoverImageLoading, setIsCoverImageLoading] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
-  const [isDownloaded, setIsDownloaded] = useState(false);
 
   const gallery = useMemo(() => {
     if (!galleryImages?.length) {
@@ -79,6 +78,10 @@ const Crag = ({ navigation }) => {
   const animateRef = useRef(null);
   const galleryRef = useRef(null);
 
+  if (!id) {
+    return navigation.goBack();
+  }
+
   const toggleDetailsVisibility = () => {
     if (approach) {
       if (isApproachVisible) {
@@ -102,25 +105,53 @@ const Crag = ({ navigation }) => {
       }
 
       if (galleryImages?.length) {
-        const galleryImagesPromises = galleryImages.map(async ({ thumbnail, fullSize }) => {
-          const thumbnailBase64 = await server.get(`convertImage?imageUrl=${encodeURIComponent(thumbnail)}`);
-          const fullSizeBase64 = await server.get(`convertImage?imageUrl=${encodeURIComponent(fullSize)}`);
+        savedData.galleryImages = await Promise.all(
+          galleryImages.map(async ({ thumbnail, fullSize }) => {
+            const thumbnailBase64 = await server.get(`convertImage?imageUrl=${encodeURIComponent(thumbnail)}`);
+            const fullSizeBase64 = await server.get(`convertImage?imageUrl=${encodeURIComponent(fullSize)}`);
 
-          return {
-            thumbnail: `data:image/png;base64,${thumbnailBase64.data}`,
-            fullSize: `data:image/png;base64,${fullSizeBase64.data}`,
-          };
-        });
-        savedData.galleryImages = await Promise.all(galleryImagesPromises);
+            return {
+              thumbnail: `data:image/png;base64,${thumbnailBase64.data}`,
+              fullSize: `data:image/png;base64,${fullSizeBase64.data}`,
+            };
+          })
+        );
       }
 
-      await AsyncStorage.setItem(`crag.${cragNameToStorageKey(name)}`, JSON.stringify(savedData));
-      setIsDownloaded(true);
+      savedData.sectors = await Promise.all(
+        sectors.map(async (sector) => {
+          const imageBase64 = await server.get(`convertImage?imageUrl=${sector.sectorImage}`);
+
+          return {
+            ...sector,
+            sectorImage: `data:image/png;base64,${imageBase64.data}`,
+          };
+        })
+      );
+
+      await AsyncStorage.setItem(`crag.${id}`, JSON.stringify(savedData));
+      cragStore.loadCragsFromStorage(); // Update offline crags in store
     } catch (e) {
       console.log('e', e);
     }
 
     setIsDownloading(false);
+  };
+
+  const onDelete = () => {
+    Alert.alert('Delete crag', 'Are you sure you want to delete the crag from your phone?', [
+      {
+        text: 'No',
+        style: 'cancel',
+      },
+      {
+        text: 'Yes',
+        onPress: async () => {
+          await AsyncStorage.removeItem(`crag.${id}`);
+          cragStore.loadCragsFromStorage(); // Update offline crags in store
+        },
+      },
+    ]);
   };
 
   return (
@@ -129,7 +160,13 @@ const Crag = ({ navigation }) => {
         title={name}
         navigation={navigation}
         rightIcon={
-          !isDownloaded && (
+          cragStore.isCragDownloaded || globalStore.isOfflineMode ? (
+            <DeleteIcon>
+              <Touchable onPress={onDelete}>
+                <Icon name="trash" color="#F2F2F2" size={20} />
+              </Touchable>
+            </DeleteIcon>
+          ) : (
             <DownloadIcon>
               {isDownloading ? (
                 <ActivityIndicator />

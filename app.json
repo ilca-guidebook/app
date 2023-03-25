@@ -20,18 +20,23 @@
       "infoPlist": {
         "NSLocationWhenInUseUsageDescription": "This app uses location to guide you to the different crags."
       },
-      "buildNumber": "1"
+      "buildNumber": "2"
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "android": {
       "package": "guidebook.apk",
-      "versionCode": 1,
+      "versionCode": 2,
       "config": {
         "googleMaps": {
           "apiKey": "AIzaSyDs6vBgYrr5uyWYjc5rrt-muQVNkQffaak"
         }
+      }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "8d973781-60c1-45fc-a3b6-73c99c3ab682"
       }
     }
   }

@@ -1,4 +1,4 @@
-import { makeAutoObservable } from 'mobx';
+import { makeAutoObservable, runInAction } from 'mobx';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { getCrags } from '@/lib/api/crags';
@@ -13,17 +13,19 @@ export interface IBoulderProblems {
 }
 
 export interface ISector {
+  id: string;
   name: string;
   shadeHours?: string;
   facingDirection?: string;
   description?: string;
-  image?: string;
+  sectorImage?: string;
   routesData: { [key: string]: any };
   climbingRoutes: IClimbingRoute[];
   boulderProblems: IBoulderProblems[];
 }
 
 export interface ICrag {
+  id: string;
   sectors: ISector[];
   name: string;
   location: {
@@ -31,6 +33,7 @@ export interface ICrag {
     lat?: string;
     lon?: string;
   };
+  area?: string;
   approach: string;
   cragFeatures: {
     rockType?: string;
@@ -40,11 +43,13 @@ export interface ICrag {
     cellularCoverage?: string;
   };
   coverImage: string;
-  galleryImages: string[];
+  galleryImages: Array<{ thumbnail: string; fullSize: string }>;
 }
 
 class ObservableCragStore {
-  crags = [];
+  crags: ICrag[] = [];
+
+  offlineCrags: ICrag[] = [];
 
   selectedCragId = null;
 
@@ -54,20 +59,25 @@ class ObservableCragStore {
     makeAutoObservable(this);
   }
 
-  setCrags = (data) => {
-    this.crags = data;
+  init = async () => {
+    await this.fetchCrags();
+    await this.loadCragsFromStorage();
   };
 
-  setSelectedCragId = (id) => {
+  setSelectedCragId = (id: string) => {
     this.selectedCragId = id;
   };
 
-  setSelectedSectorId = (id) => {
+  setSelectedSectorId = (id: string) => {
     this.selectedSectorId = id;
   };
 
+  getCrags() {
+    return globalStore.isOfflineMode ? this.offlineCrags : this.crags;
+  }
+
   get currentCrag() {
-    return this.crags.find(({ id }) => id === this.selectedCragId);
+    return this.getCrags().find(({ id }) => id === this.selectedCragId);
   }
 
   get cragSectors() {
@@ -81,7 +91,7 @@ class ObservableCragStore {
   get cragsByLocation() {
     const locations = {};
 
-    this.crags.forEach((crag) => {
+    this.getCrags().forEach((crag) => {
       if (locations[crag.area]) {
         locations[crag.area].push(crag);
       } else {
@@ -97,10 +107,14 @@ class ObservableCragStore {
     return crags;
   }
 
+  get isCragDownloaded() {
+    return this.offlineCrags.find(({ id }) => id === this.selectedCragId);
+  }
+
   fetchCrags = async () => {
     const data = await getCrags();
 
-    this.setCrags(data);
+    this.crags = data;
   };
 
   loadCragsFromStorage = async () => {
@@ -110,7 +124,9 @@ class ObservableCragStore {
 
     const crags = (await AsyncStorage.multiGet(cragsKeys)).flatMap(([key, value]) => JSON.parse(value));
 
-    this.setCrags(crags);
+    runInAction(() => {
+      this.offlineCrags = crags;
+    });
   };
 }
 
