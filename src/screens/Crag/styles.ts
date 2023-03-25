@@ -121,3 +121,5 @@ export const DownloadIcon = styled.View`
   flex: 0.3;
   align-items: flex-end;
 `;
+
+export const DeleteIcon = styled(DownloadIcon)``;

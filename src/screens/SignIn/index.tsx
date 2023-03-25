@@ -35,7 +35,7 @@ const SignIn = () => {
 
       setToken(token);
 
-      await cragStore.fetchCrags();
+      await cragStore.init();
 
       userStore.setUser(user);
     } catch (e) {
