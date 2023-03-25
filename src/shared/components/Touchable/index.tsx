@@ -1,11 +1,17 @@
 import React from 'react';
 import { TouchableOpacity } from 'react-native';
 
-const Touchable = (props) => {
-  const { children, onPress, ...restProps } = props;
+interface ITouchable {
+  children: JSX.Element;
+  onPress: () => void;
+  activeOpacity?: number;
+}
+
+const Touchable = (props: ITouchable) => {
+  const { children, onPress, activeOpacity } = props;
 
   return (
-    <TouchableOpacity activeOpacity={1} onPress={onPress} {...restProps}>
+    <TouchableOpacity activeOpacity={activeOpacity ?? 1} onPress={onPress}>
       {children}
     </TouchableOpacity>
   );

@@ -1,6 +1,47 @@
 import { makeAutoObservable } from 'mobx';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import { getCrags } from '@/lib/api/crags';
+import globalStore from './globalStore';
+
+export interface IClimbingRoute {
+  // TODO
+}
+
+export interface IBoulderProblems {
+  // TODO
+}
+
+export interface ISector {
+  name: string;
+  shadeHours?: string;
+  facingDirection?: string;
+  description?: string;
+  image?: string;
+  routesData: { [key: string]: any };
+  climbingRoutes: IClimbingRoute[];
+  boulderProblems: IBoulderProblems[];
+}
+
+export interface ICrag {
+  sectors: ISector[];
+  name: string;
+  location: {
+    wazeLink?: string;
+    lat?: string;
+    lon?: string;
+  };
+  approach: string;
+  cragFeatures: {
+    rockType?: string;
+    routesLength?: string;
+    season?: string;
+    shade?: string;
+    cellularCoverage?: string;
+  };
+  coverImage: string;
+  galleryImages: string[];
+}
 
 class ObservableCragStore {
   crags = [];
@@ -60,6 +101,16 @@ class ObservableCragStore {
     const data = await getCrags();
 
     this.setCrags(data);
+  };
+
+  loadCragsFromStorage = async () => {
+    const keys = await AsyncStorage.getAllKeys();
+
+    const cragsKeys = keys.filter((value) => value.startsWith('crag.'));
+
+    const crags = (await AsyncStorage.multiGet(cragsKeys)).flatMap(([key, value]) => JSON.parse(value));
+
+    this.setCrags(crags);
   };
 }
 

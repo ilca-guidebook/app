@@ -1,7 +1,11 @@
 import { makeAutoObservable } from 'mobx';
 
+interface IUser {
+  id?: string;
+}
+
 class ObservableUserStore {
-  user = {};
+  user: IUser = {};
 
   constructor() {
     makeAutoObservable(this);

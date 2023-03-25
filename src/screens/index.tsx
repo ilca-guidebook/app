@@ -4,21 +4,24 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createMaterialBottomTabNavigator } from '@react-navigation/material-bottom-tabs';
 import LottieView from 'lottie-react-native';
+import { getNetworkStateAsync } from 'expo-network';
 
 import navigatorOptions from '../../navigator/config';
 
-import userStore from '../stores/userStore';
-import cragStore from '../stores/cragStore';
+import globalStore from '@/stores/globalStore';
+import userStore from '@/stores/userStore';
+import cragStore from '@/stores/cragStore';
 
-import { clearToken } from '../../lib/server';
-import { getUser } from '../../lib/api/user';
+import { clearToken, TIMEOUT_ERROR } from '@/lib/server';
+import { getUser } from '@/lib/api/user';
 
-import { HomeStackNavigator, CragsStackNavigator } from '../../navigator/StackNavigator';
+import { HomeStackNavigator, CragsStackNavigator, OfflineModeStackNavigator } from '../../navigator/StackNavigator';
 import SignIn from './SignIn';
 import Icon from '../shared/components/Icon';
 
 import appLoadingAnimation from '../../assets/lottieAnimations/appLoader.json';
 import appLoadingAnimation2 from '../../assets/lottieAnimations/appLoader2.json';
+import { screenNames } from './consts';
 
 const Stack = createNativeStackNavigator();
 const Tab = createMaterialBottomTabNavigator();
@@ -40,12 +43,19 @@ const Screens = () => {
         userStore.setUser(user);
 
         await cragStore.fetchCrags();
-
-        setIsFetchingData(false);
       } catch (e) {
-        clearToken();
-        setIsFetchingData(false);
+        const { isInternetReachable } = await getNetworkStateAsync();
+
+        if (!isInternetReachable || e.message === TIMEOUT_ERROR) {
+          globalStore.setIsOfflineMode(true);
+          await cragStore.loadCragsFromStorage();
+        } else {
+          clearToken();
+          setIsFetchingData(false);
+        }
       }
+
+      setIsFetchingData(false);
     };
 
     initData();
@@ -66,7 +76,7 @@ const Screens = () => {
     );
   }
 
-  if (!userStore.user.id) {
+  if (!userStore.user.id && !globalStore.isOfflineMode) {
     return (
       <NavigationContainer>
         <Stack.Navigator>
@@ -83,20 +93,25 @@ const Screens = () => {
           barStyle={{ backgroundColor: '#4386A0' }}
           screenOptions={({ route }) => ({
             tabBarIcon: ({ color }) => {
-              let iconName;
+              let iconName = '';
 
-              if (route.name === 'Map') {
+              if (route.name === screenNames.map) {
                 iconName = 'location';
-              } else if (route.name === 'List') {
+              } else if (route.name === screenNames.list || route.name === screenNames.offline) {
                 iconName = 'list';
               }
 
-              // You can return any component that you like here!
               return <Icon name={iconName} size={20} color={color} />;
             },
           })}>
-          <Tab.Screen name="List" component={CragsStackNavigator} options={navigatorOptions} />
-          <Tab.Screen name="Map" component={HomeStackNavigator} options={navigatorOptions} />
+          {globalStore.isOfflineMode ? (
+            <Tab.Screen name={screenNames.offline} component={OfflineModeStackNavigator} options={navigatorOptions} />
+          ) : (
+            <>
+              <Tab.Screen name={screenNames.list} component={CragsStackNavigator} options={navigatorOptions} />
+              <Tab.Screen name={screenNames.map} component={HomeStackNavigator} options={navigatorOptions} />
+            </>
+          )}
         </Tab.Navigator>
       </NavigationContainer>
     </>

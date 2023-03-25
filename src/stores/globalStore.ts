@@ -3,7 +3,9 @@ import { makeAutoObservable } from 'mobx';
 class ObservableGlobalStore {
   hasUpdateAvailable = false;
 
-  updateUrl = null;
+  updateUrl: string | null = null;
+
+  isOfflineMode = false;
 
   constructor() {
     makeAutoObservable(this);
@@ -15,6 +17,10 @@ class ObservableGlobalStore {
 
   setUpdateUrl = (url) => {
     this.updateUrl = url;
+  };
+
+  setIsOfflineMode = (status: boolean) => {
+    this.isOfflineMode = status;
   };
 }
 

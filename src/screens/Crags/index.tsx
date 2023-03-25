@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { FlatList } from 'react-native';
 import { observer } from 'mobx-react';
-import { SafeAreaView } from 'react-native-safe-area-context';
 
 import globalStore from '../../stores/globalStore';
 import cragStore from '../../stores/cragStore';

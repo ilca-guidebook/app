@@ -1,3 +1,5 @@
+import { StackNavigationOptions } from '@react-navigation/stack';
+
 const config = {
   animation: 'spring',
   config: {
@@ -15,6 +17,6 @@ const navigatorOptions = {
     open: config,
     close: config,
   },
-};
+} as StackNavigationOptions;
 
 export default navigatorOptions;

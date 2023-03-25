@@ -1,3 +1,4 @@
+import { isUrl } from '@/screens/Crag/utils';
 import React, { useState } from 'react';
 import { Image } from 'react-native';
 
@@ -10,7 +11,7 @@ const AutoDimensionImage = (props) => {
   const calculateStyle = (containerWidth, w, h) => {
     const { ratio, height, width } = props;
     const imageRatio = w / h;
-    const calculatedStyle = {};
+    const calculatedStyle: { height: number; width: number } = { height: 0, width: 0 };
 
     calculatedStyle.width = containerWidth;
     calculatedStyle.height = (containerWidth * h) / w;
@@ -37,7 +38,9 @@ const AutoDimensionImage = (props) => {
     const containerWidth = event.nativeEvent.layout.width;
 
     if (typeof source !== 'number') {
-      Image.getSize(typeof source !== 'string' ? source.uri : source, (w, h) => {
+      const image = source?.uri || source;
+
+      Image.getSize(image, (w, h) => {
         setStyle({
           ...calculateStyle(containerWidth, w, h),
           opacity: 1,
@@ -56,11 +59,13 @@ const AutoDimensionImage = (props) => {
   const imageSource = typeof source !== 'string' ? source : { uri: source };
 
   if (!source) {
-    return null;
+    if (!source.uri) {
+      return null;
+    }
   }
 
   return (
-    <Container onLayout={onLayout} style={containerStyles}>
+    <Container onLayout={onLayout} style={[containerStyles, { backgroundColor: 'blue' }]}>
       <Image source={imageSource} style={[style, imageStyle]} onLoad={onLoad} />
     </Container>
   );

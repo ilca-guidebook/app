@@ -1,13 +1,21 @@
 /* eslint-disable no-extra-boolean-cast */
+// import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import React from 'react';
 import { TouchableWithoutFeedback } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Icon from '../Icon';
 
-import { Title, TitleWrapper, BackArrow, Spacer, styles } from './styles';
+import { Title, TitleWrapper, Spacer, styles, BackArrow } from './styles';
 
-const TitleHeader = (props) => {
-  const { title, children, navigation } = props;
+interface IHeaderProps {
+  title?: string;
+  children?: JSX.Element;
+  navigation: any; // TODO: Change prop type
+  rightIcon?: JSX.Element;
+}
+
+const TitleHeader = (props: IHeaderProps) => {
+  const { title, children, navigation, rightIcon } = props;
 
   return (
     <SafeAreaView edges={['top']} style={styles.safeAreaContainer}>
@@ -18,7 +26,7 @@ const TitleHeader = (props) => {
           </BackArrow>
         </TouchableWithoutFeedback>
         {!!title ? <Title>{title}</Title> : children}
-        <Spacer />
+        {!!rightIcon ? rightIcon : <Spacer />}
       </TitleWrapper>
     </SafeAreaView>
   );

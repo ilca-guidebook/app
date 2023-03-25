@@ -3,16 +3,18 @@ import { Image, Linking, ActivityIndicator } from 'react-native';
 import { observer } from 'mobx-react';
 import * as Animatable from 'react-native-animatable';
 import Collapsible from 'react-native-collapsible';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+import server from '@/lib/server';
 
 import cragStore from '@/stores/cragStore';
 import Touchable from '@/shared/components/Touchable';
 import { ROUTE_TYPES, ROUTE_TYPE_ICONS_MAP } from '@/lib/enums/routeTypes';
 import { sectorGradesDetailed } from '@/lib/utils/sectorHelpers';
-import { coverImgUri } from './assets/coverImg';
+import { coverImgUri as defaultCoverImage } from './assets/coverImg';
 import AutoDimensionImage from '@/shared/components/AutoDimensionImage';
 import RoutesChart from './RoutesChart';
 import ScrollView from '@/shared/components/ScrollView';
-import { getFeatureTitleByKey } from './utils';
+import { getFeatureTitleByKey, isUrl } from './utils';
 
 import ILCAText from '@/shared/styled/Texts';
 import TitleHeader from '@/shared/components/TitleHeader';
@@ -40,23 +42,36 @@ import {
   ApproachTxt,
   HowToGetThereContent,
   Container,
+  DownloadIcon,
 } from './styles';
 import navigationIcon from '../../../assets/images/navigation/navigation.png';
+
+const cragNameToStorageKey = (name: string) => name.toLowerCase().replace(/ /, '_');
 
 const Crag = ({ navigation }) => {
   const crag = cragStore.currentCrag;
   const { sectors, name, location, approach, cragFeatures, coverImage, galleryImages } = crag;
 
-  const [isCoverImageLoading, setIsCoverImageLoading] = useState(true);
+  const [isCoverImageLoading, setIsCoverImageLoading] = useState(false);
+  const [isDownloading, setIsDownloading] = useState(false);
+  const [isDownloaded, setIsDownloaded] = useState(false);
 
   const gallery = useMemo(() => {
     if (!galleryImages?.length) {
       return null;
     }
 
+    const thumbnails = [];
+    const full = [];
+
+    galleryImages.map(({ thumbnail, fullSize }) => {
+      thumbnails.push(thumbnail);
+      full.push(fullSize);
+    });
+
     return {
-      thumbnails: galleryImages.map(({ thumbnail }) => thumbnail),
-      full: galleryImages.map(({ fullSize }) => fullSize),
+      thumbnails,
+      full,
     };
   }, [galleryImages]);
 
@@ -75,9 +90,58 @@ const Crag = ({ navigation }) => {
     }
   };
 
+  const onDownload = async () => {
+    setIsDownloading(true);
+
+    try {
+      const savedData = { ...crag };
+
+      if (coverImage) {
+        const response = await server.get(`convertImage?imageUrl=${encodeURIComponent(coverImage)}`);
+        savedData.coverImage = `data:image/png;base64,${response.data}`;
+      }
+
+      if (galleryImages?.length) {
+        const galleryImagesPromises = galleryImages.map(async ({ thumbnail, fullSize }) => {
+          const thumbnailBase64 = await server.get(`convertImage?imageUrl=${encodeURIComponent(thumbnail)}`);
+          const fullSizeBase64 = await server.get(`convertImage?imageUrl=${encodeURIComponent(fullSize)}`);
+
+          return {
+            thumbnail: `data:image/png;base64,${thumbnailBase64.data}`,
+            fullSize: `data:image/png;base64,${fullSizeBase64.data}`,
+          };
+        });
+        savedData.galleryImages = await Promise.all(galleryImagesPromises);
+      }
+
+      await AsyncStorage.setItem(`crag.${cragNameToStorageKey(name)}`, JSON.stringify(savedData));
+      setIsDownloaded(true);
+    } catch (e) {
+      console.log('e', e);
+    }
+
+    setIsDownloading(false);
+  };
+
   return (
     <>
-      <TitleHeader title={name} navigation={navigation} />
+      <TitleHeader
+        title={name}
+        navigation={navigation}
+        rightIcon={
+          !isDownloaded && (
+            <DownloadIcon>
+              {isDownloading ? (
+                <ActivityIndicator />
+              ) : (
+                <Touchable onPress={onDownload}>
+                  <Icon name="download" color="#F2F2F2" size={20} />
+                </Touchable>
+              )}
+            </DownloadIcon>
+          )
+        }
+      />
       <ScrollView>
         <Container>
           <CoverPhotoContainer isLoading={isCoverImageLoading}>
@@ -88,7 +152,7 @@ const Crag = ({ navigation }) => {
             )}
             <AutoDimensionImage
               onLoad={() => setIsCoverImageLoading(false)}
-              source={coverImage || { uri: coverImgUri }}
+              source={isUrl(coverImage) ? coverImage : { uri: coverImage || defaultCoverImage }}
             />
           </CoverPhotoContainer>
 
@@ -161,7 +225,7 @@ const Crag = ({ navigation }) => {
             <PhotosSection>
               <PhotosTxt>Photos</PhotosTxt>
               <PhotosContainer>
-                {galleryImages.map(({ thumbnail }, i) => (
+                {gallery.thumbnails.map((thumbnail, i) => (
                   <ImageContainer key={i}>
                     <Touchable activeOpacity={1} onPress={() => galleryRef.current.open(gallery.full, i)}>
                       <AutoDimensionImage source={thumbnail} />

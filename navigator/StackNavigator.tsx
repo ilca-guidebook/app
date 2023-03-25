@@ -28,3 +28,13 @@ export const CragsStackNavigator = () => {
     </Stack.Navigator>
   );
 };
+
+export const OfflineModeStackNavigator = () => {
+  return (
+    <Stack.Navigator initialRouteName="Downloaded Content" screenOptions={{ headerShown: false }}>
+      <Stack.Screen name="Crags" component={Crags} options={navigatorOptions} />
+      <Stack.Screen name="Crag" component={Crag} options={navigatorOptions} />
+      <Stack.Screen name="Sector" component={Sector} options={navigatorOptions} />
+    </Stack.Navigator>
+  );
+};

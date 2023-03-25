@@ -14,3 +14,11 @@ export const getFeatureTitleByKey = (key) => {
       return null;
   }
 };
+
+export const isUrl = (value: string): boolean => {
+  if (!value) {
+    return false;
+  }
+
+  return value.startsWith('http://') || value.startsWith('https://');
+};
