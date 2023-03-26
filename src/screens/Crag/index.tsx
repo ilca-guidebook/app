@@ -3,8 +3,8 @@ import { Image, Linking, ActivityIndicator, Alert } from 'react-native';
 import { observer } from 'mobx-react';
 import * as Animatable from 'react-native-animatable';
 import Collapsible from 'react-native-collapsible';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import server from '@/lib/server';
+import * as FileSystem from 'expo-file-system';
 
 import cragStore from '@/stores/cragStore';
 import Touchable from '@/shared/components/Touchable';
@@ -129,7 +129,7 @@ const Crag = ({ navigation }) => {
         })
       );
 
-      await AsyncStorage.setItem(`crag.${id}`, JSON.stringify(savedData));
+      await FileSystem.writeAsStringAsync(`${FileSystem.documentDirectory}crag.${id}.json`, JSON.stringify(savedData));
       cragStore.loadCragsFromStorage(); // Update offline crags in store
     } catch (e) {
       console.log('e', e);
@@ -147,7 +147,7 @@ const Crag = ({ navigation }) => {
       {
         text: 'Yes',
         onPress: async () => {
-          await AsyncStorage.removeItem(`crag.${id}`);
+          await FileSystem.deleteAsync(`${FileSystem.documentDirectory}crag.${id}.json`);
           cragStore.loadCragsFromStorage(); // Update offline crags in store
         },
       },

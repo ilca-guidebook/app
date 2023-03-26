@@ -1,5 +1,5 @@
 import { makeAutoObservable, runInAction } from 'mobx';
-import AsyncStorage from '@react-native-async-storage/async-storage';
+import * as FileSystem from 'expo-file-system';
 
 import { getCrags } from '@/lib/api/crags';
 import globalStore from './globalStore';
@@ -118,15 +118,23 @@ class ObservableCragStore {
   };
 
   loadCragsFromStorage = async () => {
-    const keys = await AsyncStorage.getAllKeys();
+    try {
+      const cragsFiles = (await FileSystem.readDirectoryAsync(`${FileSystem.documentDirectory}`)).filter((value) =>
+        value.startsWith('crag.')
+      );
 
-    const cragsKeys = keys.filter((value) => value.startsWith('crag.'));
+      const cragsPromises = cragsFiles.map(async (fileUri) => {
+        return JSON.parse(await FileSystem.readAsStringAsync(`${FileSystem.documentDirectory}${fileUri}`));
+      });
 
-    const crags = (await AsyncStorage.multiGet(cragsKeys)).flatMap(([key, value]) => JSON.parse(value));
+      const crags = await Promise.all(cragsPromises);
 
-    runInAction(() => {
-      this.offlineCrags = crags;
-    });
+      runInAction(() => {
+        this.offlineCrags = crags;
+      });
+    } catch (e) {
+      console.log('nitzanDev loadCragsFromStorage', e);
+    }
   };
 }
 
