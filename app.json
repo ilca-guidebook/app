@@ -27,7 +27,7 @@
     },
     "android": {
       "package": "guidebook.apk",
-      "versionCode": 2,
+      "versionCode": 8,
       "config": {
         "googleMaps": {
           "apiKey": "AIzaSyDs6vBgYrr5uyWYjc5rrt-muQVNkQffaak"
