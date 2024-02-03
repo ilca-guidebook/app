@@ -26,7 +26,7 @@ const App = () => {
   useEffect(() => {
     const initApp = async () => {
       try {
-        const { manifest: { version } = {} } = Constants;
+        const { expoConfig: { version } = {} } = Constants;
         const token = await AsyncStorage.getItem('token');
 
         if (!token) {

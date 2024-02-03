@@ -3,15 +3,17 @@ import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 import appConfig from '../app.json';
-import config from './config';
 
 export const TIMEOUT_ERROR = 'timeout';
 
 const server = axios.create({
-  baseURL: config.serverUrl,
+  baseURL: process.env.EXPO_PUBLIC_SERVER_URL,
   timeout: 5000, // TODO: dev
   timeoutErrorMessage: TIMEOUT_ERROR,
 });
+
+console.log('nitzan process.env.EXPO_PUBLIC_SERVER_URL', process.env.EXPO_PUBLIC_SERVER_URL);
+
 
 server.defaults.headers.post['Content-Type'] = 'application/json';
 

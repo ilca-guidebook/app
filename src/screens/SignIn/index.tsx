@@ -30,16 +30,25 @@ const SignIn = () => {
   const onSubmit = async () => {
     setIsLoading(true);
 
+    let user = null;
+
     try {
-      const { user, token } = await loginUser({ idNumber, dateOfBirth });
+      const userData = await loginUser({ idNumber, dateOfBirth });
+      user = userData.user;
 
-      setToken(token);
+      setToken(userData.token);
+    } catch (e) {
+      console.log('failed to login user', e);
+      setIsLoading(false);
+      return;
+    }
 
+    try {
       await cragStore.init();
 
       userStore.setUser(user);
     } catch (e) {
-      console.log('nitzanDev e', e);
+      console.log('failed to fetch crags data', e);
       setIsLoading(false);
     }
   };
