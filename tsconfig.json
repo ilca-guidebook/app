@@ -1,13 +1,28 @@
 {
   "extends": "expo/tsconfig.base",
   "compilerOptions": {
+    "resolveJsonModule": true,
     "baseUrl": ".",
     "paths": {
-      "@/shared/*": ["src/shared/*"],
-      "@/stores/*": ["src/stores/*"],
-      "@/screens/*": ["src/screens/*"],
-      "@/lib/*": ["lib/*"]
+      "@/shared/*": [
+        "src/shared/*"
+      ],
+      "@/stores/*": [
+        "src/stores/*"
+      ],
+      "@/screens/*": [
+        "src/screens/*"
+      ],
+      "@/lib/*": [
+        "lib/*"
+      ],
+      "@/assets/*": [
+        "assets/*"
+      ]
     }
   },
-  "exclude": ["node_modules", "assets"]
+  "exclude": [
+    "node_modules",
+    "assets"
+  ]
 }

@@ -5,17 +5,17 @@ import { Platform } from 'react-native';
 import moment from 'moment';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-aware-scroll-view';
 
-import userStore from '../../stores/userStore';
-import cragStore from '../../stores/cragStore';
-import { loginUser } from '../../../lib/api/user';
-import { setToken } from '../../../lib/server';
+import userStore from '@/stores/userStore';
+import cragStore from '@/stores/cragStore';
+import { loginUser } from '@/lib/api/user';
+import { setToken } from '@/lib/server';
 
-import Input from '../../shared/styled/Input';
-import Button from '../../shared/components/Button';
-import Touchable from '../../shared/components/Touchable';
-import ILCAText from '../../shared/styled/Texts';
+import Input from '@/shared/styled/Input';
+import Button from '@/shared/components/Button';
+import Touchable from '@/shared/components/Touchable';
+import ILCAText from '@/shared/styled/Texts';
 
-import LogoImage from '../../../assets/images/logo/logo.png';
+import LogoImage from '@/assets/images/logo/logo.png';
 
 import { Container, Logo, FormWrapper, Title, InputWrapper, DateOfBirthWrapper } from './styles';
 
