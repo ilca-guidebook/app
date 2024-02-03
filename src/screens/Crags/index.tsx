@@ -2,11 +2,11 @@ import React, { useState } from 'react';
 import { FlatList } from 'react-native';
 import { observer } from 'mobx-react';
 
-import globalStore from '../../stores/globalStore';
-import cragStore from '../../stores/cragStore';
+import globalStore from '@/stores/globalStore';
+import cragStore from '@/stores/cragStore';
 import SearchBar from './SearchBar';
 import LocationSection from './LocationSection';
-import { ScreenTitleWrapper, ScreenTitle } from '../../shared/styled/ScreenTitle';
+import { ScreenTitleWrapper, ScreenTitle } from '@/shared/styled/ScreenTitle';
 import NewVersionBanner from './NewVersionBanner';
 
 import { Container } from './styles';

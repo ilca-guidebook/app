@@ -7,13 +7,10 @@ import appConfig from '../app.json';
 export const TIMEOUT_ERROR = 'timeout';
 
 const server = axios.create({
-  baseURL: process.env.EXPO_PUBLIC_SERVER_URL,
-  timeout: 5000, // TODO: dev
+  baseURL: process.env.EXPO_PUBLIC_API_URL,
+  timeout: 5000,
   timeoutErrorMessage: TIMEOUT_ERROR,
 });
-
-console.log('nitzan process.env.EXPO_PUBLIC_SERVER_URL', process.env.EXPO_PUBLIC_SERVER_URL);
-
 
 server.defaults.headers.post['Content-Type'] = 'application/json';
 

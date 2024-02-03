@@ -65,7 +65,7 @@ const AutoDimensionImage = (props) => {
   }
 
   return (
-    <Container onLayout={onLayout} style={[containerStyles, { backgroundColor: 'blue' }]}>
+    <Container onLayout={onLayout} style={containerStyles}>
       <Image source={imageSource} style={[style, imageStyle]} onLoad={onLoad} />
     </Container>
   );

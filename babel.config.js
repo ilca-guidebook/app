@@ -12,6 +12,7 @@ module.exports = function (api) {
             '@/screens': './src/screens',
             '@/stores': './src/stores',
             '@/lib': './lib',
+            '@/assets': './assets',
           },
         },
       ],
