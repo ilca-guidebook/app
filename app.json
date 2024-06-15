@@ -11,9 +11,12 @@
       "backgroundColor": "#ffffff"
     },
     "updates": {
-      "fallbackToCacheTimeout": 0
+      "fallbackToCacheTimeout": 0,
+      "url": "https://u.expo.dev/8d973781-60c1-45fc-a3b6-73c99c3ab682"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "ilcaguidebook.apk",
@@ -27,18 +30,18 @@
     },
     "android": {
       "package": "guidebook.apk",
-      "versionCode": 1,
-      "config": {
-        "googleMaps": {
-          "apiKey": "AIzaSyDs6vBgYrr5uyWYjc5rrt-muQVNkQffaak"
-        }
-      }
+      "versionCode": 11
     },
     "extra": {
       "eas": {
         "projectId": "8d973781-60c1-45fc-a3b6-73c99c3ab682"
       }
     },
-    "plugins": ["expo-font"]
+    "plugins": [
+      "expo-font"
+    ],
+    "runtimeVersion": {
+      "policy": "appVersion"
+    }
   }
 }
