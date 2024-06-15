@@ -31,7 +31,10 @@ const Sector = ({ navigation }) => {
 
   const [isSelectSectorVisible, setIsSelectSectorVisible] = useState(false);
   const [selectedRouteName, setSelectedRouteName] = useState(null);
-  const [imageDimensions, setImageDimensions] = useState({ width: '100%', height: 100 });
+  const [imageDimensions, setImageDimensions] = useState<{ width: number; height: number }>({
+    width: 100,
+    height: 100,
+  });
   const [isImageLoading, setIsImageLoading] = useState(true);
   const [sortedRoutes, setSortedRoutes] = useState([]);
 
@@ -69,7 +72,7 @@ const Sector = ({ navigation }) => {
         </Touchable>
       </TitleHeader>
       <SectorContainer>
-        <CoverPhotoContainer style={imageDimensions}>
+        <CoverPhotoContainer style={{ height: imageDimensions.height }}>
           <ReactNativeZoomableView maxZoom={3} minZoom={1} zoomStep={0.2} initialZoom={1}>
             {isImageLoading && (
               <ImageLoaderWrapper>
@@ -87,7 +90,7 @@ const Sector = ({ navigation }) => {
                 lines={routesLines}
                 imageDimensions={imageDimensions}
                 selectedRouteName={selectedRouteName}
-                onLineClick={(lineName) => onRouteClick(lineName)}
+                onLineClick={(lineName: string) => onRouteClick(lineName)}
               />
             )}
           </ReactNativeZoomableView>

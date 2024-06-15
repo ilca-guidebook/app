@@ -3,7 +3,24 @@ import { Svg, Polyline } from 'react-native-svg';
 
 const SELECTED_LINE_COLOR = '#1ad34b';
 const DEFAULT_LINE_COLOR = '#6247cb';
-const RoutesDataRenderer = ({ lines, imageDimensions, selectedRouteName, onLineClick }) => {
+
+interface ILines {
+  name: string;
+  id: string;
+  points: Array<{
+    x: number;
+    y: number;
+  }>;
+}
+
+interface IProps {
+  lines: ILines[];
+  imageDimensions: { width: number; height: number };
+  selectedRouteName: string;
+  onLineClick: (name: string) => void;
+}
+
+const RoutesDataRenderer = ({ lines, imageDimensions, selectedRouteName, onLineClick }: IProps) => {
   if (!imageDimensions.width || !imageDimensions.height) {
     return null;
   }
@@ -15,8 +32,7 @@ const RoutesDataRenderer = ({ lines, imageDimensions, selectedRouteName, onLineC
         position: 'absolute',
         zIndex: 2,
         ...imageDimensions,
-      }}
-    >
+      }}>
       {[...lines]
         .sort(({ name: routeName }) =>
           selectedRouteName && selectedRouteName.toLowerCase() === routeName.toLowerCase() ? 1 : -1
