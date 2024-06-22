@@ -8,8 +8,8 @@ export const getUser = async () => {
   return data;
 };
 
-export const loginUser = async ({ idNumber, dateOfBirth }) => {
-  const { data } = await server.post(`${baseUrl}/login`, { idNumber, dateOfBirth });
+export const loginUser = async ({ idNumber, dateOfBirth, pushToken }) => {
+  const { data } = await server.post(`${baseUrl}/login`, { idNumber, dateOfBirth, pushToken });
 
   return data;
 };

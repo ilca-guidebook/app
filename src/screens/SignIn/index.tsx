@@ -33,7 +33,7 @@ const SignIn = () => {
     let user = null;
 
     try {
-      const userData = await loginUser({ idNumber, dateOfBirth });
+      const userData = await loginUser({ idNumber, dateOfBirth, pushToken: userStore.pushToken });
       user = userData.user;
 
       setToken(userData.token);
