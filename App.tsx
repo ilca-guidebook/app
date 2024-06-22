@@ -80,8 +80,6 @@ const App = () => {
   const notificationListener = useRef<Notifications.Subscription>();
   const responseListener = useRef<Notifications.Subscription>();
 
-  console.log('nitzan notification', notification);
-
   const [isGettingToken, setIsGettingToken] = useState(true);
 
   useEffect(() => {
