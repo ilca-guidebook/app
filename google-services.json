@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "400873190471",
+    "project_id": "ilca-app-366118",
+    "storage_bucket": "ilca-app-366118.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:400873190471:android:eaf0131298b2fd98eaed62",
+        "android_client_info": {
+          "package_name": "guidebook.apk"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDs6vBgYrr5uyWYjc5rrt-muQVNkQffaak"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

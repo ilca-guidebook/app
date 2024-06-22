@@ -7,12 +7,18 @@ interface IUser {
 class ObservableUserStore {
   user: IUser = {};
 
+  pushToken: string | null = null;
+
   constructor() {
     makeAutoObservable(this);
   }
 
   setUser = (data) => {
     this.user = data;
+  };
+
+  setPushToken = (pushToken: string) => {
+    this.pushToken = pushToken;
   };
 }
 
