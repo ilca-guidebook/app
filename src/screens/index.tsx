@@ -39,7 +39,7 @@ const Screens = () => {
   useEffect(() => {
     const initData = async () => {
       try {
-        const { user } = await getUser();
+        const { user } = await getUser(userStore.pushToken);
         userStore.setUser(user);
 
         await cragStore.init();
