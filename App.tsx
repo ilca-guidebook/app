@@ -65,7 +65,6 @@ async function registerForPushNotificationsAsync() {
           projectId,
         })
       ).data;
-      console.log(pushTokenString);
       return pushTokenString;
     } catch (e: unknown) {
       handleRegistrationError(`${e}`);
@@ -81,6 +80,7 @@ const App = () => {
   const responseListener = useRef<Notifications.Subscription>();
 
   const [isGettingToken, setIsGettingToken] = useState(true);
+  const [isFetchingPushNotifToken, setIsFetchingPushNotifToken] = useState(true);
 
   useEffect(() => {
     const initApp = async () => {
@@ -105,7 +105,10 @@ const App = () => {
   useEffect(() => {
     registerForPushNotificationsAsync()
       .then((token) => userStore.setPushToken(token ?? ''))
-      .catch((error: any) => console.log('nitzan error', error));
+      .catch((error: any) => console.log('nitzan error', error))
+      .finally(() => {
+        setIsFetchingPushNotifToken(false);
+      });
 
     notificationListener.current = Notifications.addNotificationReceivedListener((notification) => {
       setNotification(notification);
@@ -130,7 +133,7 @@ const App = () => {
     IcoMoon,
   });
 
-  if (!fontsLoaded || isGettingToken) {
+  if (!fontsLoaded || isGettingToken || isFetchingPushNotifToken) {
     return null;
   }
 

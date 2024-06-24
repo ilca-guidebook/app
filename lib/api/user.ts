@@ -2,8 +2,8 @@ import server from '@/lib/server';
 
 const baseUrl = 'user';
 
-export const getUser = async () => {
-  const { data } = await server.get(`${baseUrl}`);
+export const getUser = async (pushToken: string) => {
+  const { data } = await server.get(`${baseUrl}?pushToken=${pushToken}`);
 
   return data;
 };
