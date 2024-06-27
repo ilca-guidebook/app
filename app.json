@@ -21,14 +21,14 @@
       "infoPlist": {
         "NSLocationWhenInUseUsageDescription": "This app uses location to guide you to the different crags."
       },
-      "buildNumber": "1"
+      "buildNumber": "2"
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "android": {
       "package": "guidebook.apk",
-      "versionCode": 13,
+      "versionCode": 14,
       "googleServicesFile": "./google-services.json"
     },
     "extra": {
