@@ -22,16 +22,24 @@ import Icon from '../shared/components/Icon';
 import appLoadingAnimation from '../../assets/lottieAnimations/appLoader.json';
 import appLoadingAnimation2 from '../../assets/lottieAnimations/appLoader2.json';
 import { screenNames } from './consts';
+import { View } from 'react-native';
+
+enum ELoaderAnimationStatus {
+  LOADING,
+  DONE,
+}
 
 const Stack = createNativeStackNavigator();
 const Tab = createMaterialBottomTabNavigator();
 const Screens = () => {
   const [isFetchingData, setIsFetchingData] = useState(true);
-  const [loaderAnimationStatus, setLoaderAnimationStatus] = useState('loading');
+  const [loaderAnimationStatus, setLoaderAnimationStatus] = useState<ELoaderAnimationStatus>(
+    ELoaderAnimationStatus.LOADING
+  );
   const [shouldShowLoader, setShouldShowLoader] = useState(true);
 
   useEffect(() => {
-    if (loaderAnimationStatus === 'done' && !isFetchingData) {
+    if (loaderAnimationStatus === ELoaderAnimationStatus.DONE && !isFetchingData) {
       setShouldShowLoader(false);
     }
   }, [loaderAnimationStatus, isFetchingData]);
@@ -62,16 +70,17 @@ const Screens = () => {
   }, []);
 
   if (shouldShowLoader) {
-    if (loaderAnimationStatus === 'done') {
-      return <LottieView source={appLoadingAnimation2} autoPlay loop />;
+    if (loaderAnimationStatus === ELoaderAnimationStatus.DONE) {
+      return <LottieView style={{ width: '100%', height: '100%' }} source={appLoadingAnimation2} autoPlay loop />;
     }
 
     return (
       <LottieView
+        style={{ width: '100%', height: '100%' }}
         source={appLoadingAnimation}
         autoPlay
         loop={false}
-        onAnimationFinish={() => setLoaderAnimationStatus('done')}
+        onAnimationFinish={() => setLoaderAnimationStatus(ELoaderAnimationStatus.DONE)}
       />
     );
   }
