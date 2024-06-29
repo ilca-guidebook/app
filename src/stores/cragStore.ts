@@ -12,6 +12,19 @@ export interface IBoulderProblems {
   // TODO
 }
 
+export enum EArea {
+  NORTH = 'North',
+  CENTER = 'Center',
+  SOUTH = 'South',
+}
+
+export enum ERoutesType {
+  BOULDER = 'Boulder',
+  TRAD = 'Trad',
+  SPORT = 'Sport',
+  MULTIPITCH = 'MultiPitch',
+}
+
 export interface ISector {
   id: string;
   name: string;
@@ -33,7 +46,7 @@ export interface ICrag {
     lat?: string;
     lon?: string;
   };
-  area?: string;
+  area?: EArea;
   approach: string;
   cragFeatures: {
     rockType?: string;
@@ -44,6 +57,7 @@ export interface ICrag {
   };
   coverImage: string;
   galleryImages: Array<{ thumbnail: string; fullSize: string }>;
+  routesTypes: ERoutesType[];
 }
 
 class ObservableCragStore {
@@ -89,22 +103,22 @@ class ObservableCragStore {
   }
 
   get cragsByLocation() {
-    const locations = {};
+    const ORDERED_AREAS = [EArea.NORTH, EArea.CENTER, EArea.SOUTH];
 
-    this.getCrags().forEach((crag) => {
-      if (locations[crag.area]) {
-        locations[crag.area].push(crag);
+    const _cragsByArea = this.getCrags().reduce((acc, crag) => {
+      if (acc[crag.area]) {
+        acc[crag.area].push(crag);
       } else {
-        locations[crag.area] = [crag];
+        acc[crag.area] = [crag];
       }
-    });
 
-    const crags = Object.entries(locations).map(([location, cragsList]) => ({
+      return acc;
+    }, {});
+
+    return ORDERED_AREAS.map((location) => ({
       location,
-      crags: cragsList,
+      crags: _cragsByArea[location],
     }));
-
-    return crags;
   }
 
   get isCragDownloaded() {
