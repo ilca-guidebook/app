@@ -27,3 +27,7 @@ yarn-error.log*
 
 # config
 /config
+
+# credentials
+credentials.json
+/credentials
