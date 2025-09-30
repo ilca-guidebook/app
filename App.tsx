@@ -23,21 +23,19 @@ I18nManager.allowRTL(false);
 
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
-    shouldShowAlert: true,
     shouldPlaySound: false,
     shouldSetBadge: false,
+    shouldShowBanner: true,
+    shouldShowList: true,
   }),
 });
 
-function handleRegistrationError(errorMessage: string) {
-  alert(errorMessage);
-  throw new Error(errorMessage);
-}
-
 async function registerForPushNotificationsAsync() {
+  let token: string;
+
   if (Platform.OS === 'android') {
-    Notifications.setNotificationChannelAsync('default', {
-      name: 'default',
+    await Notifications.setNotificationChannelAsync('myNotificationChannel', {
+      name: 'A channel is needed for the permissions prompt to appear',
       importance: Notifications.AndroidImportance.MAX,
       vibrationPattern: [0, 250, 250, 250],
       lightColor: '#FF231F7C',
@@ -52,32 +50,36 @@ async function registerForPushNotificationsAsync() {
       finalStatus = status;
     }
     if (finalStatus !== 'granted') {
-      handleRegistrationError('Permission not granted to get push token for push notification!');
+      alert('Failed to get push token for push notification!');
       return;
     }
-    const projectId = Constants?.expoConfig?.extra?.eas?.projectId ?? Constants?.easConfig?.projectId;
-    if (!projectId) {
-      handleRegistrationError('Project ID not found');
-    }
+    // Learn more about projectId:
+    // https://docs.expo.dev/push-notifications/push-notifications-setup/#configure-projectid
+    // EAS projectId is used here.
     try {
-      const pushTokenString = (
+      const projectId = Constants?.expoConfig?.extra?.eas?.projectId ?? Constants?.easConfig?.projectId;
+      if (!projectId) {
+        throw new Error('Project ID not found');
+      }
+      token = (
         await Notifications.getExpoPushTokenAsync({
           projectId,
         })
       ).data;
-      return pushTokenString;
-    } catch (e: unknown) {
-      handleRegistrationError(`${e}`);
+      console.log(token);
+    } catch (e) {
+      token = `${e}`;
     }
   } else {
-    handleRegistrationError('Must use physical device for push notifications');
+    alert('Must use physical device for Push Notifications');
   }
+
+  return token;
 }
 
 const App = () => {
   const [notification, setNotification] = useState<Notifications.Notification | undefined>(undefined);
-  const notificationListener = useRef<Notifications.Subscription>();
-  const responseListener = useRef<Notifications.Subscription>();
+  const [channels, setChannels] = useState<Notifications.NotificationChannel[]>([]);
 
   const [isGettingToken, setIsGettingToken] = useState(true);
   const [isFetchingPushNotifToken, setIsFetchingPushNotifToken] = useState(true);
@@ -104,23 +106,26 @@ const App = () => {
 
   useEffect(() => {
     registerForPushNotificationsAsync()
-      .then((token) => userStore.setPushToken(token ?? ''))
+      .then((token) => token && userStore.setPushToken(token ?? ''))
       .catch((error: any) => console.log('nitzan error', error))
       .finally(() => {
         setIsFetchingPushNotifToken(false);
       });
 
-    notificationListener.current = Notifications.addNotificationReceivedListener((notification) => {
+    if (Platform.OS === 'android') {
+      Notifications.getNotificationChannelsAsync().then((value) => setChannels(value ?? []));
+    }
+    const notificationListener = Notifications.addNotificationReceivedListener((notification) => {
       setNotification(notification);
     });
 
-    responseListener.current = Notifications.addNotificationResponseReceivedListener((response) => {
+    const responseListener = Notifications.addNotificationResponseReceivedListener((response) => {
       console.log(response);
     });
 
     return () => {
-      notificationListener.current && Notifications.removeNotificationSubscription(notificationListener.current);
-      responseListener.current && Notifications.removeNotificationSubscription(responseListener.current);
+      notificationListener.remove();
+      responseListener.remove();
     };
   }, []);
 

@@ -1,5 +1,5 @@
 import { makeAutoObservable, runInAction } from 'mobx';
-import * as FileSystem from 'expo-file-system';
+import { Directory, File, Paths } from 'expo-file-system';
 
 import { getCrags } from '@/lib/api/crags';
 import globalStore from './globalStore';
@@ -75,7 +75,7 @@ class ObservableCragStore {
 
   init = async () => {
     await this.fetchCrags();
-    await this.loadCragsFromStorage();
+    // await this.loadCragsFromStorage();
   };
 
   setSelectedCragId = (id: string) => {
@@ -133,18 +133,19 @@ class ObservableCragStore {
 
   loadCragsFromStorage = async () => {
     try {
-      const cragsFiles = (await FileSystem.readDirectoryAsync(`${FileSystem.documentDirectory}`)).filter((value) =>
-        value.startsWith('crag.')
-      );
+      const cragsFiles = new Directory(Paths.document)
+        .list()
+        .map((f) => f.uri)
+        .filter((uri) => uri.includes('crag.'));
 
-      const cragsPromises = cragsFiles.map(async (fileUri) => {
-        return JSON.parse(await FileSystem.readAsStringAsync(`${FileSystem.documentDirectory}${fileUri}`));
+      const cragsContents: ICrag[] = cragsFiles.map((uri) => {
+        const content = new File(uri).textSync();
+
+        return JSON.parse(content);
       });
 
-      const crags = await Promise.all(cragsPromises);
-
       runInAction(() => {
-        this.offlineCrags = crags;
+        this.offlineCrags = cragsContents;
       });
     } catch (e) {
       console.log('nitzanDev loadCragsFromStorage', e);

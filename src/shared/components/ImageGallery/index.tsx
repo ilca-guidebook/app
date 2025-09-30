@@ -30,10 +30,10 @@ const ImageGallery = React.forwardRef((props, ref) => {
   };
 
   useEffect(() => {
-    BackHandler.addEventListener('hardwareBackPress', onBackPress);
+    const backEventHandler = BackHandler.addEventListener('hardwareBackPress', onBackPress);
 
     return () => {
-      BackHandler.removeEventListener('hardwareBackPress', onBackPress);
+      backEventHandler.remove();
     };
   }, []);
 

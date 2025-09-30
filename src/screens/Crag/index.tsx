@@ -4,7 +4,7 @@ import { observer } from 'mobx-react';
 import * as Animatable from 'react-native-animatable';
 import Collapsible from 'react-native-collapsible';
 import server from '@/lib/server';
-import * as FileSystem from 'expo-file-system';
+import { File, Paths } from 'expo-file-system';
 
 import cragStore from '@/stores/cragStore';
 import Touchable from '@/shared/components/Touchable';
@@ -129,7 +129,10 @@ const Crag = ({ navigation }) => {
         })
       );
 
-      await FileSystem.writeAsStringAsync(`${FileSystem.documentDirectory}crag.${id}.json`, JSON.stringify(savedData));
+      const file = new File(Paths.document, `crag.${id}.json`);
+      file.create();
+      file.write(JSON.stringify(savedData));
+
       cragStore.loadCragsFromStorage(); // Update offline crags in store
     } catch (e) {
       console.log('e', e);
@@ -147,7 +150,8 @@ const Crag = ({ navigation }) => {
       {
         text: 'Yes',
         onPress: async () => {
-          await FileSystem.deleteAsync(`${FileSystem.documentDirectory}crag.${id}.json`);
+          const file = new File(Paths.document, `crag.${id}.json`);
+          file.delete();
           cragStore.loadCragsFromStorage(); // Update offline crags in store
         },
       },
