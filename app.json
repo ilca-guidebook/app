@@ -2,7 +2,7 @@
   "expo": {
     "name": "ILCA Guidebook",
     "slug": "climbing-fe",
-    "version": "2.6.1",
+    "version": "3.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "splash": {
@@ -28,7 +28,7 @@
     },
     "android": {
       "package": "guidebook.apk",
-      "versionCode": 15,
+      "versionCode": 16,
       "googleServicesFile": "./google-services.json"
     },
     "extra": {
