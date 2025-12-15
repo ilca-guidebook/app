@@ -15,7 +15,7 @@ Mobile app for the Israel Climbers Association built with Expo/React Native.
 
 - Node.js 20.x
 - Yarn
-- Expo Go app on your device
+- Expo Go app and account(free) on your device 
 
 ## Getting Started
 
