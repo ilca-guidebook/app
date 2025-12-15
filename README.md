@@ -33,6 +33,6 @@ yarn start --tunnel
 To run with a local backend:
 1. Clone [ilca-guidebook/server](https://github.com/ilca-guidebook/server)
 2. Follow the server setup instructions
-3. Set the EXPO_PUBLIC_API_URL in .env file to the localhost server endoint (localhost:3000)
+3. Run `ngrok http 3000` (which is also described in the server repository) and set local env variable of `EXPO_PUBLIC_API_URL` in `.env` to the ngrok URL
 
 **Test credentials:** ID `010101010` | Date Of Birth `01.01.1991`
